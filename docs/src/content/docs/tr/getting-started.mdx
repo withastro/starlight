@@ -6,8 +6,8 @@ description: Sıradaki dokümantasyon siteni Astro'nun Starlight'ı ile nasıl o
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 Starlight, [Astro](https://astro.build) çerçevesi üstüne kurulmuş çok özellikli bir dokümantasyon temasıdır.
-Bu rehber, yeni projeye başlamanda yardımcı olacak.
-Mevcut Astro projesine Starlight eklemek için [elle kurulum talimatlarını](/tr/manual-setup/) incele.
+Bu rehber, yeni bir projeye başlamana yardımcı olacak.
+Mevcut bir Astro projesine Starlight eklemek için [elle kurulum talimatlarını](/tr/manual-setup/) incele.
 
 ## Hızlı Başlangıç
 
@@ -39,7 +39,7 @@ yarn create astro --template starlight
 </TabItem>
 </Tabs>
 
-Bu, siten için yapılandırmalar ve tüm gerekli dosyalarla birlikte yeni bir [proje dizini](/tr/guides/project-structure/) oluşturacaktır.
+Bu, siten için gerekli tüm dosya ve yapılandırmalarla birlikte yeni bir [proje dizini](/tr/guides/project-structure/) oluşturur.
 
 :::tip[Çalışan haline göz at]
 Starlight'ı tarayıcında dene:
@@ -48,9 +48,9 @@ Starlight'ı tarayıcında dene:
 
 ### Geliştirme sunucusunu başlat
 
-[Astro’nun geliştirme sunucusu](https://docs.astro.build/en/reference/cli-reference/#astro-dev) lokalinizde çalışırken, çalışmanızı önizlemeye ve otomatik olarak tarayıcınızın değişiklik yaptığınızda yenilenmesine olanak tanır.
+Yerel olarak çalışırken [Astro’nun geliştirme sunucusu](https://docs.astro.build/en/reference/cli-reference/#astro-dev), çalışmanı önizlemeni ve değişiklik yaptığında tarayıcını otomatik olarak yenilemeni sağlar.
 
-Geliştirme sunucusunu başlatmak için aşağıdaki komutu proje dizininizde çalıştırın:
+Geliştirme sunucusunu başlatmak için aşağıdaki komutu proje dizininde çalıştır:
 
 <Tabs syncKey="pkg">
 <TabItem label="npm">
@@ -76,29 +76,30 @@ yarn dev
 </TabItem>
 </Tabs>
 
-Bu, terminalinizde lokal önizleme bağlantılı bir mesaj gösterecektir.
-Sitenizi tarayıcıda görüntülemek için bu bağlantıyı açın.
+Bu, terminaline yerel önizlemenin URL'sini içeren bir mesaj yazdırır.
+Siteni tarayıcıda görüntülemeye başlamak için bu URL'yi aç.
 
 ### İçerik Ekle
 
-Starlight, yeni bir içerik eklemen ya da var olan dosyalarını getirmen için hazır!
+Starlight yeni içerik eklemen ya da var olan dosyalarını getirmen için hazır!
 
-`src/content/docs/` dizini içerisinde yeni Markdown dosyaları oluşturarak yeni sayfalar ekleyin.
+`src/content/docs/` dizininde Markdown dosyaları oluşturarak sitene yeni sayfalar ekle.
 
-Dosya bazlı gezinim ve MDX ile Markdoc dosya desteği hakkında daha fazlası için [“Sayfalar”](/tr/guides/pages/) rehberini okuyun.
+Dosya tabanlı yönlendirme ve MDX ile Markdoc dosya desteği hakkında daha fazla bilgi için [“Sayfalar”](/tr/guides/pages/) rehberini oku.
 
 ### Sonraki Adımlar
 
-- **Yapılandır:** [“Starlight'ı özelleştirmek”](/tr/guides/customization/) rehberinde ortak ayarlar hakkında öğren.
+- **Yapılandır:** [“Starlight'ı özelleştirmek”](/tr/guides/customization/) rehberinde yaygın seçenekleri öğren.
 - **Gezinme:** [“Kenar Çubuğu Gezinimi”](/tr/guides/sidebar/) rehberi ile kenar çubuğunu ayarla.
-- **Bileşenler:** [“Bileşenler”](/tr/components/using-components/) rehberinde hazır yapılmış kartlar, tablar ve daha fazlasını keşfet.
-- **Yayına al:** Astro dokümantayonu içerisindeki [“Siteni yayına al”](https://docs.astro.build/en/guides/deploy/) rehberi ile çalışmanı yayınla.
+- **Bileşenler:** [“Bileşenler”](/tr/components/using-components/) rehberinde yerleşik kartları, sekmeleri ve daha fazlasını keşfet.
+- **Genişlet:** Topluluk eklentilerini [“Eklentiler”](/tr/resources/plugins/) ve [“Temalar”](/tr/resources/themes/) kataloglarımızda keşfet.
+- **Yayına al:** Astro dokümantasyonundaki [“Siteni yayına al”](https://docs.astro.build/en/guides/deploy/) rehberi ile çalışmanı yayınla.
 
 ## Starlight'ı Güncelleme
 
 :::tip
-Starlight, beta sürümünde olduğundan dolayı sıklıkla güncelleme ve geliştirmeler yapılacak.
-Starlight'ı güncel tuttuğuna emin ol!
+Starlight beta yazılımı olduğu için sık sık güncelleme ve iyileştirme yapılacak.
+Starlight'ı düzenli olarak güncellemeyi unutma!
 :::
 
 Starlight bir Astro entegrasyonudur. Bunu ve diğer Astro paketlerini, terminalinde aşağıdaki komutu çalıştırarak güncelleyebilirsin:
@@ -127,13 +128,13 @@ yarn dlx @astrojs/upgrade
 </TabItem>
 </Tabs>
 
-[Starlight Değişim Günlüğü](https://github.com/withastro/starlight/blob/main/packages/starlight/CHANGELOG.md)'nde her yayın içindeki değişikliklerin tümünü listeleyebilirsin.
+Her sürümde yapılan değişikliklerin tam listesi için [Starlight değişiklik günlüğüne](https://github.com/withastro/starlight/blob/main/packages/starlight/CHANGELOG.md) göz at.
 
 ## Starlight'ta Sorun Giderme
 
-Starlight [Proje Yapılandırması](/tr/reference/configuration/) ve [Benzersiz Sayfa Ön-bölüm Yapılandırması](/tr/reference/frontmatter/) bilgileri, bu sitenin referanslar bölümünde mevcuttur. Bu sayfalardan, Starlight siteni doğru yapılandırdığından ve sitenin düzgün çalıştığından emin olmak için kullanabilirsin.
+Starlight sitenin doğru yapılandırıldığından ve düzgün çalıştığından emin olmak için [proje yapılandırması](/tr/reference/configuration/) ve [sayfa bazında ön-bölüm yapılandırması](/tr/reference/frontmatter/) referans sayfalarını kullan.
 
-İçerik eklemede ve Starlight siteni özelleştirmene yardımcı olmak için kenar çubuğundaki rehber listesine göz at.
-Aradığın cevap dokümantasyonda yoksa, tüm Astro dokümantasyonu için lütfen [Astro Dokümantasyonu](https://docs.astro.build)'nu ziyaret et. Starlight teması altında Astro'nun genel olarak nasıl çalıştığıyla sorun yanıtlanmış olabilir.
+İçerik ekleme ve Starlight siteni özelleştirme konusunda yardım için kenar çubuğundaki rehberlere göz at.
+Aradığın cevabı bu dokümanlarda bulamazsan, kapsamlı Astro dokümantasyonu için [Astro Dokümantasyonu](https://docs.astro.build) sitesini ziyaret et. Starlight temasının altında Astro'nun genel olarak nasıl çalıştığını anlamak, sorunun yanıtını bulmana yardımcı olabilir.
 
-Ayrıca, [GitHub üzerindeki Starlight sorunları](https://github.com/withastro/starlight/issues)'nı kontrol edebilir, aktif ve dost canlısı topluluğumuzdan [Astro Discord](https://astro.build/chat/) üzerinden yardım isteyebilirsin! Sorularını `#support` forumunda "starlight" etiketi ile sorabilir, ya da özel `#starlight` kanalımızı mevcut geliştirmeler ve daha fazlası için ziyaret edebilirsin!
+Ayrıca [GitHub'daki bilinen Starlight sorunlarına](https://github.com/withastro/starlight/issues) göz atabilir ve aktif, dost canlısı topluluğumuzdan [Astro Discord](https://astro.build/chat/) üzerinden yardım alabilirsin! Sorularını `#support` forumunda "starlight" etiketiyle sorabilir ya da güncel geliştirmeler ve daha fazlası için özel `#starlight` kanalımızı ziyaret edebilirsin!
