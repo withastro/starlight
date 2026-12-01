@@ -115,7 +115,7 @@ hero:
     - text: Cuéntame más
       link: /getting-started/
       icon: right-arrow
-    - text: View on GitHub
+    - text: Ver en GitHub
       link: https://github.com/astronaut/my-project
       icon: external
       variant: minimal
@@ -195,7 +195,7 @@ banner:
 
 ### `lastUpdated`
 
-**type:** `Date | boolean`
+**tipo:** `Date | boolean`
 
 Sobrescribe la [opción global `lastUpdated`](/es/reference/configuration/#lastupdated). Si se especifica una fecha, debe ser una [marca de tiempo YAML](https://yaml.org/type/timestamp.html) válida y sobrescribirá la fecha almacenada en el historial de Git para esta página.
 
@@ -247,12 +247,10 @@ Lo mismo que [`prev`](#prev), pero para el enlace de la página siguiente.
 
 ```md
 ---
-
 # src/content/docs/example.md
-
 # Ocultar el enlace de la página siguiente
-
 next: false
+---
 ```
 
 ### `pagefind`
@@ -284,6 +282,9 @@ Establece si esta página debe considerarse como un borrador y no incluirse en l
 draft: true
 ---
 ```
+
+Como las páginas en borrador no se incluyen en la salida de compilación, no puedes agregarlas directamente a la configuración de la barra lateral de tu sitio usando [slugs](/es/guides/sidebar/#enlaces-internos).
+Las páginas en borrador ubicadas en directorios usados para los [grupos de enlaces autogenerados](/es/guides/sidebar/#grupos-autogenerados) se excluyen automáticamente de las compilaciones de producción.
 
 ### `sidebar`
 
@@ -382,9 +383,10 @@ sidebar:
 
 #### `attrs`
 
-**type:** `Record<string, string | number | boolean | undefined>`
+**tipo:** `Record<string, string | number | boolean | undefined>`
 
 Atributos HTML para agregar al enlace de la página en la barra lateral cuando se muestra en un grupo de enlaces generado automáticamente.
+Si se establece [`autogenerate.attrs`](/es/guides/sidebar/#atributos-html-personalizados-para-enlaces-autogenerados) en el grupo autogenerado al que pertenece esta página, los atributos del frontmatter se combinarán con los atributos del grupo.
 
 ```md
 ---
@@ -401,13 +403,14 @@ sidebar:
 
 El esquema del frontmatter para la colección de contenido `docs` de Starlight se configura en `src/content/config.ts` usando el auxiliar `docsSchema()`:
 
-```ts {3,6}
-// src/content/config.ts
+```ts {4,7}
+// src/content.config.ts
 import { defineCollection } from 'astro:content';
+import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
 import { docsSchema } from '@astrojs/starlight/schema';
 
 export const collections = {
-  docs: defineCollection({ schema: docsSchema() }),
+  docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
 };
 ```
 
@@ -423,15 +426,18 @@ Aprende más sobre los esquemas de colección de contenido en [“Definir un esq
 Extiende el esquema de Starlight con campos adicionales estableciendo `extend` en las opciones de `docsSchema()`.
 El valor debe ser un [esquema Zod](https://docs.astro.build/es/guides/content-collections/#definiendo-tipos-de-datos-con-zod).
 
-En el siguiente ejemplo, proporcionamos un tipo más estricto para `description` para hacerlo requerido y agregamos un nuevo campo opcional `category`:
+En el siguiente ejemplo, proporcionamos un tipo más estricto para `description` para que sea obligatorio y agregamos un nuevo campo opcional `category`:
 
-```ts {8-13}
+```ts {11-16}
 // src/content/config.ts
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
+import { docsLoader } from '@astrojs/starlight/loaders';
 import { docsSchema } from '@astrojs/starlight/schema';
 
 export const collections = {
   docs: defineCollection({
+    loader: docsLoader(),
     schema: docsSchema({
       extend: z.object({
         // Hacer un campo integrado requerido en lugar de opcional.
@@ -446,13 +452,16 @@ export const collections = {
 
 Para tomar ventaja del [auxiliar `image()` de Astro](https://docs.astro.build/es/guides/images/#imágenes-en-colecciones-de-contenido), usa una función que devuelva tu extensión de esquema:
 
-```ts {8-13}
+```ts {11-16}
 // src/content/config.ts
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
+import { docsLoader } from '@astrojs/starlight/loaders';
 import { docsSchema } from '@astrojs/starlight/schema';
 
 export const collections = {
   docs: defineCollection({
+    loader: docsLoader(),
     schema: docsSchema({
       extend: ({ image }) => {
         return z.object({
