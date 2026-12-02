@@ -414,7 +414,7 @@ export const collections = {
 };
 ```
 
-Aprende más sobre los esquemas de colección de contenido en [“Definir un esquema de colección”](https://docs.astro.build/es/guides/content-collections/#definiendo-un-esquema-de-colección) en la documentación de Astro.
+Aprende más sobre los esquemas de colección de contenido en [“Definir un esquema de colección”](https://docs.astro.build/es/guides/content-collections/#definiendo-el-esquema-de-la-colección) en la documentación de Astro.
 
 `docsSchema()` toma las siguientes opciones:
 
