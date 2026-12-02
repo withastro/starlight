@@ -9,7 +9,7 @@
 	--docsearch-error-soft-color: var(--sl-color-red-low);
 	--docsearch-error-text-color: var(--sl-color-red-high);
 	--docsearch-success-color: var(--sl-color-green-low);
-	--docsearch-secondary-text-color: var(--sl-color-gray-2);
+	--docsearch-secondary-text-color: var(--sl-color-gray-3);
 	--docsearch-background-color: var(--sl-color-gray-6);
 	--docsearch-spacing: 12px;
 	--docsearch-icon-stroke-width: 1.4;
@@ -92,6 +92,10 @@
 }
 .DocSearch-Commands-Key {
 	background-color: var(--sl-color-bg-inline-code);
+}
+.DocSearch-Hit[aria-selected='true'] {
+	/* Ensure contrast for secondary text on the selected hit background. */
+	--docsearch-secondary-text-color: var(--sl-color-gray-2);
 }
 .DocSearch-Hit[aria-selected='true'] :is(a, .DocSearch-Hit--AskAI) {
 	box-shadow: inset 0 0 0 1px var(--sl-color-gray-3);
