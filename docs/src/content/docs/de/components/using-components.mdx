@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-Mit Komponenten kannst du auf einfache Weise einen Teil der Benutzeroberfläche oder ein Styling konsistent wiederverwendem.
+Mit Komponenten kannst du auf einfache Weise einen Teil der Benutzeroberfläche oder ein Styling konsistent wiederverwenden.
 Beispiele könnten eine Link-Karte oder eine YouTube-Einbettung sein.
 Starlight unterstützt die Verwendung von Komponenten in [MDX](https://mdxjs.com/)- und [Markdoc](https://markdoc.dev/)-Dateien und stellt dir einige gängige Komponenten zur Verfügung, die du verwenden kannst.
 
@@ -14,7 +14,7 @@ Starlight unterstützt die Verwendung von Komponenten in [MDX](https://mdxjs.com
 ## Verwendung einer Komponente in MDX
 
 Du kannst eine Komponente verwenden, indem du sie in deine MDX-Datei importierst und sie dann als JSX-Tag wiedergibst.
-Diese sehen wie HTML-Tags aus, beginnen aber mit einem Großbuchstaben, der dem Namen in der `Import`-Anweisung entspricht:
+Diese sehen wie HTML-Tags aus, beginnen aber mit einem Großbuchstaben, der dem Namen in der `import`-Anweisung entspricht:
 
 ```mdx
 ---
@@ -32,7 +32,7 @@ import CustomCard from '../../components/CustomCard.astro';
 </CustomCard>
 ```
 
-Da Starlight von Astro unterstützt wird, kannst du in deinen MDX-Dateien Unterstützung für Komponenten hinzufügen, die mit einem beliebigen [unterstützten UI-Framework (React, Preact, Svelte, Vue, Solid und Alpine)](https://docs.astro.build/de/guides/framework-components/) erstellt wurden.
+Da Starlight auf Astro basiert, kannst du in deinen MDX-Dateien Unterstützung für Komponenten hinzufügen, die mit einem beliebigen [unterstützten UI-Framework (React, Preact, Svelte, Vue, Solid und Alpine)](https://docs.astro.build/de/guides/framework-components/) erstellt wurden.
 Weitere Informationen über [Verwendung von Komponenten in MDX](https://docs.astro.build/de/guides/integrations-guide/mdx/#using-components-in-mdx) findest du in der Astro-Dokumentation.
 
 ## Verwendung einer Komponente in Markdoc
@@ -54,19 +54,19 @@ Sirius, Wega, Betelgeuse
 {% /card %}
 ```
 
-Weitere Informationen zur Verwendung von Komponenten in Markdoc-Dateien findst du in der [Astro Markdoc Integrations&shy;dokumentation](https://docs.astro.build/de/guides/integrations-guide/markdoc/#render-components).
+Weitere Informationen zur Verwendung von Komponenten in Markdoc-Dateien findest du in der [Astro Markdoc Integrations&shy;dokumentation](https://docs.astro.build/de/guides/integrations-guide/markdoc/#render-components).
 
 ## Integrierte Komponenten
 
 Starlight bietet eingebaute Komponenten für gängige Dokumentations&shy;anwendungen.
 Diese Komponenten sind aus dem Paket `@astrojs/starlight/components` in MDX-Dateien und aus der [Starlight-Markdoc-Voreinstellung](/de/guides/authoring-content/#markdoc) in Markdoc-Dateien verfügbar.
 
-In der Seitenleiste findst du eine Liste der verfügbaren Komponenten und deren Verwendung.
+In der Seitenleiste findest du eine Liste der verfügbaren Komponenten und deren Verwendung.
 
-## Kompatibilität mit den Stilen von Starlight
+## Kompatibilität mit den Styles von Starlight
 
 Starlight wendet Standardstile auf deinen Markdown-Inhalt an, z.&nbsp;B. fügt es einen Rand zwischen den Elementen hinzu.
-Wenn diese Stile mit dem Erscheinungsbild deiner Komponente in Konflikt stehen, setze die Klasse `not-content` für deine Komponente, um sie zu deaktivieren.
+Wenn diese Styles mit dem Erscheinungsbild deiner Komponente in Konflikt stehen, setze die Klasse `not-content` für deine Komponente, um sie zu deaktivieren.
 
 ```astro 'class="not-content"'
 ---

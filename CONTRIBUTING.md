@@ -42,7 +42,7 @@ You can [develop locally](#developing-locally) or use an online coding developme
 
 #### Developing locally
 
-**Prerequisites:** Developing Starlight requires [Node.js](https://nodejs.org/en) (v22.13.0 or higher) and [pnpm](https://pnpm.io/) (using the version specified by the `packageManager` field in `package.json`). Make sure you have these installed before following these steps.
+**Prerequisites:** Developing Starlight requires [pnpm](https://pnpm.io/), which automatically uses the pnpm and Node.js versions specified by the `devEngines` field in `package.json`. Make sure you have pnpm installed before following these steps.
 
 1. **Fork Starlight** to your personal GitHub account by clicking <kbd>Fork</kbd> on the [main Starlight repo page][sl].
 
@@ -91,7 +91,7 @@ The dev container used for GitHub Codespaces can also be used with [other suppor
 
 ### Making a Pull Request
 
-When making a pull request containing changes impacting users to Starlight or any related packages (`packages/*`), be sure to [add a changeset](https://github.com/changesets/changesets/blob/main/docs/adding-a-changeset.md#i-am-in-a-multi-package-repository-a-mono-repo) that will describe the changes to users.
+When making a pull request containing changes impacting users to Starlight or any related packages (`packages/*`), be sure to [add a changeset](https://changesets.dev/faq#how-do-i-add-a-changeset) that will describe the changes to users.
 Documentation-only (`docs/*`) and non-package (`examples/*`) changes do not need changesets.
 
 ```sh

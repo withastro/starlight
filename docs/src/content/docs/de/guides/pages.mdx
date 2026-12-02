@@ -9,18 +9,18 @@ tableOfContents:
 
 Starlight generiert die HTML-Seiten deiner Website auf der Grundlage deines Inhalts, wobei flexible Optionen über das Markdown-Frontmatter bereitgestellt werden.
 Außerdem haben Starlight-Projekte vollen Zugriff auf [Astros leistungsstarke Werkzeuge zur Seitengenerierung](https://docs.astro.build/de/basics/astro-pages/).
-Dieser Leitfaden zeigt, wie die Seitenerstellung in Starlight funktioniert.
+Diese Anleitung zeigt, wie die Seitenerstellung in Starlight funktioniert.
 
 ## Seiten mit Inhalten
 
 ### Dateiformate
 
 Starlight unterstützt das Verfassen von Inhalten in Markdown und MDX, ohne dass eine Konfiguration erforderlich ist.
-Du kannst die Unterstützung für Markdoc hinzufügen, indem du dem [„Markdoc“ Leitfaden](/de/guides/authoring-content/#markdoc) folgst.
+Du kannst die Unterstützung für Markdoc hinzufügen, indem du der Anleitung [„Markdoc“](/de/guides/authoring-content/#markdoc) folgst.
 
 ### Seiten hinzufügen
 
-Füge neue Seiten zu deiner Website hinzu, indem du `.md` oder `.mdx` Dateien in `src/content/docs/` erstellst.
+Füge neue Seiten zu deiner Website hinzu, indem du `.md`- oder `.mdx`-Dateien in `src/content/docs/` erstellst.
 Verwende Unterordner, um deine Dateien zu organisieren und um mehrere Pfadsegmente zu erstellen.
 
 Die folgende Dateistruktur erzeugt zum Beispiel Seiten unter `example.com/hello-world` und `example.com/reference/faq`:
@@ -75,7 +75,7 @@ Mehr dazu findest du in der [„Seiten“-Anleitung in der Astro-Dokumentation](
 
 ### Das Starlight-Design in eigenen Seiten verwenden
 
-Um das Starlight-Layout in benutzerdefinierten Seiten zu verwenden, umhüllst du deinen Seiteninhalt mit der [Komponente `<StarlightPage />`](#starlightpage-komponente).
+Um das Starlight-Layout in benutzerdefinierten Seiten zu verwenden, umhüllst du deinen Seiteninhalt mit der [`<StarlightPage />`-Komponente](#starlightpage-komponente).
 Das kann hilfreich sein, wenn du Inhalte dynamisch generierst, aber trotzdem das Starlight-Design verwenden willst.
 
 Um Ankerlinks zu Überschriften hinzuzufügen, die den Markdown-Ankerlinkstilen von Starlight entsprechen, kannst du die [`<AnchorHeading>`-Komponente](#anchorheading-komponente) in deinen eigenen Seiten verwenden.
@@ -95,7 +95,7 @@ import CustomComponent from './CustomComponent.astro';
 	</p>
 	<CustomComponent />
 
-	<AnchorHeading level="2" id="erfahre-menr">Erfahre mehr</AnchorHeading>
+	<AnchorHeading level="2" id="erfahre-mehr">Erfahre mehr</AnchorHeading>
 	<p>
 		<a href="https://starlight.astro.build/">
 			Lies mehr in der Starlight-Dokumentation
@@ -106,7 +106,7 @@ import CustomComponent from './CustomComponent.astro';
 
 #### `<StarlightPage>`-Komponente
 
-Die Komponente `<StarlightPage />` rendert eine ganze Seite mit dem Layout und den Stilen von Starlight.
+Die `<StarlightPage />`-Komponente rendert eine ganze Seite mit dem Layout und den Styles von Starlight.
 
 ```astro
 ---
@@ -118,27 +118,27 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 </StarlightPage>
 ```
 
-Die Komponente `<StarlightPage />` akzeptiert die folgenden Eigenschaften.
+Die `<StarlightPage />`-Komponente akzeptiert die folgenden Eigenschaften.
 
 ##### `frontmatter`
 
 **erforderlich**  
 **Typ:** `StarlightPageFrontmatter`
 
-Setzt die [Frontmatter Eigenschaften](/de/reference/frontmatter/) für diese Seite, ähnlich wie Frontmatter in Markdown-Seiten.
+Setzt die [Frontmatter-Eigenschaften](/de/reference/frontmatter/) für diese Seite, ähnlich wie Frontmatter in Markdown-Seiten.
 Die Eigenschaft [`title`](/de/reference/frontmatter/#title-erforderlich) ist erforderlich und alle anderen Eigenschaften sind optional.
 
-Die folgenden Eigenschaften unterscheiden sich von Markdown frontmatter:
+Die folgenden Eigenschaften unterscheiden sich vom Markdown-Frontmatter:
 
 - Die Eigenschaft [`slug`](/de/reference/frontmatter/#slug) wird nicht unterstützt und wird automatisch anhand der URL der benutzerdefinierten Seite gesetzt.
 - Die Option [`editUrl`](/de/reference/frontmatter/#editurl) erfordert eine URL, um einen Bearbeitungslink anzuzeigen.
-- Die Frontmatter-Eigenschaft [`sidebar`](/de/reference/frontmatter/#sidebar), mit der du festlegen kannst, wie die Seite in [autogenerierten Linkgruppen](/de/reference/configuration/#sidebar) erscheint, ist nicht verfügbar. Seiten, die die Komponente `<StarlightPage />` verwenden, sind nicht Teil einer Sammlung und können nicht zu einer automatisch generierten Seitenleistengruppe hinzugefügt werden.
-- Die Option [`draft`](/de/reference/frontmatter/#draft) zeigt nur einen [Hinweis](/de/reference/overrides/#draftcontentnotice) an, dass die Seite ein Entwurf ist, schließt sie aber nicht automatisch von der Produktion aus.
+- Die Frontmatter-Eigenschaft [`sidebar`](/de/reference/frontmatter/#sidebar), mit der du festlegen kannst, wie die Seite in [autogenerierten Linkgruppen](/de/reference/configuration/#sidebar) erscheint, ist nicht verfügbar. Seiten, die die `<StarlightPage />`-Komponente verwenden, sind nicht Teil einer Sammlung und können nicht zu einer automatisch generierten Seitenleistengruppe hinzugefügt werden.
+- Die Option [`draft`](/de/reference/frontmatter/#draft) zeigt nur einen [Hinweis](/de/reference/overrides/#draftcontentnotice) an, dass die Seite ein Entwurf ist, schließt sie aber nicht automatisch von Produktions-Builds aus.
 
 ##### `sidebar`
 
 **Typ:** [`SidebarItem[]`](/de/reference/configuration/#sidebaritem)  
-**Standard:** die Seitenleiste, die auf der Grundlage der [globalen `Sidebar`-Konfiguration](/de/reference/configuration/#sidebar) erzeugt wird
+**Standard:** die Seitenleiste, die auf der Grundlage der [globalen `sidebar`-Konfiguration](/de/reference/configuration/#sidebar) erzeugt wird
 
 Legt eine benutzerdefinierte Navigationsleiste für diese Seite fest.
 Wenn sie nicht gesetzt wird, verwendet die Seite die globale Standard-Seitenleiste.
@@ -159,9 +159,8 @@ Die folgende Seite ersetzt zum Beispiel die Standard-Seitenleiste durch einen Li
 			],
 		},
 	]}
+	>Beispiel-Inhalt.</StarlightPage
 >
-	Beispiel-Inhalt.
-</StarlightPage>
 ```
 
 In der Anleitung [„Seitenleisten-Navigation“](/de/guides/sidebar/) erfährst du mehr über die verfügbaren Optionen zum Anpassen der Seitenleiste.
@@ -190,7 +189,7 @@ Legt die Schreibrichtung für den Inhalt dieser Seite fest.
 
 ##### `lang`
 
-**Typ:** `String`  
+**Typ:** `string`  
 **Standard:** die Sprache des aktuellen Gebietsschemas
 
 Setzt das BCP-47 Sprach-Tag für den Inhalt dieser Seite, z.&nbsp;B. `en`, `zh-CN` oder `pt-BR`.
@@ -204,24 +203,26 @@ Gibt an, ob diese Seite [Fallback-Inhalt](/de/guides/i18n/#fallback-inhalt) verw
 
 #### `<AnchorHeading>`-Komponente
 
-Die Komponente `<AnchorHeading />` rendert ein HTML-Überschriftenelement mit einem klickbaren Anker-Link, der den Markdown-Styles von Starlight entspricht.
+Die `<AnchorHeading />`-Komponente rendert ein HTML-Überschriftenelement mit einem klickbaren Anker-Link, der den Markdown-Styles von Starlight entspricht.
 
 ```astro
 ---
 import AnchorHeading from '@astrojs/starlight/components/AnchorHeading.astro';
 ---
 
-<AnchorHeading level="2" id="unterüberschrift">Unterüberschrift</AnchorHeading>
+<AnchorHeading level="2" id="unterüberschrift">
+	Unterüberschrift
+</AnchorHeading>
 ```
 
-Sie akzeptiert die folgenden Requisiten sowie alle anderen gültigen [globalen HTML-Attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes).
+Sie akzeptiert die folgenden Eigenschaften sowie alle anderen gültigen [globalen HTML-Attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes).
 
 ##### `level`
 
 **erforderlich**  
 **Typ:** `1 | 2 | 3 | 4 | 5 | 6`
 
-Die zu rendernde Überschriftsebene.
+Die zu rendernde Überschriftenebene.
 Zum Beispiel würde `level="1"` ein `<h1>`-Element darstellen.
 
 ##### `id`
@@ -230,4 +231,4 @@ Zum Beispiel würde `level="1"` ein `<h1>`-Element darstellen.
 **Typ:** `string`
 
 Die eindeutige ID für diese Überschrift.
-Dieser wird als `id`-Attribut der gerenderten Überschrift verwendet und das Ankersymbol verlinkt darauf.
+Sie wird als `id`-Attribut der gerenderten Überschrift verwendet und das Ankersymbol verlinkt darauf.

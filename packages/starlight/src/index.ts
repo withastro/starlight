@@ -159,7 +159,6 @@ export default function StarlightIntegration(
 											// speed up dev server start time and prevent restarts.
 											'@astrojs/cloudflare/entrypoints/server',
 											'@astrojs/starlight>i18next',
-											'@astrojs/starlight>js-yaml',
 											'@astrojs/starlight>klona/lite',
 											// TODO: once Expressive Code is refactored/fixed, remove this workaround for
 											// Expressive Code relying on CJS dependencies like postcss not compatible
@@ -174,7 +173,6 @@ export default function StarlightIntegration(
 									},
 								},
 					},
-					scopedStyleStrategy: 'where',
 					// If not already configured, default to prefetching all links on hover.
 					prefetch: config.prefetch ?? { prefetchAll: true },
 					i18n: astroI18nConfig,
@@ -187,7 +185,7 @@ export default function StarlightIntegration(
 
 			'astro:build:done': async (options) => {
 				if (!userConfig.pagefind) return;
-				return starlightPagefind(options);
+				return starlightPagefind(options, userConfig.pagefind);
 			},
 		},
 	};

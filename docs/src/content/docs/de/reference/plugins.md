@@ -48,7 +48,7 @@ interface StarlightPlugin {
 
 **Typ:** `string`
 
-Ein Plugin muss einen eindeutigen Namen angeben, der es beschreibt. Der Name wird verwendet, wenn [Logging-Nachrichten](#logger) sich auf dieses Plugin bezieht und kann von anderen Plugins verwendet werden, um das Vorhandensein dieses Plugins zu erkennen.
+Ein Plugin muss einen eindeutigen Namen angeben, der es beschreibt. Der Name wird verwendet, wenn [Meldungen protokolliert](#logger) werden, die sich auf dieses Plugin beziehen, und kann von anderen Plugins verwendet werden, um das Vorhandensein dieses Plugins zu erkennen.
 
 ## `hooks`
 
@@ -84,7 +84,7 @@ Im folgenden Beispiel injiziert ein Plugin Übersetzungen für einen benutzerdef
 ```ts {6-13} /(injectTranslations)[^(]/
 // plugin.ts
 export default {
-  name: 'plugin-use-translations',
+  name: 'plugin-with-translations',
   hooks: {
     'i18n:setup'({ injectTranslations }) {
       injectTranslations({
@@ -175,7 +175,7 @@ export default {
     'config:setup'({ config, updateConfig }) {
       updateConfig({
         social: [
-          ...config.social,
+          ...(config.social ?? []),
           {
             icon: 'twitter',
             label: 'Twitter',
@@ -219,7 +219,7 @@ export default {
 
 #### `addRouteMiddleware`
 
-**Typ:** `(config: { entrypoint: string; order?: 'pre' | 'post' | 'default'}) => void`
+**Typ:** `(config: { entrypoint: string; order?: 'pre' | 'post' | 'default' }) => void`
 
 Eine Callback-Funktion, um der Website einen [Routen-Middleware-Handler](/de/guides/route-data/) hinzuzufügen.
 
@@ -306,7 +306,7 @@ Im obigen Beispiel wird eine Meldung protokolliert, die die angegebene Info-Meld
 
 Rufe `useTranslations()` mit einem BCP-47-Sprach-Tag auf, um eine Utility-Funktion zu generieren, die Zugriff auf UI-Strings für diese Sprache bietet.
 `useTranslations()` gibt ein Äquivalent der API `Astro.locals.t()` zurück, die in Astro-Komponenten verfügbar ist.
-Weitere Informationen zu den verfügbaren APIs findest du im Leitfaden [„UI-Übersetzungen verwenden“](/de/guides/i18n/#ui-übersetzungen-verwenden).
+Weitere Informationen zu den verfügbaren APIs findest du in der Anleitung [„UI-Übersetzungen verwenden“](/de/guides/i18n/#ui-übersetzungen-verwenden).
 
 ```ts {6}
 // plugin.ts
