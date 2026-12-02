@@ -273,7 +273,7 @@ pagefind: false
 **tipo:** `boolean`  
 **por defecto:** `false`
 
-Establece si esta página debe considerarse como un borrador y no incluirse en las [compilaciones de producción](https://docs.astro.build/es/reference/cli-reference/#astro-build) y [grupos de enlaces autogenerados](/es/guides/sidebar/#grupos-autogenerados). Establece en `true` para marcar una página como borrador y hacerla visible solo durante el desarrollo.
+Establece si esta página debe considerarse como un borrador y no incluirse en las [compilaciones de producción](https://docs.astro.build/es/reference/cli-reference/#astro-build). Establece en `true` para marcar una página como borrador y hacerla visible solo durante el desarrollo.
 
 ```md
 ---
