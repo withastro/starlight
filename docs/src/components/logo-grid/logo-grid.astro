@@ -72,18 +72,11 @@ const { title, cta } = Astro.props;
 			</li>;
 		})}
 	</ul>
-	{
-		cta && (
-			<div class="logo-grid-cta">
-				<LinkButton
-					href={getRelativeLocaleUrl(Astro.currentLocale ?? 'en', '/sponsor/')}
-					icon="heart"
-				>
-					{cta}
-				</LinkButton>
-			</div>
-		)
-	}
+	{cta && <div class="logo-grid-cta">
+		<LinkButton href={getRelativeLocaleUrl(Astro.currentLocale ?? 'en', '/sponsor/')} icon="heart">
+			{cta}
+		</LinkButton>
+	</div>}
 </div>
 
 <style>
