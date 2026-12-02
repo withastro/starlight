@@ -401,7 +401,7 @@ sidebar:
 
 ## Personaliza el esquema del frontmatter
 
-El esquema del frontmatter para la colección de contenido `docs` de Starlight se configura en `src/content/config.ts` usando el auxiliar `docsSchema()`:
+El esquema del frontmatter para la colección de contenido `docs` de Starlight se configura en `src/content.config.ts` usando el auxiliar `docsSchema()`:
 
 ```ts {4,7}
 // src/content.config.ts
@@ -429,7 +429,7 @@ El valor debe ser un [esquema Zod](https://docs.astro.build/es/guides/content-co
 En el siguiente ejemplo, proporcionamos un tipo más estricto para `description` para que sea obligatorio y agregamos un nuevo campo opcional `category`:
 
 ```ts {11-16}
-// src/content/config.ts
+// src/content.config.ts
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { docsLoader } from '@astrojs/starlight/loaders';
@@ -453,7 +453,7 @@ export const collections = {
 Para tomar ventaja del [auxiliar `image()` de Astro](https://docs.astro.build/es/guides/images/#imágenes-en-colecciones-de-contenido), usa una función que devuelva tu extensión de esquema:
 
 ```ts {11-16}
-// src/content/config.ts
+// src/content.config.ts
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { docsLoader } from '@astrojs/starlight/loaders';
