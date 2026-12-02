@@ -33,7 +33,7 @@ La descripción de la página es usada para los metadatos de la página y será 
 
 **tipo**: `string`
 
-Sobreescribe el slug de la página. Consulta [“Definiendo slugs personalizados”](https://docs.astro.build/es/guides/content-collections/#definiendo-slugs-personalizados) en la documentación de Astro para más detalles.
+Sobreescribe el slug de la página. Consulta [“Definiendo IDs personalizados”](https://docs.astro.build/es/guides/content-collections/#definiendo-ids-personalizados) en la documentación de Astro para más detalles.
 
 ### `editUrl`
 
