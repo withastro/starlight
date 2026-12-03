@@ -31,7 +31,7 @@ tableOfContents:
 **Стандартный компонент:** [`ThemeProvider.astro`](https://github.com/withastro/starlight/blob/main/packages/starlight/src/components/ThemeProvider.astro)
 
 Компонент, отображаемый внутри `<head>`, который устанавливает поддержку тёмной/светлой темы.
-Реализация по умолчанию включает в себя встроенный скрипт и `<template>`, используемый скриптом в [`<ThemeSelect />`](#themeselect).
+Реализация по умолчанию включает в себя встроенный скрипт, который устанавливает тему при загрузке страницы.
 
 ---
 
