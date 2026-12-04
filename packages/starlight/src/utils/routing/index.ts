@@ -101,9 +101,12 @@ export function getRouteBySlugParam(slugParam: string | undefined): Route | unde
 }
 
 function getPaths(): Path[] {
-	return routes.map((route) => ({
-		params: { slug: slugToParam(route.id) },
-	}));
+	return (
+		routes
+			// The injected 404 route renders a user’s `404` entry, which would conflict with this path.
+			.filter((route) => config.disable404Route || route.id !== '404')
+			.map((route) => ({ params: { slug: slugToParam(route.id) } }))
+	);
 }
 export const paths = getPaths();
 
