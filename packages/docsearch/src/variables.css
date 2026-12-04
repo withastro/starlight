@@ -50,10 +50,9 @@
 	/* animations */
 	--shimmer-bg: linear-gradient(
 		90deg,
-		rgb(224 227 232) 0%,
-		var(--docsearch-muted-color) 20%,
-		var(--docsearch-muted-color) 60%,
-		rgb(224 227 232) 95%
+		var(--docsearch-primary-color) 0%,
+		var(--docsearch-text-color) 50%,
+		var(--docsearch-primary-color) 100%
 	);
 	--docsearch-dropdown-menu-background: var(--sl-color-black);
 	--docsearch-dropdown-menu-item-hover-background: var(--sl-color-gray-6);
