@@ -1,9 +1,10 @@
-import { type GetStaticPathsResult } from 'astro';
+import type { APIContext, GetStaticPathsResult } from 'astro';
 import { getCollection } from 'astro:content';
 import config from 'virtual:starlight/user-config';
 import { expect, test, vi } from 'vitest';
 import { routes, paths, getRouteBySlugParam } from '../../src/utils/routing';
 import { slugToParam } from '../../src/utils/slugs';
+import { getRoute } from '../../src/utils/routing/data';
 import type { Route } from '../../src/utils/routing/types';
 
 vi.mock('astro:content', async () =>
@@ -48,9 +49,6 @@ test('routes have locale data added', () => {
 test('paths contain normalized slugs for path parameters', () => {
 	const expectedPaths: GetStaticPathsResult = [
 		{
-			params: { slug: '404' },
-		},
-		{
 			params: { slug: undefined },
 		},
 		{
@@ -59,6 +57,13 @@ test('paths contain normalized slugs for path parameters', () => {
 	];
 
 	expect(paths).toEqual(expectedPaths);
+});
+
+test('the 404 route renders the 404 entry, which paths leave out', () => {
+	const route = getRoute({ params: {}, locals: { t: () => '' } } as unknown as APIContext);
+
+	expect(route.entry.data.title).toBe('Not found');
+	expect(paths).not.toContainEqual({ params: { slug: '404' } });
 });
 
 test('routes can be retrieved from their path parameters', () => {
