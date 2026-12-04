@@ -69,7 +69,11 @@ export default defineConfig({
 					attrs: { property: 'og:image:alt', content: ogImageAlt },
 				},
 			],
-			customCss: ['./src/assets/landing.css'],
+			customCss: [
+				'./src/assets/landing.css',
+				'@fontsource-variable/vazirmatn',
+				'./src/assets/persian-font.css',
+			],
 			locales,
 			sidebar: [
 				{
