@@ -8,9 +8,11 @@ interface Props {
 }
 
 const { icon, label } = Astro.props;
+// Notices are UI strings, so use the UI locale even when the page shows fallback content.
+const { lang, dir } = Astro.locals.starlightRoute;
 ---
 
-<p class="sl-flex">
+<p class="sl-flex" lang={lang} dir={dir}>
 	<Icon name={icon} size="1.5em" color="var(--sl-color-orange-high)" />
 	<span>{label}</span>
 </p>

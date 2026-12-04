@@ -1,8 +1,8 @@
 ---
-const { lang, lastUpdated } = Astro.locals.starlightRoute;
+const { dir, lang, lastUpdated } = Astro.locals.starlightRoute;
 ---
 
-{lastUpdated && <p>
+{lastUpdated && <p lang={lang} dir={dir}>
 	{Astro.locals.t('page.lastUpdated')}{' '}
 	<time datetime={lastUpdated.toISOString()}>
 		{lastUpdated.toLocaleDateString(lang, { dateStyle: 'medium', timeZone: 'UTC' })}
