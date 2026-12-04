@@ -113,3 +113,9 @@
 	/* Restore underline on links in AI responses to match Starlight’s styles and improve accessibility. */
 	text-decoration: underline;
 }
+/* Override “shimmer” animation in AskAI screen to match site theming. */
+[data-theme]
+	:is(.DocSearch-AskAiScreen-MessageContent-Thinking, .DocSearch-AskAi-Thinking-Skeleton) {
+	--shimmer-gradient: var(--docsearch-primary-color) 0%, var(--docsearch-text-color) 50%,
+		var(--docsearch-primary-color) 100%;
+}
