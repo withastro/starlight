@@ -23,38 +23,53 @@ const {
 <style>
 	@layer starlight.components {
 		:global(:root) {
-			--sl-badge-default-border: var(--sl-color-accent);
+			--sl-badge-default-border: color-mix(
+				in srgb,
+				var(--sl-color-accent) 42%,
+				var(--sl-color-accent-low)
+			);
 			--sl-badge-default-bg: var(--sl-color-accent-low);
-			--sl-badge-default-text: #fff;
+			--sl-badge-default-text: var(--sl-color-accent-high);
 
-			--sl-badge-note-border: var(--sl-color-blue);
+			--sl-badge-note-border: color-mix(
+				in srgb,
+				var(--sl-color-blue) 42%,
+				var(--sl-color-blue-low)
+			);
 			--sl-badge-note-bg: var(--sl-color-blue-low);
-			--sl-badge-note-text: #fff;
+			--sl-badge-note-text: var(--sl-color-blue-high);
 
-			--sl-badge-danger-border: var(--sl-color-red);
+			--sl-badge-danger-border: color-mix(
+				in srgb,
+				var(--sl-color-red) 42%,
+				var(--sl-color-red-low)
+			);
 			--sl-badge-danger-bg: var(--sl-color-red-low);
-			--sl-badge-danger-text: #fff;
+			--sl-badge-danger-text: var(--sl-color-red-high);
 
-			--sl-badge-success-border: var(--sl-color-green);
+			--sl-badge-success-border: color-mix(
+				in srgb,
+				var(--sl-color-green) 42%,
+				var(--sl-color-green-low)
+			);
 			--sl-badge-success-bg: var(--sl-color-green-low);
-			--sl-badge-success-text: #fff;
+			--sl-badge-success-text: var(--sl-color-green-high);
 
-			--sl-badge-caution-border: var(--sl-color-orange);
+			--sl-badge-caution-border: color-mix(
+				in srgb,
+				var(--sl-color-orange) 42%,
+				var(--sl-color-orange-low)
+			);
 			--sl-badge-caution-bg: var(--sl-color-orange-low);
-			--sl-badge-caution-text: #fff;
+			--sl-badge-caution-text: var(--sl-color-orange-high);
 
-			--sl-badge-tip-border: var(--sl-color-purple);
+			--sl-badge-tip-border: color-mix(
+				in srgb,
+				var(--sl-color-purple) 42%,
+				var(--sl-color-purple-low)
+			);
 			--sl-badge-tip-bg: var(--sl-color-purple-low);
-			--sl-badge-tip-text: #fff;
-		}
-
-		:global([data-theme='light']:root) {
-			--sl-badge-default-bg: var(--sl-color-accent-high);
-			--sl-badge-note-bg: var(--sl-color-blue-high);
-			--sl-badge-danger-bg: var(--sl-color-red-high);
-			--sl-badge-success-bg: var(--sl-color-green-high);
-			--sl-badge-caution-bg: var(--sl-color-orange-high);
-			--sl-badge-tip-bg: var(--sl-color-purple-high);
+			--sl-badge-tip-text: var(--sl-color-purple-high);
 		}
 
 		.sl-badge {
