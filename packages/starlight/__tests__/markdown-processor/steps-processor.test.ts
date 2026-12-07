@@ -111,3 +111,10 @@ test('custom property for start count does not interfere with custom styles', ()
 		`"<ol start="20" style="--sl-steps-start: 19;color: red" role="list" class="sl-steps"><li>Step one</li></ol>"`
 	);
 });
+
+test('preserves `<template>` content in steps', () => {
+	const { html } = processSteps(
+		'<ol><li><div><template shadowrootmode="open"><slot></slot></template><p>Step</p></div></li></ol>'
+	);
+	expect(html).toContain('<template shadowrootmode="open"><slot></slot></template>');
+});

@@ -1,8 +1,8 @@
 import { select } from 'hast-util-select';
 import { toHtml } from 'hast-util-to-html';
-import { htmlToHast } from 'satteri';
 import { CONTINUE, SKIP, visit } from 'unist-util-visit';
 import type { StarlightIcon } from '../components-internals/Icons';
+import { htmlFragmentToHast } from './html-to-hast';
 
 interface Panel {
 	panelId: string;
@@ -40,7 +40,7 @@ const focusableElementSelectors = [
  * @param index The index of the `<Tabs>` component on the page.
  */
 export const processPanels = (html: string, index: number) => {
-	const tree = htmlToHast(html, { fragment: true });
+	const tree = htmlFragmentToHast(html);
 	const panels: Panel[] = [];
 	let isFirst = true;
 	let count = 0;

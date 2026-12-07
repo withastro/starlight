@@ -110,3 +110,14 @@ test('processes a tab item icon', () => {
 	expect(panels).toHaveLength(1);
 	expect(panels?.[0]?.icon).toBe(icon);
 });
+
+test('preserves `<template>` content in tab items', () => {
+	const slot =
+		'<div class="host"><template shadowrootmode="open"><style>p { color: red }</style><slot></slot></template><p>Light DOM content</p></div>';
+	const input = TabItem({ label: 'Preview', slot });
+	const { html } = processPanels(input, 11);
+
+	expect(html).toMatchInlineSnapshot(
+		`"<div id="tab-panel-11-0" aria-labelledby="tab-11-0" role="tabpanel" tabindex="0"><div class="host"><template shadowrootmode="open"><style>p { color: red }</style><slot></slot></template><p>Light DOM content</p></div></div>"`
+	);
+});

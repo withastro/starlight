@@ -2,7 +2,7 @@ import { AstroError } from 'astro/errors';
 import type { Element, Root } from 'hast';
 import { format } from 'hast-util-format';
 import { toHtml } from 'hast-util-to-html';
-import { htmlToHast } from 'satteri';
+import { htmlFragmentToHast } from './html-to-hast';
 
 const prettyPrintHtml = (tree: Root) => {
 	format(tree);
@@ -14,7 +14,7 @@ const prettyPrintHtml = (tree: Root) => {
  * @param html Inner HTML passed to the `<Steps>` component.
  */
 export const processSteps = (html: string | undefined) => {
-	const tree = htmlToHast(html ?? '', { fragment: true }) as Root;
+	const tree = htmlFragmentToHast(html ?? '');
 	const rootElements = tree.children.filter(
 		(item): item is Element =>
 			item.type === 'element' &&
