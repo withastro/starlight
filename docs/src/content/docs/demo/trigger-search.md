@@ -10,4 +10,6 @@ TODO(HiDeoo) Delete this page.
 
 This page exists to test a public API for searching with the Pagefind search component.
 
-When opening the search modal from this page, a search for the word `test` should be performed by default.
+First, run `pnpm pagefind` in the `docs/` directory to generate the search index.
+
+Then, when opening the search modal from this page, a search for the word `test` should be performed by default.
