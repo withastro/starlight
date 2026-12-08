@@ -505,6 +505,8 @@ Pagefind не может быть включен, если для парамет
 
 - Смотрите [Настройка ранжирования результатов Pagefind (English)](https://pagefind.app/docs/ranking/) в документации Pagefind для получения дополнительных сведений об использовании опции `pagefind.ranking` для управления порядком сортировки результатов поиска.
 - Смотрите [Поиск по нескольким сайтам (English)](https://pagefind.app/docs/multisite/) в документации Pagefind для получения дополнительных сведений об использовании опции `pagefind.mergeIndex` для управления поиском по нескольким сайтам.
+- Смотрите [Исключение селекторов (English)](https://pagefind.app/docs/config-options/#exclude-selectors) и [Включение символов (English)](https://pagefind.app/docs/config-options/#include-characters) в документации Pagefind для получения дополнительных сведений об использовании опции `pagefind.index` для настройки индексации содержимого.
+  (Другие параметры индексации Pagefind недоступны в Starlight.)
 
 #### `PagefindOptions`
 
@@ -521,6 +523,10 @@ interface PagefindOptions {
 		language?: string;
 		ranking?: PagefindRankingOptions;
 	}>;
+	index?: {
+		excludeSelectors?: string[];
+		includeCharacters?: string;
+	};
 }
 
 interface PagefindRankingOptions {

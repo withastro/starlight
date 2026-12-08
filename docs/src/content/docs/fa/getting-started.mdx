@@ -1,0 +1,140 @@
+---
+title: شروع کار
+description: ساخت وب‌سایت مستندات خود را با Starlight، ابزار مستندسازی Astro، شروع کنید.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Starlight یک قالب مستندسازی با امکانات کامل است که بر پایه فریم‌ورک [Astro](https://astro.build) ساخته شده است.
+در این راهنما یک پروژه جدید با Starlight راه‌اندازی می‌کنیم.
+اگر از قبل پروژه‌ای با Astro دارید، برای اضافه کردن Starlight به آن [راهنمای راه‌اندازی دستی](/fa/manual-setup/) را ببینید.
+
+## شروع سریع
+
+### ساخت پروژه جدید
+
+برای ساخت یک پروژه جدید با Astro و Starlight، یکی از دستورهای زیر را در ترمینال اجرا کنید.
+
+<Tabs syncKey="pkg">
+<TabItem label="npm">
+
+```sh
+npm create astro@latest -- --template starlight
+```
+
+</TabItem>
+<TabItem label="pnpm">
+
+```sh
+pnpm create astro --template starlight
+```
+
+</TabItem>
+<TabItem label="Yarn">
+
+```sh
+yarn create astro --template starlight
+```
+
+</TabItem>
+</Tabs>
+
+این دستور [پوشه پروژه](/fa/guides/project-structure/) را با همه فایل‌ها و تنظیمات لازم برای وب‌سایت شما می‌سازد.
+
+:::tip[Starlight را امتحان کنید]
+اگر می‌خواهید Starlight را در مرورگر امتحان کنید، [الگو را در StackBlitz باز کنید](https://stackblitz.com/github/withastro/starlight/tree/main/examples/basics).
+:::
+
+### اجرای سرور توسعه
+
+وقتی به‌صورت محلی کار می‌کنید، با [سرور توسعه Astro](https://docs.astro.build/en/reference/cli-reference/#astro-dev) می‌توانید پیش‌نمایش وب‌سایت را ببینید. با هر تغییر، مرورگر صفحه را خودکار به‌روزرسانی می‌کند.
+
+برای راه‌اندازی سرور توسعه، دستور مناسب را از بین گزینه‌های زیر در پوشه پروژه اجرا کنید.
+
+<Tabs syncKey="pkg">
+<TabItem label="npm">
+
+```sh
+npm run dev
+```
+
+</TabItem>
+<TabItem label="pnpm">
+
+```sh
+pnpm dev
+```
+
+</TabItem>
+<TabItem label="Yarn">
+
+```sh
+yarn dev
+```
+
+</TabItem>
+</Tabs>
+
+بعد از اجرای دستور، ترمینال آدرس پیش‌نمایش محلی را نشان می‌دهد.
+این آدرس را در مرورگر باز کنید تا وب‌سایت را ببینید.
+
+### افزودن محتوا
+
+می‌توانید محتوای جدید ایجاد کنید یا فایل‌هایی را که از قبل دارید به Starlight اضافه کنید.
+
+برای اضافه کردن صفحه‌های جدید، در پوشه `src/content/docs/` فایل مارک‌داون بسازید.
+
+برای جزئیات بیشتر درباره مسیریابی مبتنی بر فایل و پشتیبانی از MDX و Markdoc، [راهنمای «صفحه‌ها»](/fa/guides/pages/) را ببینید.
+
+### گام‌های بعدی
+
+- **پیکربندی** — گزینه‌های رایج را در راهنمای [«سفارشی‌سازی Starlight»](/fa/guides/customization/) ببینید.
+- **ناوبری** — نوار کناری را با [راهنمای ناوبری نوار کناری](/fa/guides/sidebar/) تنظیم کنید.
+- **کامپوننت‌ها** — کارت‌ها، تب‌ها و دیگر کامپوننت‌های داخلی را در [راهنمای کامپوننت‌ها](/fa/components/using-components/) ببینید.
+- **گسترش** — در فهرست‌های [افزونه‌ها](/fa/resources/plugins/) و [قالب‌ها](/fa/resources/themes/) نمونه‌هایی را که کاربران Starlight ساخته‌اند پیدا کنید.
+- **انتشار** — وقتی آماده انتشار وب‌سایت هستید، [راهنمای استقرار در مستندات Astro](https://docs.astro.build/en/guides/deploy/) را دنبال کنید.
+
+## به‌روزرسانی Starlight
+
+:::tip
+Starlight هنوز در مرحله بتاست و مرتب به‌روزرسانی می‌شود و بهبود می‌یابد.
+Starlight را به‌روز نگه دارید!
+:::
+
+Starlight یک integration برای Astro است. برای به‌روزرسانی Starlight و بقیه بسته‌های Astro، دستور مناسب را در ترمینال اجرا کنید.
+
+<Tabs syncKey="pkg">
+<TabItem label="npm">
+
+```sh
+npx @astrojs/upgrade
+```
+
+</TabItem>
+<TabItem label="pnpm">
+
+```sh
+pnpm dlx @astrojs/upgrade
+```
+
+</TabItem>
+<TabItem label="Yarn">
+
+```sh
+yarn dlx @astrojs/upgrade
+```
+
+</TabItem>
+</Tabs>
+
+همه تغییرات هر نسخه در [فهرست تغییرات Starlight](https://github.com/withastro/starlight/blob/main/packages/starlight/CHANGELOG.md) آمده است.
+
+## رفع اشکال در Starlight
+
+مرجع [پیکربندی پروژه](/fa/reference/configuration/) و [تنظیمات Frontmatter هر صفحه](/fa/reference/frontmatter/) را بررسی کنید تا از تنظیمات و عملکرد وب‌سایت خود مطمئن شوید.
+راهنماهای نوار کناری هم روش اضافه کردن محتوا و سفارشی‌سازی وب‌سایت را توضیح می‌دهند.
+
+اگر پاسخ پرسشتان را اینجا پیدا نکردید، [مستندات کامل Astro](https://docs.astro.build) را ببینید.
+چون Starlight بر پایه Astro ساخته شده، آشنایی با نحوه کار Astro می‌تواند به حل مشکل کمک کند.
+
+همچنین می‌توانید [مشکلات گزارش‌شده Starlight در GitHub](https://github.com/withastro/starlight/issues) را بررسی کنید یا در [دیسکورد Astro](https://astro.build/chat/) از جامعه کاربران کمک بگیرید. سؤال‌هایتان را با برچسب `starlight` در انجمن `#support` بپرسید. برای گفت‌وگو درباره توسعه Starlight و موضوعات دیگر هم به کانال `#starlight` سر بزنید.
