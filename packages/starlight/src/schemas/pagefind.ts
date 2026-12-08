@@ -15,7 +15,7 @@ export interface PagefindUserConfig {
 	 *
 	 * The default value is `false`.
 	 *
-	 * @see https://pagefind.app/docs/components/filter-pane/
+	 * @see https://pagefind.app/docs/components/filter-pane/#filter-visibility
 	 */
 	showEmptyFilters?: boolean | undefined;
 	/**
@@ -24,7 +24,7 @@ export interface PagefindUserConfig {
 	 * By default, all filters are collapsed, except when there is only one filter with 6 or fewer
 	 * values.
 	 *
-	 * @see https://pagefind.app/docs/components/filter-pane/
+	 * @see https://pagefind.app/docs/components/filter-pane/#auto-open-behavior
 	 */
 	openFilters?: string[] | undefined;
 	/**
