@@ -37,8 +37,9 @@ const headingTree = htmlToHast(headingHTML, { fragment: true });
 
 // Strip out elements that should not be part of the accessible label, such as scripts, styles, and
 // templates that Astro could render for islands.
+const blockedElements = new Set(['script', 'style', 'template']);
 visit(headingTree, 'element', (node, index, parent) => {
-	if (parent && index !== undefined && ['script', 'style', 'template'].includes(node.tagName)) {
+	if (parent && index !== undefined && blockedElements.has(node.tagName)) {
 		parent.children.splice(index, 1);
 		return index;
 	}
