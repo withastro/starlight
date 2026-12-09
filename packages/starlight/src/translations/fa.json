@@ -24,9 +24,9 @@
   "aside.tip": "نکته",
   "aside.caution": "احتیاط",
   "aside.danger": "خطر",
-	"expressiveCode.terminalWindowFallbackTitle": "پنجرهٔ ترمینال",
-	"expressiveCode.copyButtonTooltip": "کپی در حافظهٔ موقت",
-	"expressiveCode.copyButtonCopied": "کپی شد!",
+  "expressiveCode.terminalWindowFallbackTitle": "پنجرهٔ ترمینال",
+  "expressiveCode.copyButtonTooltip": "کپی در حافظهٔ موقت",
+  "expressiveCode.copyButtonCopied": "کپی شد!",
   "fileTree.directory": "پوشه",
   "builtWithStarlight.label": "ساخته‌شده با Starlight",
   "heading.anchorLabel": "بخش با عنوان «{{title}}»"
