@@ -82,7 +82,7 @@ title: 部分的にインデックスされるページ
 
    </Tabs>
 
-2. `astro.config.mjs`でStarlightの[`plugins`](/ja/reference/configuration/#plugins)設定にDocSearchを追加し、Algoliaの`appId`、`apiKey`、`indexName`を渡します。
+2. `astro.config.mjs`でStarlightの[`plugins`](/ja/reference/configuration/#plugins)設定にDocSearchを追加し、Algoliaの`appId`、`apiKey`、`indices`を渡します。
 
    ```js ins={4,10-16}
    // astro.config.mjs
@@ -98,7 +98,7 @@ title: 部分的にインデックスされるページ
    				starlightDocSearch({
    					appId: 'YOUR_APP_ID',
    					apiKey: 'YOUR_SEARCH_API_KEY',
-   					indexName: 'YOUR_INDEX_NAME',
+   					indices: ['YOUR_INDEX_NAME'],
    				}),
    			],
    		}),
@@ -114,14 +114,15 @@ title: 部分的にインデックスされるページ
 
 Starlight DocSearchプラグインでは、以下のインラインオプションによりDocSearchコンポーネントをカスタマイズできます。
 
+- `indices`: 検索するAlgoliaのインデックスを設定します。各エントリーにはインデックス名か、`name`とオプションの`searchParameters`オブジェクトを持つオブジェクトを指定できます。`searchParameters`は、そのインデックスの[Algoliaの検索パラメータ](https://www.algolia.com/doc/api-reference/search-api-parameters/)をカスタマイズします。
 - `maxResultsPerGroup`: 各検索グループに表示される結果の最大数を制限します。デフォルトは`5`です。
 - `disableUserPersonalization`: DocSearchがユーザーの最近の検索やお気に入りをローカルストレージに保存しないようにします。デフォルトは`false`です。
 - `insights`: Algolia Insightsプラグインを有効にし、DocSearchインデックスに検索イベントを送信します。デフォルトは`false`です。
-- `searchParameters`: [Algoliaの検索パラメータ](https://www.algolia.com/doc/api-reference/search-api-parameters/)をカスタマイズするオブジェクトです。
+- `askAi`: [Algolia Agent Studio](https://docsearch.algolia.com/docs/agent-studio/getting-started/)のエージェントのIDを指定して、Ask AIを有効にします。Ask AIのその他のオプションをカスタマイズするには、[「その他のDocSearchオプション」](#その他のdocsearchオプション)を参照してください。
 
 ##### その他のDocSearchオプション
 
-`transformItems()`や`resultsFooterComponent()`などの関数オプションをDocSearchコンポーネントに渡すには、別の設定ファイルが必要です。
+`transformItems()`や`resultsFooterComponent()`などの関数オプションを含む、その他のオプションをDocSearchコンポーネントに渡すには、別の設定ファイルが必要です。
 
 <Steps>
 
@@ -134,7 +135,7 @@ Starlight DocSearchプラグインでは、以下のインラインオプショ�
    export default {
    	appId: 'YOUR_APP_ID',
    	apiKey: 'YOUR_SEARCH_API_KEY',
-   	indexName: 'YOUR_INDEX_NAME',
+   	indices: ['YOUR_INDEX_NAME'],
    	getMissingResultsUrl({ query }) {
    		return `https://github.com/algolia/docsearch/issues/new?title=${encodeURIComponent(query)}`;
    	},
@@ -166,11 +167,13 @@ Starlight DocSearchプラグインでは、以下のインラインオプショ�
 
 </Steps>
 
-サポートされているすべてのオプションについては、[DocSearchのJavaScriptクライアントAPIリファレンス](https://docsearch.algolia.com/docs/api/)を参照してください。
+サポートされているすべてのオプションについては、[DocSearchのJavaScriptクライアントAPIリファレンス](https://docsearch.algolia.com/docs/packages/js/api-reference/)を参照してください。
 
 #### DocSearch UIを翻訳する
 
 DocSearchはデフォルトで英語のUI文字列のみを提供しています。Starlightの組み込みの[国際化の仕組み](/ja/guides/i18n/#starlightのuiを翻訳する)を使って、モーダルのUIを翻訳できます。
+
+import DocSearchUIStringsList from '~/components/docsearch-ui-strings-list.astro';
 
 <Steps>
 
@@ -194,41 +197,9 @@ DocSearchはデフォルトで英語のUI文字列のみを提供しています
 
 2. `src/content/i18n/`のJSONファイルに翻訳を追加します。
 
-   以下はDocSearchで使われる英語のデフォルトです。
+   <DocSearchUIStringsList title="DocSearchで使われる英語のデフォルト" />
 
-   ```json title="src/content/i18n/en.json"
-   {
-   	"docsearch.searchBox.resetButtonTitle": "Clear the query",
-   	"docsearch.searchBox.resetButtonAriaLabel": "Clear the query",
-   	"docsearch.searchBox.cancelButtonText": "Cancel",
-   	"docsearch.searchBox.cancelButtonAriaLabel": "Cancel",
-   	"docsearch.searchBox.searchInputLabel": "Search",
-
-   	"docsearch.startScreen.recentSearchesTitle": "Recent",
-   	"docsearch.startScreen.noRecentSearchesText": "No recent searches",
-   	"docsearch.startScreen.saveRecentSearchButtonTitle": "Save this search",
-   	"docsearch.startScreen.removeRecentSearchButtonTitle": "Remove this search from history",
-   	"docsearch.startScreen.favoriteSearchesTitle": "Favorite",
-   	"docsearch.startScreen.removeFavoriteSearchButtonTitle": "Remove this search from favorites",
-
-   	"docsearch.errorScreen.titleText": "Unable to fetch results",
-   	"docsearch.errorScreen.helpText": "You might want to check your network connection.",
-
-   	"docsearch.footer.selectText": "to select",
-   	"docsearch.footer.selectKeyAriaLabel": "Enter key",
-   	"docsearch.footer.navigateText": "to navigate",
-   	"docsearch.footer.navigateUpKeyAriaLabel": "Arrow up",
-   	"docsearch.footer.navigateDownKeyAriaLabel": "Arrow down",
-   	"docsearch.footer.closeText": "to close",
-   	"docsearch.footer.closeKeyAriaLabel": "Escape key",
-   	"docsearch.footer.searchByText": "Search by",
-
-   	"docsearch.noResultsScreen.noResultsText": "No results for",
-   	"docsearch.noResultsScreen.suggestedQueryText": "Try searching for",
-   	"docsearch.noResultsScreen.reportMissingResultsText": "Believe this query should return results?",
-   	"docsearch.noResultsScreen.reportMissingResultsLinkText": "Let us know."
-   }
-   ```
+   Ask AIを有効にすると、DocSearchモーダルのプレースホルダーには、Starlightの[`search.label`UI文字列](/ja/guides/i18n/#starlightのuiを翻訳する)ではなく`Search docs or ask AI a question`が表示されます。これは`docsearch.searchBox.placeholderText`UI文字列を使って翻訳します。
 
 </Steps>
 
