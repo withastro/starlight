@@ -22,7 +22,7 @@ interface Path extends GetStaticPathsItem {
 const normalizeIndexSlug = (slug: string) => (slug === 'index' ? '' : slug);
 
 /** Normalize a collection entry. */
-export function normalizeCollectionEntry(entry: StarlightDocsCollectionEntry): StarlightDocsEntry {
+function normalizeCollectionEntry(entry: StarlightDocsCollectionEntry): StarlightDocsEntry {
 	return {
 		...entry,
 		// The `id` is a slug and should be normalized.
