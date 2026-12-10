@@ -25,8 +25,10 @@ export type UserI18nKeys = keyof RemoveIndexSignature<UserI18nSchema>;
 async function loadTranslations() {
 	// Briefly silence logging when a project has no i18n collection.
 	// Astro logs this warning with `console.info()` since v7.3 and with `console.warn()` before.
+	// Custom loggers not using these console methods are not silenced.
 	// TODO: use `getCollectionsMetadata()` to check for the i18n collection instead once Starlight
 	// uses collection metadata.
+	// https://github.com/withastro/roadmap/blob/rfc/enhanced-content-collections/proposals/0065-enhanced-content-collections.md#collection-metadata
 	const { info, warn } = console;
 	console.info = console.warn = () => {};
 	const userTranslations: Record<string, UserI18nSchema> = Object.fromEntries(
