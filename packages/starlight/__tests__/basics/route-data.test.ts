@@ -3,6 +3,7 @@ import { getRouteDataTestContext } from '../test-utils';
 import type { APIContext } from 'astro';
 import { generateRouteData, getRoute } from '../../src/utils/routing/data';
 import { routes } from '../../src/utils/routing';
+import { useTranslations } from '../../src/utils/translations';
 
 vi.mock('astro:content', async () =>
 	(await import('../test-utils')).mockedAstroContent({
@@ -91,10 +92,10 @@ test('uses explicit last updated date from frontmatter', () => {
 	expect(data.lastUpdated).toEqual(route.entry.data.lastUpdated);
 });
 
-test('the 404 route falls back to a built-in page without a 404 entry', () => {
-	const t = () => 'Page not found.';
-	const route = getRoute({ params: {}, locals: { t } } as unknown as APIContext);
+test('the 404 route falls back to the built-in page without a 404 entry', () => {
+	const t = useTranslations('en');
+	const { entry } = getRoute({ params: {}, locals: { t } } as APIContext);
 
-	expect(route.entry.data.title).toBe('404');
-	expect(route.entry.data.hero?.tagline).toBe('Page not found.');
+	expect(entry.data.title).toBe('404');
+	expect(entry.data.hero?.tagline).toBe(t('404.text'));
 });
