@@ -103,7 +103,7 @@ export function getRouteBySlugParam(slugParam: string | undefined): Route | unde
 function getPaths(): Path[] {
 	return (
 		routes
-			// The injected 404 route renders a user’s `404` entry, which would conflict with this path.
+			// Filter out the `404` entry when the 404 route is enabled, as that route already renders it.
 			.filter((route) => config.disable404Route || route.id !== '404')
 			.map((route) => ({ params: { slug: slugToParam(route.id) } }))
 	);
