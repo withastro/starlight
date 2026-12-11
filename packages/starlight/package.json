@@ -90,7 +90,6 @@
     "pagefind": "^1.5.2",
     "remark-directive": "^4.0.0",
     "satteri": "^0.10.3",
-    "ultrahtml": "^1.6.0",
     "unified": "^11.0.5",
     "unist-util-visit": "^5.1.0",
     "vfile": "^6.0.3",
