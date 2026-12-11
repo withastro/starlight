@@ -1,5 +1,17 @@
 # @astrojs/starlight
 
+## 0.43.3
+
+### Patch Changes
+
+- [#4465](https://github.com/withastro/starlight/pull/4465) [`bb80c1c`](https://github.com/withastro/starlight/commit/bb80c1ca471397a215675c8ccafebc656a32295e) Thanks [@marcalexiei](https://github.com/marcalexiei)! - Fixes an issue where draft 404 pages were included in production builds.
+
+- [#4478](https://github.com/withastro/starlight/pull/4478) [`29c3c9d`](https://github.com/withastro/starlight/commit/29c3c9d857ec83f49298e599e3ef2cfb89b2a924) Thanks [@HiDeoo](https://github.com/HiDeoo)! - Fixes the accessible label of anchor links rendered by the `<AnchorHeading>` component for headings containing special characters like `&` or `<`.
+
+- [#4465](https://github.com/withastro/starlight/pull/4465) [`bb80c1c`](https://github.com/withastro/starlight/commit/bb80c1ca471397a215675c8ccafebc656a32295e) Thanks [@marcalexiei](https://github.com/marcalexiei)! - Removes unnecessary build warnings related to the `i18n` collection and 404 pages.
+
+- [#4475](https://github.com/withastro/starlight/pull/4475) [`3b1d80b`](https://github.com/withastro/starlight/commit/3b1d80b87b887dbe3ec980a7265f46dbf64d6c30) Thanks [@mohammad-modares](https://github.com/mohammad-modares)! - Improves Persian UI translations
+
 ## 0.43.2
 
 ### Patch Changes
