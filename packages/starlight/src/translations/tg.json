@@ -2,7 +2,6 @@
   "skipLink.label": "Гузаштан ба мундариҷа",
   "search.label": "Ҷустуҷӯ",
   "search.ctrlKey": "Ctrl",
-  "search.cancelLabel": "Бекор кардан",
   "search.devWarning": "Ҷустуҷӯ танҳо дар сохти ниҳоии сомона дастрас аст. \nБарои санҷиши маҳаллӣ сомонаро сохта, пешнамоиш кунед.",
   "themeSelect.accessibleLabel": "Мавзӯъро интихоб кунед",
   "themeSelect.dark": "Торик",
@@ -33,13 +32,9 @@
   "expressiveCode.terminalWindowFallbackTitle": "Равзанаи терминал",
 
   "pagefind.clear_search": "Пок кардан",
-  "pagefind.load_more": "Бештар бор кардан",
   "pagefind.search_label": "Ҷустуҷӯ дар ин сомона",
-  "pagefind.filters_label": "Филтрҳо",
   "pagefind.zero_results": "Барои [SEARCH_TERM] натиҷа ёфт нашуд",
   "pagefind.many_results": "[COUNT] натиҷа барои [SEARCH_TERM]",
   "pagefind.one_result": "[COUNT] натиҷа барои [SEARCH_TERM]",
-  "pagefind.alt_search": "Барои [SEARCH_TERM] натиҷа ёфт нашуд. Ба ҷойи он натиҷаҳо барои [DIFFERENT_TERM] нишон дода мешаванд",
-  "pagefind.search_suggestion": "Барои [SEARCH_TERM] натиҷа ёфт нашуд. Яке аз ҷустуҷӯҳои зеринро санҷед:",
   "pagefind.searching": "Ҷустуҷӯи [SEARCH_TERM]..."
 }

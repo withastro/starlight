@@ -44,6 +44,26 @@ This text will be hidden from search.
 </div>
 ```
 
+## Control the search UI programmatically
+
+Starlight exposes the [Pagefind Component UI instance](https://pagefind.app/docs/custom-components/) used by its search modal so you can control it from client-side scripts, for example to pre-fill a search query or pre-select filters.
+
+Use the `getPagefindInstance()` utility from `@astrojs/starlight/pagefind` in a `<script>` tag to get the instance and call any of its [supported methods](https://pagefind.app/docs/custom-components/#triggering-searches):
+
+```astro title="src/components/PrefilledSearch.astro"
+<script>
+	import { getPagefindInstance } from '@astrojs/starlight/pagefind';
+
+	const pagefind = await getPagefindInstance();
+
+	// Search for “components” in the search modal.
+	pagefind.triggerSearch('components');
+</script>
+```
+
+Like Starlight's search, the Pagefind instance is only available in production builds.
+The promise returned by `getPagefindInstance()` rejects in development mode or when the default search component is not rendered, for example when [`pagefind`](/reference/configuration/#pagefind) is disabled or if you [override the `Search` component](/reference/overrides/#search) without rendering its default one.
+
 ## Alternative search providers
 
 ### Algolia DocSearch
