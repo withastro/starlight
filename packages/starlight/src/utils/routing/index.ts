@@ -22,7 +22,7 @@ interface Path extends GetStaticPathsItem {
 const normalizeIndexSlug = (slug: string) => (slug === 'index' ? '' : slug);
 
 /** Normalize a collection entry. */
-export function normalizeCollectionEntry(entry: StarlightDocsCollectionEntry): StarlightDocsEntry {
+function normalizeCollectionEntry(entry: StarlightDocsCollectionEntry): StarlightDocsEntry {
 	return {
 		...entry,
 		// The `id` is a slug and should be normalized.
@@ -101,9 +101,12 @@ export function getRouteBySlugParam(slugParam: string | undefined): Route | unde
 }
 
 function getPaths(): Path[] {
-	return routes.map((route) => ({
-		params: { slug: slugToParam(route.id) },
-	}));
+	return (
+		routes
+			// Filter out the `404` entry when the 404 route is enabled, as that route already renders it.
+			.filter((route) => config.disable404Route || route.id !== '404')
+			.map((route) => ({ params: { slug: slugToParam(route.id) } }))
+	);
 }
 export const paths = getPaths();
 
