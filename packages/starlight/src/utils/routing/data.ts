@@ -5,12 +5,12 @@ import { generateToC } from '../generateToC';
 import { getNewestCommitDate } from 'virtual:starlight/git-info';
 import { getPrevNextLinks, getSidebar } from '../navigation';
 import { ensureTrailingSlash } from '../path';
-import { getRouteBySlugParam, normalizeCollectionEntry } from '../routing';
+import { getRouteById, getRouteBySlugParam } from '../routing';
 import type { Route, StarlightDocsEntry, StarlightRouteData } from './types';
 import { formatPath } from '../format-path';
 import { useTranslations } from '../translations';
 import { BuiltInDefaultLocale } from '../i18n';
-import { getEntry, type RenderResult } from 'astro:content';
+import type { RenderResult } from 'astro:content';
 import { getCollectionPathFromRoot } from '../collection';
 import { getHead } from '../head';
 
@@ -20,10 +20,10 @@ export interface PageProps extends Route {
 
 export type RouteDataContext = Pick<APIContext, 'generator' | 'site' | 'url'>;
 
-export async function getRoute(context: APIContext): Promise<Route> {
+export function getRoute(context: APIContext): Route {
 	return (
 		('slug' in context.params && getRouteBySlugParam(context.params.slug)) ||
-		(await get404Route(context.locals))
+		get404Route(context.locals)
 	);
 }
 
@@ -123,7 +123,7 @@ export function getSiteTitleHref(locale: string | undefined): string {
 }
 
 /** Generate a route object for Starlight’s 404 page. */
-async function get404Route(locals: App.Locals): Promise<Route> {
+function get404Route(locals: App.Locals): Route {
 	const { lang = BuiltInDefaultLocale.lang, dir = BuiltInDefaultLocale.dir } =
 		config.defaultLocale || {};
 	let locale = config.defaultLocale?.locale;
@@ -148,7 +148,7 @@ async function get404Route(locals: App.Locals): Promise<Route> {
 		filePath: `${getCollectionPathFromRoot('docs', project)}/404.md`,
 	};
 
-	const userEntry = await getEntry('docs', '404');
-	const entry = userEntry ? normalizeCollectionEntry(userEntry) : fallbackEntry;
+	// Not `getEntry()`, which logs a warning when a project has no 404 page.
+	const entry = getRouteById('404')?.entry ?? fallbackEntry;
 	return { ...entryMeta, entryMeta, entry, id: entry.id };
 }
