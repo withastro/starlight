@@ -1,0 +1,125 @@
+---
+title: کارت‌های لینک
+description: یاد بگیرید چطور در Starlight لینک‌ها را به‌شکل کارت و به‌صورت برجسته نمایش دهید.
+sidebar:
+  order: 3
+---
+
+import { LinkCard } from '@astrojs/starlight/components';
+
+برای نمایش برجسته لینک به صفحه‌های دیگر، از کامپوننت `<LinkCard>` استفاده کنید.
+
+import Preview from '~/components/component-preview.astro';
+
+<Preview>
+
+<LinkCard
+	slot="preview"
+	title="سفارشی‌سازی Starlight"
+	description="یاد بگیرید چطور با استایل‌ها، فونت‌ها و امکانات سفارشی، وب‌سایت Starlight را مال خودتان کنید."
+	href="/fa/guides/customization/"
+/>
+
+</Preview>
+
+## import
+
+```tsx
+import { LinkCard } from '@astrojs/starlight/components';
+```
+
+## نحوه استفاده
+
+با کامپوننت `<LinkCard>` یک لینک را به‌صورت برجسته نمایش دهید.
+هر `<LinkCard>` به ویژگی‌های [`title`](#title) و [`href`](#href) نیاز دارد.
+
+<Preview>
+
+```mdx
+import { LinkCard } from '@astrojs/starlight/components';
+
+<LinkCard title="نوشتن با Markdown" href="/fa/guides/authoring-content/" />
+```
+
+<Fragment slot="markdoc">
+
+```markdoc
+{% linkcard title="نوشتن با Markdown" href="/fa/guides/authoring-content/" /%}
+```
+
+</Fragment>
+
+<LinkCard
+	slot="preview"
+	title="نوشتن با Markdown"
+	href="/fa/guides/authoring-content/"
+/>
+
+</Preview>
+
+### افزودن توضیح به لینک
+
+با ویژگی [`description`](#description) یک توضیح کوتاه به کارت لینک اضافه کنید.
+
+<Preview>
+
+```mdx {6}
+import { LinkCard } from '@astrojs/starlight/components';
+
+<LinkCard
+	title="چندزبانگی"
+	href="/fa/guides/i18n/"
+	description="Starlight را برای پشتیبانی از چند زبان پیکربندی کنید."
+/>
+```
+
+<Fragment slot="markdoc">
+
+```markdoc {4}
+{% linkcard
+   title="چندزبانگی"
+	 href="/fa/guides/i18n/"
+	 description="Starlight را برای پشتیبانی از چند زبان پیکربندی کنید." /%}
+```
+
+</Fragment>
+
+<LinkCard
+	slot="preview"
+	title="چندزبانگی"
+	href="/fa/guides/i18n/"
+	description="Starlight را برای پشتیبانی از چند زبان پیکربندی کنید."
+/>
+
+</Preview>
+
+### گروه‌بندی کارت‌های لینک
+
+برای اینکه چند کارت لینک در صورت وجود فضای کافی کنار هم نمایش داده شوند، آن‌ها را با کامپوننت [`<CardGrid>`](/fa/components/card-grids/) گروه‌بندی کنید.
+برای دیدن یک مثال، بخش [«گروه‌بندی کارت‌های لینک»](/fa/components/card-grids/#گروهبندی-کارتهای-لینک) را ببینید.
+
+## props کامپوننت `<LinkCard>`
+
+**پیاده‌سازی:** [`LinkCard.astro`](https://github.com/withastro/starlight/blob/main/packages/starlight/src/user-components/LinkCard.astro)
+
+کامپوننت `<LinkCard>` این props و همچنین همه [ویژگی‌های دیگر عنصر `<a>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a) را می‌پذیرد:
+
+### `title`
+
+**الزامی**  
+**نوع:** `string`
+
+عنوانی که برای کارت لینک نمایش داده می‌شود.
+
+### `href`
+
+**الزامی**  
+**نوع:** `string`
+
+آدرسی (URL) که با کلیک روی کارت باز می‌شود.
+
+### `description`
+
+**نوع:** `string`
+
+توضیح اختیاری که زیر عنوان نمایش داده می‌شود.

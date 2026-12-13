@@ -1,0 +1,108 @@
+---
+title: کارت‌ها
+description: یاد بگیرید چطور در Starlight محتوا را داخل یک کادر (کارت) نمایش دهید.
+sidebar:
+  order: 2
+---
+
+import { Card } from '@astrojs/starlight/components';
+
+برای نمایش محتوا داخل یک کادر که با استایل‌های Starlight هماهنگ است، از کامپوننت `<Card>` استفاده کنید.
+
+import Preview from '~/components/component-preview.astro';
+
+<Preview>
+
+<Card slot="preview" title="قمرها" icon="moon">
+	آیو، اروپا، گانیمد
+</Card>
+
+</Preview>
+
+## import
+
+```tsx
+import { Card } from '@astrojs/starlight/components';
+```
+
+## نحوه استفاده
+
+با کامپوننت `<Card>` یک کارت نمایش دهید و یک [`title`](#title) برای آن تعیین کنید.
+
+<Preview>
+
+```mdx
+import { Card } from '@astrojs/starlight/components';
+
+<Card title="این را ببینید">محتوای جالبی که می‌خواهید برجسته شود.</Card>
+```
+
+<Fragment slot="markdoc">
+
+```markdoc
+{% card title="این را ببینید" %}
+محتوای جالبی که می‌خواهید برجسته شود.
+{% /card %}
+```
+
+</Fragment>
+
+<Card slot="preview" title="این را ببینید">
+	محتوای جالبی که می‌خواهید برجسته شود.
+</Card>
+
+</Preview>
+
+### افزودن آیکون به کارت
+
+برای اضافه کردن آیکون به کارت، ویژگی [`icon`](#icon) را برابر نام [یکی از آیکون‌های داخلی Starlight](/fa/reference/icons/#all-icons) قرار دهید.
+
+<Preview>
+
+```mdx 'icon="star"'
+import { Card } from '@astrojs/starlight/components';
+
+<Card title="ستاره‌ها" icon="star">
+	سیریوس، وگا، ابط‌الجوزا
+</Card>
+```
+
+<Fragment slot="markdoc">
+
+```markdoc 'icon="star"'
+{% card title="ستاره‌ها" icon="star" %}
+سیریوس، وگا، ابط‌الجوزا
+{% /card %}
+```
+
+</Fragment>
+
+<Card slot="preview" title="ستاره‌ها" icon="star">
+	سیریوس، وگا، ابط‌الجوزا
+</Card>
+
+</Preview>
+
+### گروه‌بندی کارت‌ها
+
+برای اینکه چند کارت در صورت وجود فضای کافی کنار هم نمایش داده شوند، آن‌ها را با کامپوننت [`<CardGrid>`](/fa/components/card-grids/) گروه‌بندی کنید.
+برای دیدن یک مثال، بخش [«گروه‌بندی کارت‌ها»](/fa/components/card-grids/#گروهبندی-کارتها) را ببینید.
+
+## props کامپوننت `<Card>`
+
+**پیاده‌سازی:** [`Card.astro`](https://github.com/withastro/starlight/blob/main/packages/starlight/src/user-components/Card.astro)
+
+کامپوننت `<Card>` این props را می‌پذیرد:
+
+### `title`
+
+**الزامی**  
+**نوع:** `string`
+
+عنوانی که برای کارت نمایش داده می‌شود.
+
+### `icon`
+
+**نوع:** `string`
+
+یک کارت می‌تواند ویژگی `icon` داشته باشد که مقدار آن نام [یکی از آیکون‌های داخلی Starlight](/fa/reference/icons/#all-icons) است.

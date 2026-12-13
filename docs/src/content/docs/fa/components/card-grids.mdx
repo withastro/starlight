@@ -1,0 +1,173 @@
+---
+title: شبکه کارت‌ها
+description: یاد بگیرید چطور در Starlight چند کارت را در یک شبکه (grid) کنار هم بچینید.
+sidebar:
+  order: 4
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+برای چیدن چند کامپوننت [`<Card>`](/fa/components/cards/) یا [`<LinkCard>`](/fa/components/link-cards/) در یک شبکه، از کامپوننت `<CardGrid>` استفاده کنید.
+
+import Preview from '~/components/component-preview.astro';
+
+<Preview>
+
+<CardGrid slot="preview">
+	<Card title="ستاره‌ها" icon="star">
+		سیریوس، وگا، ابط‌الجوزا
+	</Card>
+	<Card title="قمرها" icon="moon">
+		آیو، اروپا، گانیمد
+	</Card>
+</CardGrid>
+
+</Preview>
+
+## import
+
+```tsx
+import { CardGrid } from '@astrojs/starlight/components';
+```
+
+## نحوه استفاده
+
+### گروه‌بندی کارت‌ها
+
+برای اینکه چند کامپوننت [`<Card>`](/fa/components/cards/) در صورت وجود فضای کافی کنار هم نمایش داده شوند، آن‌ها را با کامپوننت `<CardGrid>` گروه‌بندی کنید.
+
+<Preview>
+
+```mdx {3,10}
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<CardGrid>
+	<Card title="این را ببینید" icon="open-book">
+		محتوای جالبی که می‌خواهید برجسته شود.
+	</Card>
+	<Card title="یک قابلیت دیگر" icon="information">
+		اطلاعات بیشتری که می‌خواهید به اشتراک بگذارید.
+	</Card>
+</CardGrid>
+```
+
+<Fragment slot="markdoc">
+
+```markdoc {1,9}
+{% cardgrid %}
+{% card title="این را ببینید" icon="open-book" %}
+محتوای جالبی که می‌خواهید برجسته شود.
+{% /card %}
+
+{% card title="یک قابلیت دیگر" icon="information" %}
+اطلاعات بیشتری که می‌خواهید به اشتراک بگذارید.
+{% /card %}
+{% /cardgrid %}
+```
+
+</Fragment>
+
+<CardGrid slot="preview">
+	<Card title="این را ببینید" icon="open-book">
+		محتوای جالبی که می‌خواهید برجسته شود.
+	</Card>
+	<Card title="یک قابلیت دیگر" icon="information">
+		اطلاعات بیشتری که می‌خواهید به اشتراک بگذارید.
+	</Card>
+</CardGrid>
+
+</Preview>
+
+### گروه‌بندی کارت‌های لینک
+
+برای اینکه چند کامپوننت [`<LinkCard>`](/fa/components/link-cards/) در صورت وجود فضای کافی کنار هم نمایش داده شوند، آن‌ها را با کامپوننت `<CardGrid>` گروه‌بندی کنید.
+
+<Preview>
+
+```mdx {3,6}
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+<CardGrid>
+	<LinkCard title="نوشتن با Markdown" href="/fa/guides/authoring-content/" />
+	<LinkCard title="کامپوننت‌ها" href="/fa/components/using-components/" />
+</CardGrid>
+```
+
+<Fragment slot="markdoc">
+
+```markdoc {1,5}
+{% cardgrid %}
+{% linkcard title="نوشتن با Markdown" href="/fa/guides/authoring-content/" /%}
+
+{% linkcard title="کامپوننت‌ها" href="/fa/components/using-components/" /%}
+{% /cardgrid %}
+```
+
+</Fragment>
+
+<CardGrid slot="preview">
+	<LinkCard title="نوشتن با Markdown" href="/fa/guides/authoring-content/" />
+	<LinkCard title="کامپوننت‌ها" href="/fa/components/using-components/" />
+</CardGrid>
+
+</Preview>
+
+### چیدمان پلکانی کارت‌ها
+
+با اضافه کردن ویژگی [`stagger`](#stagger) به کامپوننت `<CardGrid>`، ستون دوم شبکه کمی پایین‌تر قرار می‌گیرد و ظاهر جذاب‌تری پیدا می‌کند.
+
+این ویژگی برای نمایش قابلیت‌های اصلی پروژه در صفحه اصلی وب‌سایت مفید است.
+
+<Preview>
+
+```mdx "stagger"
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<CardGrid stagger>
+	<Card title="این را ببینید" icon="open-book">
+		محتوای جالبی که می‌خواهید برجسته شود.
+	</Card>
+	<Card title="یک قابلیت دیگر" icon="information">
+		اطلاعات بیشتری که می‌خواهید به اشتراک بگذارید.
+	</Card>
+</CardGrid>
+```
+
+<Fragment slot="markdoc">
+
+```markdoc "stagger=true"
+{% cardgrid stagger=true %}
+{% card title="این را ببینید" icon="open-book" %}
+محتوای جالبی که می‌خواهید برجسته شود.
+{% /card %}
+
+{% card title="یک قابلیت دیگر" icon="information" %}
+اطلاعات بیشتری که می‌خواهید به اشتراک بگذارید.
+{% /card %}
+{% /cardgrid %}
+```
+
+</Fragment>
+
+<CardGrid slot="preview" stagger>
+	<Card title="این را ببینید" icon="open-book">
+		محتوای جالبی که می‌خواهید برجسته شود.
+	</Card>
+	<Card title="یک قابلیت دیگر" icon="information">
+		اطلاعات بیشتری که می‌خواهید به اشتراک بگذارید.
+	</Card>
+</CardGrid>
+
+</Preview>
+
+## props کامپوننت `<CardGrid>`
+
+**پیاده‌سازی:** [`CardGrid.astro`](https://github.com/withastro/starlight/blob/main/packages/starlight/src/user-components/CardGrid.astro)
+
+کامپوننت `<CardGrid>` این props را می‌پذیرد:
+
+### `stagger`
+
+**نوع:** `boolean`
+
+تعیین می‌کند که کارت‌های شبکه به‌شکل پلکانی چیده شوند یا نه.
