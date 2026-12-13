@@ -1,0 +1,221 @@
+---
+title: تب‌ها
+description: یاد بگیرید چطور در Starlight رابط‌های تب‌دار بسازید تا اطلاعات هم‌ارز را گروه‌بندی کنید.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+برای ساختن رابط تب‌دار، از کامپوننت‌های `<Tabs>` و `<TabItem>` استفاده کنید.
+تب‌ها برای گروه‌بندی اطلاعات هم‌ارز مفید هستند؛ یعنی وقتی کاربر فقط لازم دارد یکی از چند گزینه را ببیند.
+
+import Preview from '~/components/component-preview.astro';
+
+<Preview>
+
+<Tabs slot="preview">
+	<TabItem label="ستاره‌ها">سیریوس، وگا، ابط‌الجوزا</TabItem>
+	<TabItem label="قمرها">آیو، اروپا، گانیمد</TabItem>
+</Tabs>
+
+</Preview>
+
+## import
+
+```tsx
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+```
+
+## نحوه استفاده
+
+با کامپوننت‌های `<Tabs>` و `<TabItem>` یک رابط تب‌دار نمایش دهید.
+هر `<TabItem>` باید یک [`label`](#label) داشته باشد که به کاربر نشان داده می‌شود.
+
+<Preview>
+
+```mdx
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs>
+	<TabItem label="ستاره‌ها">سیریوس، وگا، ابط‌الجوزا</TabItem>
+	<TabItem label="قمرها">آیو، اروپا، گانیمد</TabItem>
+</Tabs>
+```
+
+<Fragment slot="markdoc">
+
+```markdoc
+{% tabs %}
+{% tabitem label="ستاره‌ها" %}
+سیریوس، وگا، ابط‌الجوزا
+{% /tabitem %}
+
+{% tabitem label="قمرها" %}
+آیو، اروپا، گانیمد
+{% /tabitem %}
+{% /tabs %}
+```
+
+</Fragment>
+
+<Tabs slot="preview">
+	<TabItem label="ستاره‌ها">سیریوس، وگا، ابط‌الجوزا</TabItem>
+	<TabItem label="قمرها">آیو، اروپا، گانیمد</TabItem>
+</Tabs>
+
+</Preview>
+
+### همگام‌سازی تب‌ها
+
+با اضافه کردن ویژگی [`syncKey`](#synckey) چند گروه تب را با هم همگام نگه دارید.
+
+همه `<Tabs>`هایی که در یک صفحه مقدار `syncKey` یکسانی دارند، همان برچسب فعال را نشان می‌دهند.
+به این ترتیب خواننده فقط یک بار انتخاب می‌کند (مثلاً سیستم‌عامل یا package manager خود) و انتخابش هنگام رفتن به صفحه‌های دیگر هم حفظ می‌شود.
+
+برای همگام‌سازی تب‌های مرتبط، یک ویژگی `syncKey` یکسان به هر کامپوننت `<Tabs>` اضافه کنید و مطمئن شوید که همه آن‌ها از برچسب‌های `<TabItem>` یکسانی استفاده می‌کنند:
+
+<Preview>
+
+```mdx 'syncKey="constellations"'
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+_چند ستاره:_
+
+<Tabs syncKey="constellations">
+	<TabItem label="شکارچی">Bellatrix, Rigel, Betelgeuse</TabItem>
+	<TabItem label="جوزا">Pollux, Castor A, Castor B</TabItem>
+</Tabs>
+
+_چند سیاره فراخورشیدی:_
+
+<Tabs syncKey="constellations">
+	<TabItem label="شکارچی">HD 34445 b, Gliese 179 b, Wasp-82 b</TabItem>
+	<TabItem label="جوزا">Pollux b, HAT-P-24b, HD 50554 b</TabItem>
+</Tabs>
+```
+
+<Fragment slot="markdoc">
+
+```markdoc 'syncKey="constellations"'
+_چند ستاره:_
+
+{% tabs syncKey="constellations" %}
+{% tabitem label="شکارچی" %}
+Bellatrix, Rigel, Betelgeuse
+{% /tabitem %}
+
+{% tabitem label="جوزا" %}
+Pollux, Castor A, Castor B
+{% /tabitem %}
+{% /tabs %}
+
+_چند سیاره فراخورشیدی:_
+
+{% tabs syncKey="constellations" %}
+{% tabitem label="شکارچی" %}
+HD 34445 b, Gliese 179 b, Wasp-82 b
+{% /tabitem %}
+
+{% tabitem label="جوزا" %}
+Pollux b, HAT-P-24b, HD 50554 b
+{% /tabitem %}
+{% /tabs %}
+```
+
+</Fragment>
+
+<Fragment slot="preview">
+
+_چند ستاره:_
+
+<Tabs syncKey="constellations">
+	<TabItem label="شکارچی">Bellatrix, Rigel, Betelgeuse</TabItem>
+	<TabItem label="جوزا">Pollux, Castor A, Castor B</TabItem>
+</Tabs>
+
+_چند سیاره فراخورشیدی:_
+
+<Tabs syncKey="constellations">
+	<TabItem label="شکارچی">HD 34445 b, Gliese 179 b, Wasp-82 b</TabItem>
+	<TabItem label="جوزا">Pollux b, HAT-P-24b, HD 50554 b</TabItem>
+</Tabs>
+
+</Fragment>
+
+</Preview>
+
+### افزودن آیکون به تب‌ها
+
+برای نمایش آیکون کنار برچسب یک تب، ویژگی [`icon`](#icon) را برابر نام [یکی از آیکون‌های داخلی Starlight](/fa/reference/icons/#all-icons) قرار دهید.
+
+<Preview>
+
+```mdx /icon="\w+"/
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs>
+	<TabItem label="ستاره‌ها" icon="star">
+		سیریوس، وگا، ابط‌الجوزا
+	</TabItem>
+	<TabItem label="قمرها" icon="moon">
+		آیو، اروپا، گانیمد
+	</TabItem>
+</Tabs>
+```
+
+<Fragment slot="markdoc">
+
+```markdoc /icon="\w+"/
+{% tabs %}
+{% tabitem label="ستاره‌ها" icon="star" %}
+سیریوس، وگا، ابط‌الجوزا
+{% /tabitem %}
+
+{% tabitem label="قمرها" icon="moon" %}
+آیو، اروپا، گانیمد
+{% /tabitem %}
+{% /tabs %}
+```
+
+</Fragment>
+
+<Tabs slot="preview">
+	<TabItem label="ستاره‌ها" icon="star">
+		سیریوس، وگا، ابط‌الجوزا
+	</TabItem>
+	<TabItem label="قمرها" icon="moon">
+		آیو، اروپا، گانیمد
+	</TabItem>
+</Tabs>
+
+</Preview>
+
+## props کامپوننت `<Tabs>`
+
+**پیاده‌سازی:** [`Tabs.astro`](https://github.com/withastro/starlight/blob/main/packages/starlight/src/user-components/Tabs.astro)
+
+کامپوننت `<Tabs>` چند کامپوننت `<TabItem>` را با هم گروه‌بندی می‌کند و این props را می‌پذیرد:
+
+### `syncKey`
+
+**نوع:** `string`
+
+کلیدی که برای همگام نگه داشتن چند گروه تب در چند صفحه استفاده می‌شود.
+
+## props کامپوننت `<TabItem>`
+
+**پیاده‌سازی:** [`TabItem.astro`](https://github.com/withastro/starlight/blob/main/packages/starlight/src/user-components/TabItem.astro)
+
+هر مجموعه تب از چند آیتم تب تشکیل شده که هر کدام این props را دارند:
+
+### `label`
+
+**الزامی**  
+**نوع:** `string`
+
+هر آیتم تب باید ویژگی `label` داشته باشد که مقدار آن متنی است که در تب نمایش داده می‌شود.
+
+### `icon`
+
+**نوع:** `string`
+
+هر آیتم تب می‌تواند ویژگی `icon` داشته باشد که مقدار آن نام [یکی از آیکون‌های داخلی Starlight](/fa/reference/icons/#all-icons) است تا آیکونی کنار برچسب نمایش داده شود.

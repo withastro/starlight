@@ -1,0 +1,145 @@
+---
+title: دکمه‌های لینک
+description: یاد بگیرید چطور در Starlight دکمه‌های لینک بسازید تا لینک‌های فراخوان (call-to-action) از بقیه متمایز شوند.
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+
+برای نمایش لینک‌های فراخوان (call-to-action) که از نظر ظاهری متمایز باشند، از کامپوننت `<LinkButton>` استفاده کنید.
+
+import Preview from '~/components/component-preview.astro';
+
+<Preview>
+
+<LinkButton slot="preview" href="/fa/getting-started/">
+	مستندات را بخوانید
+</LinkButton>
+
+</Preview>
+
+## import
+
+```tsx
+import { LinkButton } from '@astrojs/starlight/components';
+```
+
+## نحوه استفاده
+
+از کامپوننت `<LinkButton>` برای نمایش یک لینک فراخوان متمایز استفاده کنید.
+دکمه لینک برای هدایت کاربران به مهم‌ترین محتوا یا محتوایی که باید روی آن اقدامی انجام دهند مفید است و معمولاً در صفحه‌های فرود (landing page) استفاده می‌شود.
+
+`<LinkButton>` به ویژگی [`href`](#href) نیاز دارد.
+همچنین می‌توانید ظاهر دکمه لینک را با ویژگی اختیاری [`variant`](#variant) تغییر دهید که مقدار آن می‌تواند `primary` (پیش‌فرض)، `secondary` یا `minimal` باشد.
+
+<Preview>
+
+```mdx
+import { LinkButton } from '@astrojs/starlight/components';
+
+<LinkButton href="/fa/getting-started/">شروع کنید</LinkButton>
+<LinkButton href="/fa/reference/configuration/" variant="secondary">
+	مرجع پیکربندی
+</LinkButton>
+```
+
+<Fragment slot="markdoc">
+
+```markdoc
+{% linkbutton href="/fa/getting-started/" %}شروع کنید{% /linkbutton %}
+
+{% linkbutton href="/fa/reference/configuration/" variant="secondary" %}
+مرجع پیکربندی
+{% /linkbutton %}
+```
+
+</Fragment>
+
+<Fragment slot="preview">
+	<LinkButton href="/fa/getting-started/">شروع کنید</LinkButton>
+	<LinkButton href="/fa/reference/configuration/" variant="secondary">
+		مرجع پیکربندی
+	</LinkButton>
+</Fragment>
+
+</Preview>
+
+### افزودن آیکون به دکمه لینک
+
+برای اضافه کردن آیکون به دکمه لینک، ویژگی [`icon`](#icon) را برابر نام [یکی از آیکون‌های داخلی Starlight](/fa/reference/icons/#all-icons) قرار دهید.
+
+با قرار دادن ویژگی [`iconPlacement`](#iconplacement) روی `start` می‌توانید آیکون را قبل از متن قرار دهید (مقدار پیش‌فرض `end` است).
+
+<Preview>
+
+```mdx {6-7}
+import { LinkButton } from '@astrojs/starlight/components';
+
+<LinkButton
+	href="https://docs.astro.build"
+	variant="secondary"
+	icon="external"
+	iconPlacement="start"
+>
+	مرتبط: Astro
+</LinkButton>
+```
+
+<Fragment slot="markdoc">
+
+```markdoc {4-5}
+{% linkbutton
+   href="https://docs.astro.build"
+	 variant="secondary"
+	 icon="external"
+	 iconPlacement="start" %}
+مرتبط: Astro
+{% /linkbutton %}
+```
+
+</Fragment>
+
+<LinkButton
+	slot="preview"
+	href="https://docs.astro.build"
+	variant="secondary"
+	icon="external"
+	iconPlacement="start"
+>
+	مرتبط: Astro
+</LinkButton>
+
+</Preview>
+
+## props کامپوننت `<LinkButton>`
+
+**پیاده‌سازی:** [`LinkButton.astro`](https://github.com/withastro/starlight/blob/main/packages/starlight/src/user-components/LinkButton.astro)
+
+کامپوننت `<LinkButton>` این props و همچنین هر [ویژگی دیگر `<a>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a) را می‌پذیرد:
+
+### `href`
+
+**الزامی**  
+**نوع:** `string`
+
+آدرسی (URL) که دکمه لینک به آن اشاره می‌کند.
+
+### `variant`
+
+**نوع:** `'primary' | 'secondary' | 'minimal'`  
+**پیش‌فرض:** `'primary'`
+
+ظاهر دکمه لینک.
+`primary` برای یک لینک فراخوان برجسته با رنگ اصلی تم، `secondary` برای لینکی با اهمیت کمتر، و `minimal` برای لینکی با کمترین استایل.
+
+### `icon`
+
+**نوع:** `string`
+
+یک دکمه لینک می‌تواند ویژگی `icon` داشته باشد که مقدار آن نام [یکی از آیکون‌های داخلی Starlight](/fa/reference/icons/#all-icons) است.
+
+### `iconPlacement`
+
+**نوع:** `'start' | 'end'`  
+**پیش‌فرض:** `'end'`
+
+جای آیکون را نسبت به متن دکمه لینک تعیین می‌کند.
