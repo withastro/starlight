@@ -1,0 +1,150 @@
+---
+title: نشان‌ها
+description: یاد بگیرید چطور در Starlight با نشان‌ها (badges) اطلاعات کوتاه و اضافی نمایش دهید.
+---
+
+import { Badge } from '@astrojs/starlight/components';
+
+برای نمایش اطلاعات کوتاه، مثل وضعیت یا دسته‌بندی، از کامپوننت `<Badge>` استفاده کنید.
+
+import Preview from '~/components/component-preview.astro';
+
+<Preview>
+
+<Badge slot="preview" text="جدید" />
+
+</Preview>
+
+## import
+
+```tsx
+import { Badge } from '@astrojs/starlight/components';
+```
+
+## نحوه استفاده
+
+با کامپوننت `<Badge>` یک نشان نمایش دهید و متنی را که می‌خواهید نشان داده شود به ویژگی [`text`](#text) آن بدهید.
+
+به‌طور پیش‌فرض، نشان از رنگ اصلی (accent) تم وب‌سایت شما استفاده می‌کند.
+برای استفاده از یکی از رنگ‌های داخلی، ویژگی [`variant`](#variant) را روی یکی از مقدارهای پشتیبانی‌شده بگذارید.
+
+<Preview>
+
+```mdx
+import { Badge } from '@astrojs/starlight/components';
+
+- <Badge text="یادداشت" variant="note" />
+- <Badge text="موفق" variant="success" />
+- <Badge text="نکته" variant="tip" />
+- <Badge text="احتیاط" variant="caution" />
+- <Badge text="خطر" variant="danger" />
+```
+
+<Fragment slot="markdoc">
+
+```markdoc
+- {% badge text="یادداشت" variant="note" /%}
+- {% badge text="موفق" variant="success" /%}
+- {% badge text="نکته" variant="tip" /%}
+- {% badge text="احتیاط" variant="caution" /%}
+- {% badge text="خطر" variant="danger" /%}
+```
+
+</Fragment>
+
+<Fragment slot="preview">
+	- <Badge text="یادداشت" variant="note" />
+	- <Badge text="موفق" variant="success" />
+	- <Badge text="نکته" variant="tip" />
+	- <Badge text="احتیاط" variant="caution" />
+	- <Badge text="خطر" variant="danger" />
+</Fragment>
+
+</Preview>
+
+### استفاده از اندازه‌های مختلف
+
+با ویژگی [`size`](#size) اندازه متن نشان را تعیین کنید.
+
+<Preview>
+
+```mdx /size="\w+"/
+import { Badge } from '@astrojs/starlight/components';
+
+- <Badge text="جدید" size="small" />
+- <Badge text="جدید و بهتر" size="medium" />
+- <Badge text="جدید، بهتر و بزرگ‌تر" size="large" />
+```
+
+<Fragment slot="markdoc">
+
+```markdoc /size="\w+"/
+- {% badge text="جدید" size="small" /%}
+- {% badge text="جدید و بهتر" size="medium" /%}
+- {% badge text="جدید، بهتر و بزرگ‌تر" size="large" /%}
+```
+
+</Fragment>
+
+<Fragment slot="preview">
+	- <Badge text="جدید" size="small" />
+	- <Badge text="جدید و بهتر" size="medium" />
+	- <Badge text="جدید، بهتر و بزرگ‌تر" size="large" />
+</Fragment>
+
+</Preview>
+
+### سفارشی‌سازی نشان‌ها
+
+برای سفارشی‌سازی نشان‌ها می‌توانید از هر ویژگی دیگر `<span>`، مثل `class` یا `style`، همراه با CSS سفارشی استفاده کنید.
+
+<Preview>
+
+```mdx "style={{ fontStyle: 'italic' }}"
+import { Badge } from '@astrojs/starlight/components';
+
+<Badge text="سفارشی" variant="success" style={{ fontStyle: 'italic' }} />
+```
+
+<Fragment slot="markdoc">
+
+```markdoc 'style="font-style: italic;"'
+{% badge text="سفارشی" variant="success" style="font-style: italic;" /%}
+```
+
+</Fragment>
+
+<Badge
+	slot="preview"
+	text="سفارشی"
+	variant="success"
+	style={{ fontStyle: 'italic' }}
+/>
+
+</Preview>
+
+## props کامپوننت `<Badge>`
+
+**پیاده‌سازی:** [`Badge.astro`](https://github.com/withastro/starlight/blob/main/packages/starlight/src/user-components/Badge.astro)
+
+کامپوننت `<Badge>` این props و همچنین هر [ویژگی دیگر `<span>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes) را می‌پذیرد:
+
+### `text`
+
+**الزامی**  
+**نوع:** `string`
+
+متنی که داخل نشان نمایش داده می‌شود.
+
+### `variant`
+
+**نوع:** `'note' | 'danger' | 'success' | 'caution' | 'tip' | 'default'`  
+**پیش‌فرض:** `'default'`
+
+رنگ نشان: `note` (آبی)، `tip` (بنفش)، `danger` (قرمز)، `caution` (نارنجی)، `success` (سبز) یا `default` (رنگ اصلی تم).
+
+### `size`
+
+**نوع:** `'small' | 'medium' | 'large'`
+
+اندازه نشانی را که نمایش داده می‌شود تعیین می‌کند.

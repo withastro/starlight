@@ -1,0 +1,94 @@
+---
+title: استفاده از کامپوننت‌ها
+description: استفاده از کامپوننت‌ها در MDX و Markdoc با Starlight.
+sidebar:
+  order: 1
+---
+
+کامپوننت‌ها به شما اجازه می‌دهند یک بخش از رابط کاربری یا یک استایل را به‌سادگی و به‌طور یکسان دوباره استفاده کنید.
+برای مثال یک کارت لینک یا یک ویدیوی جاسازی‌شده از YouTube.
+Starlight از استفاده از کامپوننت‌ها در فایل‌های [MDX](https://mdxjs.com/) و [Markdoc](https://markdoc.dev/) پشتیبانی می‌کند و چند کامپوننت پرکاربرد را هم آماده در اختیارتان می‌گذارد.
+
+[درباره ساخت کامپوننت در مستندات Astro بیشتر بدانید](https://docs.astro.build/en/basics/astro-components/).
+
+## استفاده از کامپوننت در MDX
+
+برای استفاده از یک کامپوننت، آن را در فایل MDX خود import کنید و سپس به‌شکل یک تگ JSX رندر کنید.
+این تگ‌ها شبیه تگ‌های HTML هستند، اما با یک حرف بزرگ شروع می‌شوند که با نام موجود در دستور `import` یکی است:
+
+```mdx
+---
+# src/content/docs/example.mdx
+title: به مستندات من خوش آمدید
+---
+
+import { Icon } from '@astrojs/starlight/components';
+import CustomCard from '../../components/CustomCard.astro';
+
+<Icon name="open-book" />
+
+<CustomCard>کامپوننت‌ها می‌توانند **محتوای تودرتو** هم داشته باشند.</CustomCard>
+```
+
+چون Starlight بر پایه Astro ساخته شده، می‌توانید در فایل‌های MDX از کامپوننت‌هایی که با هر یک از [فریم‌ورک‌های رابط کاربری پشتیبانی‌شده (React، Preact، Svelte، Vue، Solid و Alpine)](https://docs.astro.build/en/guides/framework-components/) ساخته شده‌اند استفاده کنید.
+درباره [استفاده از کامپوننت‌ها در MDX](https://docs.astro.build/en/guides/integrations-guide/mdx/#using-components-in-mdx) در مستندات Astro بیشتر بخوانید.
+
+## استفاده از کامپوننت در Markdoc
+
+برای پشتیبانی از نوشتن محتوا با Markdoc، [راهنمای راه‌اندازی Markdoc](/fa/guides/authoring-content/#markdoc) را دنبال کنید.
+
+با پیش‌تنظیم (preset) Markdoc در Starlight، می‌توانید کامپوننت‌های داخلی Starlight را با سینتکس تگ `{% %}` در Markdoc استفاده کنید.
+برخلاف MDX، در Markdoc نیازی به import کردن کامپوننت‌ها نیست.
+مثال زیر [کامپوننت کارت](/fa/components/cards/) در Starlight را در یک فایل Markdoc رندر می‌کند:
+
+```markdoc
+---
+# src/content/docs/example.mdoc
+title: به مستندات من خوش آمدید
+---
+
+{% card title="ستاره‌ها" icon="star" %}
+سیریوس، وگا، ابط‌الجوزا
+{% /card %}
+```
+
+برای اطلاعات بیشتر درباره استفاده از کامپوننت‌ها در فایل‌های Markdoc، [مستندات integration مربوط به Markdoc در Astro](https://docs.astro.build/en/guides/integrations-guide/markdoc/#render-components) را ببینید.
+
+## کامپوننت‌های داخلی
+
+Starlight برای کاربردهای رایج در مستندسازی، کامپوننت‌های داخلی (built-in) دارد.
+این کامپوننت‌ها در فایل‌های MDX از بسته `@astrojs/starlight/components` و در فایل‌های Markdoc از [پیش‌تنظیم Markdoc در Starlight](/fa/guides/authoring-content/#markdoc) در دسترس هستند.
+
+فهرست کامپوننت‌های موجود و روش استفاده از آن‌ها را در نوار کناری ببینید.
+
+## سازگاری با استایل‌های Starlight
+
+Starlight استایل‌های پیش‌فرضی روی محتوای Markdown شما اعمال می‌کند؛ برای مثال، بین عنصرها فاصله (margin) می‌گذارد.
+اگر این استایل‌ها با ظاهر کامپوننت شما تداخل دارند، کلاس `not-content` را روی کامپوننت بگذارید تا غیرفعال شوند.
+
+```astro 'class="not-content"'
+---
+// src/components/Example.astro
+---
+
+<div class="not-content">
+	<p>استایل‌های پیش‌فرض محتوای Starlight روی این بخش اثری ندارند.</p>
+</div>
+```
+
+## props کامپوننت
+
+از نوع [`ComponentProps`](https://docs.astro.build/en/guides/typescript/#componentprops-type) در `astro/types` استفاده کنید تا به `Props`هایی که یک کامپوننت می‌پذیرد دسترسی داشته باشید، حتی اگر خود کامپوننت آن‌ها را export نکرده باشد.
+این کار هنگام دربرگرفتن (wrap) یا گسترش یک کامپوننت موجود مفید است.
+
+مثال زیر با `ComponentProps` نوع props کامپوننت داخلی `Badge` در Starlight را به دست می‌آورد:
+
+```astro
+---
+// src/components/Example.astro
+import type { ComponentProps } from 'astro/types';
+import { Badge } from '@astrojs/starlight/components';
+
+type BadgeProps = ComponentProps<typeof Badge>;
+---
+```

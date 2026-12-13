@@ -1,0 +1,194 @@
+---
+title: یادداشت‌های کناری
+description: یاد بگیرید چطور در Starlight با یادداشت‌های کناری (asides) اطلاعات تکمیلی را کنار محتوای اصلی صفحه نمایش دهید.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+برای نمایش اطلاعات تکمیلی در کنار محتوای اصلی صفحه، از کامپوننت `<Aside>` استفاده کنید.
+
+import Preview from '~/components/component-preview.astro';
+
+<Preview>
+
+<Aside slot="preview">
+    اطلاعات اضافی و غیرضروری را داخل یک `<Aside>` قرار دهید.
+</Aside>
+
+</Preview>
+
+## import
+
+```tsx
+import { Aside } from '@astrojs/starlight/components';
+```
+
+## نحوه استفاده
+
+با کامپوننت `<Aside>` یک یادداشت کناری (که به آن «admonition» یا «callout» هم می‌گویند) نمایش دهید.
+
+`<Aside>` می‌تواند یک ویژگی اختیاری [`type`](#type) داشته باشد که رنگ، آیکون و عنوان پیش‌فرض یادداشت را تعیین می‌کند.
+
+<Preview>
+
+````mdx
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside>محتوایی داخل یک یادداشت کناری.</Aside>
+
+<Aside type="caution">محتوایی برای هشدار.</Aside>
+
+<Aside type="tip">
+
+محتوای دیگر هم در یادداشت‌های کناری پشتیبانی می‌شود.
+
+```js
+// برای مثال، یک تکه کد.
+```
+
+</Aside>
+
+<Aside type="danger">رمز عبور خود را به هیچ‌کس ندهید.</Aside>
+````
+
+<Fragment slot="markdoc">
+
+````markdoc
+{% aside %}
+محتوایی داخل یک یادداشت کناری.
+{% /aside %}
+
+{% aside type="caution" %}
+محتوایی برای هشدار.
+{% /aside %}
+
+{% aside type="tip" %}
+محتوای دیگر هم در یادداشت‌های کناری پشتیبانی می‌شود.
+
+```js
+// برای مثال، یک تکه کد.
+```
+{% /aside %}
+
+{% aside type="danger" %}
+رمز عبور خود را به هیچ‌کس ندهید.
+{% /aside %}
+````
+
+</Fragment>
+
+<Fragment slot="preview">
+
+    <Aside>محتوایی داخل یک یادداشت کناری.</Aside>
+
+    <Aside type="caution">محتوایی برای هشدار.</Aside>
+
+    <Aside type="tip">
+
+    محتوای دیگر هم در یادداشت‌های کناری پشتیبانی می‌شود.
+
+    ```js
+    // برای مثال، یک تکه کد.
+    ```
+
+    </Aside>
+
+    <Aside type="danger">رمز عبور خود را به هیچ‌کس ندهید.</Aside>
+
+</Fragment>
+
+</Preview>
+
+Starlight برای نمایش یادداشت‌های کناری در Markdown و MDX یک سینتکس اختصاصی هم دارد که می‌توانید به‌جای کامپوننت `<Aside>` از آن استفاده کنید.
+برای جزئیات این سینتکس، راهنمای [«نوشتن محتوا با Markdown»](/fa/guides/authoring-content/#asides) را ببینید.
+
+### استفاده از عنوان سفارشی
+
+با ویژگی [`title`](#title) می‌توانید عنوان پیش‌فرض یادداشت کناری را تغییر دهید.
+
+<Preview>
+
+```mdx 'title="مراقب باشید!"'
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="مراقب باشید!">
+	یک یادداشت هشدار *با* عنوان سفارشی.
+</Aside>
+```
+
+<Fragment slot="markdoc">
+
+```markdoc 'title="مراقب باشید!"'
+{% aside type="caution" title="مراقب باشید!" %}
+یک یادداشت هشدار *با* عنوان سفارشی.
+{% /aside %}
+```
+
+</Fragment>
+
+<Aside slot="preview" type="caution" title="مراقب باشید!">
+	یک یادداشت هشدار *با* عنوان سفارشی.
+</Aside>
+
+</Preview>
+
+### استفاده از آیکون سفارشی
+
+برای تغییر آیکون پیش‌فرض یادداشت کناری، ویژگی [`icon`](#icon) را برابر نام [یکی از آیکون‌های داخلی Starlight](/fa/reference/icons/#all-icons) قرار دهید.
+
+<Preview>
+
+```mdx 'icon="starlight"'
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="tip" icon="starlight">
+	یک یادداشت نکته *با* آیکون سفارشی.
+</Aside>
+```
+
+<Fragment slot="markdoc">
+
+```markdoc 'icon="starlight"'
+{% aside type="tip" icon="starlight" %}
+یک یادداشت نکته *با* آیکون سفارشی.
+{% /aside %}
+```
+
+</Fragment>
+
+<Aside slot="preview" type="tip" icon="starlight">
+	یک یادداشت نکته *با* آیکون سفارشی.
+</Aside>
+
+</Preview>
+
+## props کامپوننت `<Aside>`
+
+**پیاده‌سازی:** [`Aside.astro`](https://github.com/withastro/starlight/blob/main/packages/starlight/src/user-components/Aside.astro)
+
+کامپوننت `<Aside>` این props را می‌پذیرد:
+
+### `type`
+
+**نوع:** `'note' | 'tip' | 'caution' | 'danger'`  
+**پیش‌فرض:** `'note'`
+
+نوع یادداشت کناری که نمایش داده می‌شود:
+
+- یادداشت‌های `note` (پیش‌فرض) آبی هستند و یک آیکون اطلاعات نشان می‌دهند.
+- یادداشت‌های `tip` بنفش هستند و یک آیکون موشک نشان می‌دهند.
+- یادداشت‌های `caution` زرد هستند و یک آیکون هشدار مثلثی نشان می‌دهند.
+- یادداشت‌های `danger` قرمز هستند و یک آیکون هشدار هشت‌ضلعی نشان می‌دهند.
+
+### `title`
+
+**نوع:** `string`
+
+عنوانی که برای یادداشت کناری نمایش داده می‌شود.
+اگر `title` تنظیم نشود، عنوان پیش‌فرض مربوط به `type` فعلی استفاده می‌شود.
+
+### `icon`
+
+**نوع:** [`StarlightIcon`](/fa/reference/icons/#starlighticon-type)
+
+یک یادداشت کناری می‌تواند ویژگی `icon` داشته باشد که مقدار آن نام [یکی از آیکون‌های داخلی Starlight](/fa/reference/icons/#all-icons) است.
