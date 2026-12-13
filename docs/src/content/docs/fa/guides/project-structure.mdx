@@ -1,0 +1,47 @@
+---
+title: ساختار پروژه
+description: یاد بگیرید فایل‌های پروژه Starlight خود را چطور سازمان‌دهی کنید.
+---
+
+این راهنما نشان می‌دهد که یک پروژه Starlight چطور سازمان‌دهی شده و هر فایل در پروژه چه کاری انجام می‌دهد.
+
+پروژه‌های Starlight معمولاً همان ساختار فایل و پوشه‌ای را دارند که پروژه‌های دیگر Astro دارند. برای جزئیات بیشتر، [مستندات ساختار پروژه در Astro](https://docs.astro.build/en/basics/project-structure/) را ببینید.
+
+## فایل‌ها و پوشه‌ها
+
+- `astro.config.mjs` — فایل پیکربندی Astro؛ شامل integration و پیکربندی Starlight است.
+- `src/content.config.ts` — فایل پیکربندی مجموعه‌های محتوا (content collections)؛ اسکیمای frontmatter مربوط به Starlight را به پروژه شما اضافه می‌کند.
+- `src/content/docs/` — فایل‌های محتوا. Starlight هر فایل `.md`، `.mdx` یا `.mdoc` در این پوشه را به یک صفحه در وب‌سایت شما تبدیل می‌کند.
+- `src/content/i18n/` (اختیاری) — داده‌های ترجمه برای پشتیبانی از [چندزبانگی (internationalization)](/fa/guides/i18n/).
+- `src/` — دیگر کدها و فایل‌های منبع پروژه (کامپوننت‌ها، استایل‌ها، تصاویر و غیره).
+- `public/` — فایل‌های ثابت (فونت‌ها، favicon، فایل‌های PDF و غیره) که Astro آن‌ها را پردازش نمی‌کند.
+
+## نمونه محتوای پروژه
+
+پوشه یک پروژه Starlight ممکن است این شکلی باشد:
+
+import { FileTree } from '@astrojs/starlight/components';
+
+<FileTree>
+
+- public/
+  - favicon.svg
+- src/
+  - assets/
+    - logo.svg
+    - screenshot.jpg
+  - components/
+    - CustomButton.astro
+    - InteractiveWidget.jsx
+  - content/
+    - docs/
+      - guides/
+        - 01-getting-started.md
+        - 02-advanced.md
+      - index.mdx
+  - content.config.ts
+- astro.config.mjs
+- package.json
+- tsconfig.json
+
+</FileTree>

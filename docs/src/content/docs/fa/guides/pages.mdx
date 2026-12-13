@@ -1,0 +1,229 @@
+---
+title: صفحه‌ها
+description: یاد بگیرید چطور صفحه‌های وب‌سایت مستندات خود را با Starlight بسازید و مدیریت کنید.
+sidebar:
+  order: 1
+tableOfContents:
+  maxHeadingLevel: 4
+---
+
+Starlight صفحه‌های HTML وب‌سایت شما را بر اساس محتوایتان می‌سازد و از طریق frontmatter در فایل‌های Markdown گزینه‌های انعطاف‌پذیری در اختیارتان می‌گذارد.
+علاوه بر این، پروژه‌های Starlight به همه [ابزارهای قدرتمند Astro برای ساخت صفحه](https://docs.astro.build/en/basics/astro-pages/) دسترسی کامل دارند.
+این راهنما نشان می‌دهد که ساخت صفحه در Starlight چطور کار می‌کند.
+
+## صفحه‌های محتوا
+
+### قالب‌های فایل
+
+Starlight بدون نیاز به هیچ پیکربندی‌ای از نوشتن محتوا با Markdown و MDX پشتیبانی می‌کند.
+برای پشتیبانی از Markdoc، [راهنمای «Markdoc»](/fa/guides/authoring-content/#markdoc) را دنبال کنید.
+
+### افزودن صفحه
+
+برای اضافه کردن صفحه‌های جدید به وب‌سایت، در پوشه `src/content/docs/` فایل‌های `.md` یا `.mdx` بسازید.
+برای سازمان‌دهی فایل‌ها و ساخت مسیرهای چندبخشی، از زیرپوشه‌ها استفاده کنید.
+
+برای مثال، ساختار فایل زیر صفحه‌هایی با آدرس `example.com/hello-world` و `example.com/reference/faq` می‌سازد:
+
+import { FileTree } from '@astrojs/starlight/components';
+
+<FileTree>
+
+- src/
+  - content/
+    - docs/
+      - hello-world.md
+      - reference/
+        - faq.md
+
+</FileTree>
+
+### frontmatter با ایمنی نوع (type-safe)
+
+همه صفحه‌های Starlight یک [مجموعه مشترک و قابل سفارشی‌سازی از ویژگی‌های frontmatter](/fa/reference/frontmatter/) دارند که نحوه نمایش صفحه را کنترل می‌کند:
+
+```md
+---
+title: سلام، دنیا!
+description: این یک صفحه در وب‌سایت من است که با Starlight ساخته شده
+---
+```
+
+اگر چیز مهمی را فراموش کنید، Starlight به شما خبر می‌دهد.
+
+## صفحه‌های سفارشی
+
+برای کاربردهای پیشرفته، می‌توانید با ساختن پوشه `src/pages/` صفحه‌های سفارشی اضافه کنید.
+پوشه `src/pages/` از [مسیریابی مبتنی بر فایل در Astro](https://docs.astro.build/en/basics/astro-pages/#file-based-routing) استفاده می‌کند و علاوه بر قالب‌های دیگر صفحه، از فایل‌های `.astro` هم پشتیبانی می‌کند.
+این کار زمانی مفید است که بخواهید صفحه‌هایی با چیدمان (layout) کاملاً سفارشی بسازید یا یک صفحه را از یک منبع داده دیگر تولید کنید.
+
+برای مثال، این پروژه محتوای Markdown در `src/content/docs/` را با مسیرهای Astro و HTML در `src/pages/` ترکیب می‌کند:
+
+<FileTree>
+
+- src/
+  - content/
+    - docs/
+      - hello-world.md
+  - pages/
+    - custom.astro
+    - archived.html
+
+</FileTree>
+
+برای اطلاعات بیشتر، [راهنمای «صفحه‌ها» (Pages) در مستندات Astro](https://docs.astro.build/en/basics/astro-pages/) را بخوانید.
+
+### استفاده از طراحی Starlight در صفحه‌های سفارشی
+
+برای استفاده از چیدمان Starlight در صفحه‌های سفارشی، محتوای صفحه را داخل [کامپوننت `<StarlightPage>`](#کامپوننت-starlightpage) قرار دهید.
+این کار زمانی مفید است که محتوا را به‌صورت پویا تولید می‌کنید اما همچنان می‌خواهید از طراحی Starlight استفاده کنید.
+
+برای اضافه کردن لینک‌های لنگر (anchor link) به سرتیترها، به همان شکلی که Starlight برای Markdown نمایش می‌دهد، می‌توانید در صفحه‌های سفارشی از [کامپوننت `<AnchorHeading>`](#کامپوننت-anchorheading) استفاده کنید.
+
+```astro
+---
+// src/pages/custom-page/example.astro
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import AnchorHeading from '@astrojs/starlight/components/AnchorHeading.astro';
+import CustomComponent from './CustomComponent.astro';
+---
+
+<StarlightPage frontmatter={{ title: 'صفحه سفارشی من' }}>
+	<p>این یک صفحه سفارشی با یک کامپوننت سفارشی است:</p>
+	<CustomComponent />
+
+	<AnchorHeading level="2" id="learn-more">بیشتر بدانید</AnchorHeading>
+	<p>
+		<a href="https://starlight.astro.build/fa/"
+			>در مستندات Starlight بیشتر بخوانید</a
+		>
+	</p>
+</StarlightPage>
+```
+
+#### کامپوننت `<StarlightPage>`
+
+کامپوننت `<StarlightPage />` یک صفحه کامل از محتوا را با چیدمان و استایل‌های Starlight رندر می‌کند.
+
+```astro
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+---
+
+<StarlightPage frontmatter={{ title: 'صفحه سفارشی من' }}>
+	<!-- محتوای صفحه سفارشی -->
+</StarlightPage>
+```
+
+کامپوننت `<StarlightPage />` این props را می‌پذیرد.
+
+##### `frontmatter`
+
+**الزامی**  
+**نوع:** `StarlightPageFrontmatter`
+
+[ویژگی‌های frontmatter](/fa/reference/frontmatter/) این صفحه را تنظیم می‌کند؛ شبیه frontmatter در صفحه‌های Markdown.
+ویژگی [`title`](/fa/reference/frontmatter/#title-required) الزامی است و بقیه ویژگی‌ها اختیاری هستند.
+
+این ویژگی‌ها با frontmatter در Markdown فرق دارند:
+
+- ویژگی [`slug`](/fa/reference/frontmatter/#slug) پشتیبانی نمی‌شود و به‌طور خودکار بر اساس URL صفحه سفارشی تنظیم می‌شود.
+- گزینه [`editUrl`](/fa/reference/frontmatter/#editurl) برای نمایش لینک ویرایش، به یک URL نیاز دارد.
+- ویژگی [`sidebar`](/fa/reference/frontmatter/#sidebar) در frontmatter، که برای تعیین نحوه نمایش صفحه در [گروه‌های لینک خودکار](/fa/reference/configuration/#sidebar) به کار می‌رود، در دسترس نیست. صفحه‌هایی که از کامپوننت `<StarlightPage />` استفاده می‌کنند جزو هیچ مجموعه‌ای (collection) نیستند و نمی‌توان آن‌ها را به یک گروه خودکار در نوار کناری اضافه کرد.
+- گزینه [`draft`](/fa/reference/frontmatter/#draft) فقط یک [پیام](/fa/reference/overrides/#draftcontentnotice) نشان می‌دهد که صفحه پیش‌نویس است، اما آن را به‌طور خودکار از build نهایی (production) حذف نمی‌کند.
+
+##### `sidebar`
+
+**نوع:** [`SidebarItem[]`](/fa/reference/configuration/#sidebaritem)  
+**پیش‌فرض:** نوار کناری‌ای که بر اساس [پیکربندی سراسری `sidebar`](/fa/reference/configuration/#sidebar) ساخته می‌شود
+
+یک نوار کناری سفارشی برای ناوبری وب‌سایت در این صفحه تعیین می‌کند.
+اگر تنظیم نشود، صفحه از نوار کناری سراسری پیش‌فرض استفاده می‌کند.
+
+برای مثال، صفحه زیر نوار کناری پیش‌فرض را با یک لینک به صفحه اصلی و یک گروه از لینک‌ها به چند صفحه سفارشی دیگر جایگزین می‌کند.
+
+```astro {3-13}
+<StarlightPage
+	frontmatter={{ title: 'شکارچی' }}
+	sidebar={[
+		{ label: 'خانه', link: '/' },
+		{
+			label: 'صورت‌های فلکی',
+			items: [
+				{ label: 'آندرومدا', link: '/andromeda/' },
+				{ label: 'شکارچی', link: '/orion/' },
+				{ label: 'دب اصغر', link: '/ursa-minor/', badge: 'ناقص' },
+			],
+		},
+	]}
+	>محتوای نمونه.</StarlightPage
+>
+```
+
+برای آشنایی با گزینه‌های سفارشی‌سازی نوار کناری، راهنمای [«ناوبری نوار کناری»](/fa/guides/sidebar/) را ببینید.
+
+##### `hasSidebar`
+
+**نوع:** `boolean`  
+**پیش‌فرض:** اگر [`frontmatter.template`](/fa/reference/frontmatter/#template) برابر `'splash'` باشد `false`، در غیر این صورت `true`
+
+تعیین می‌کند که نوار کناری در این صفحه نمایش داده شود یا نه.
+
+##### `headings`
+
+**نوع:** `{ depth: number; slug: string; text: string }[]`  
+**پیش‌فرض:** `[]`
+
+آرایه‌ای از همه سرتیترهای این صفحه را ارائه می‌دهد.
+اگر این آرایه داده شود، Starlight فهرست مطالب صفحه را از روی این سرتیترها می‌سازد.
+
+##### `dir`
+
+**نوع:** `'ltr' | 'rtl'`  
+**پیش‌فرض:** جهت نوشتار زبان فعلی
+
+جهت نوشتار محتوای این صفحه را تنظیم می‌کند.
+
+##### `lang`
+
+**نوع:** `string`  
+**پیش‌فرض:** زبان فعلی
+
+برچسب زبان BCP-47 را برای محتوای این صفحه تنظیم می‌کند؛ برای مثال `en`، `zh-CN` یا `pt-BR`.
+
+##### `isFallback`
+
+**نوع:** `boolean`  
+**پیش‌فرض:** `false`
+
+نشان می‌دهد که آیا این صفحه به دلیل نبود ترجمه برای زبان فعلی، از [محتوای جایگزین (fallback)](/fa/guides/i18n/#fallback-content) استفاده می‌کند یا نه.
+
+#### کامپوننت `<AnchorHeading>`
+
+کامپوننت `<AnchorHeading />` یک عنصر سرتیتر HTML را همراه با یک لینک لنگر قابل کلیک رندر می‌کند که با استایل‌های Markdown در Starlight هماهنگ است.
+
+```astro
+---
+import AnchorHeading from '@astrojs/starlight/components/AnchorHeading.astro';
+---
+
+<AnchorHeading level="2" id="sub-heading">زیرتیتر</AnchorHeading>
+```
+
+این کامپوننت علاوه بر هر [ویژگی سراسری معتبر HTML](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes)، props زیر را هم می‌پذیرد.
+
+##### `level`
+
+**الزامی**  
+**نوع:** `1 | 2 | 3 | 4 | 5 | 6`
+
+سطح سرتیتری که رندر می‌شود.
+برای مثال، `level="1"` یک عنصر `<h1>` رندر می‌کند.
+
+##### `id`
+
+**الزامی**  
+**نوع:** `string`
+
+شناسه (ID) یکتای این سرتیتر.
+این مقدار به‌عنوان ویژگی `id` سرتیتر رندرشده استفاده می‌شود و آیکون لنگر به آن لینک می‌دهد.
