@@ -1,0 +1,128 @@
+---
+title: آیکون‌ها
+description: یاد بگیرید چطور در Starlight آیکون نمایش دهید.
+---
+
+import { Icon } from '@astrojs/starlight/components';
+
+برای نمایش آیکون‌های [مجموعه آیکون داخلی Starlight](/fa/reference/icons/#all-icons)، از کامپوننت `<Icon>` استفاده کنید.
+
+import Preview from '~/components/component-preview.astro';
+
+<Preview>
+
+<Icon
+	slot="preview"
+	name="open-book"
+	color="var(--sl-color-text-accent)"
+	size="4rem"
+/>
+
+</Preview>
+
+## import
+
+```tsx
+import { Icon } from '@astrojs/starlight/components';
+```
+
+## نحوه استفاده
+
+با کامپوننت `<Icon>` یک آیکون نمایش دهید.
+هر آیکون به یک [`name`](#name) نیاز دارد که مقدار آن نام [یکی از آیکون‌های داخلی Starlight](/fa/reference/icons/#all-icons) است. همچنین می‌توانید یک [`label`](#label) اختیاری اضافه کنید تا صفحه‌خوان‌ها (screen readers) معنای آیکون را بفهمند.
+
+<Preview>
+
+```mdx
+import { Icon } from '@astrojs/starlight/components';
+
+<Icon name="star" />
+<Icon name="starlight" label="لوگوی Starlight" />
+```
+
+<Fragment slot="markdoc">
+
+```markdoc
+{% icon name="star" /%}
+{% icon name="starlight" label="لوگوی Starlight" /%}
+```
+
+</Fragment>
+
+<Fragment slot="preview">
+	<Icon name="star" />
+	<Icon name="starlight" label="لوگوی Starlight" />
+</Fragment>
+
+</Preview>
+
+### سفارشی‌سازی آیکون‌ها
+
+با ویژگی‌های [`size`](#size) و [`color`](#color) می‌توانید ظاهر آیکون را با واحدهای CSS و مقدارهای رنگ تنظیم کنید.
+با ویژگی [`class`](#class) هم می‌توانید کلاس‌های CSS سفارشی به آیکون اضافه کنید.
+
+<Preview>
+
+```mdx
+import { Icon } from '@astrojs/starlight/components';
+
+<Icon name="star" color="goldenrod" size="2rem" />
+<Icon name="rocket" color="var(--sl-color-text-accent)" />
+```
+
+<Fragment slot="markdoc">
+
+```markdoc
+{% icon name="star" color="goldenrod" size="2rem" /%}
+{% icon name="rocket" color="var(--sl-color-text-accent)" /%}
+```
+
+</Fragment>
+
+<Fragment slot="preview">
+	<Icon name="star" color="goldenrod" size="2rem" />
+	<Icon name="rocket" color="var(--sl-color-text-accent)" />
+</Fragment>
+
+</Preview>
+
+## props کامپوننت `<Icon>`
+
+**پیاده‌سازی:** [`Icon.astro`](https://github.com/withastro/starlight/blob/main/packages/starlight/src/user-components/Icon.astro)
+
+کامپوننت `<Icon>` این props را می‌پذیرد:
+
+### `name`
+
+**الزامی**  
+**نوع:** [`StarlightIcon`](/fa/reference/icons/#starlighticon-type)
+
+نام آیکونی که نمایش داده می‌شود؛ باید نام [یکی از آیکون‌های داخلی Starlight](/fa/reference/icons/#all-icons) باشد.
+
+### `label`
+
+**نوع:** `string`
+
+یک برچسب اختیاری که به فناوری‌های کمکی، مثل صفحه‌خوان‌ها، معنای آیکون را می‌گوید.
+
+اگر `label` تنظیم نشود، آیکون به‌طور کامل از دید فناوری‌های کمکی پنهان می‌شود.
+در این حالت مطمئن شوید که بدون آیکون هم معنای محتوا قابل فهم است.
+برای مثال، لینکی که فقط یک آیکون دارد، برای دسترس‌پذیر بودن **باید** ویژگی `label` داشته باشد؛ اما اگر لینک متن دارد و آیکون فقط جنبه تزئینی دارد، حذف `label` می‌تواند منطقی باشد.
+
+### `size`
+
+**نوع:** `string`
+
+اندازه آیکون با واحدهای CSS.
+
+### `color`
+
+**نوع:** `string`
+
+رنگ آیکون با یک مقدار رنگ CSS.
+
+### `class`
+
+**نوع:** `string`
+
+کلاس‌های CSS سفارشی که به آیکون اضافه می‌شوند.

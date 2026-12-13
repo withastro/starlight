@@ -1,0 +1,103 @@
+---
+title: کد
+description: یاد بگیرید چطور در Starlight بدون بلوک‌های کد Markdown، کد را با برجسته‌سازی سینتکس (syntax highlighting) نمایش دهید.
+---
+
+import { Code } from '@astrojs/starlight/components';
+
+کامپوننت `<Code>` کد را با برجسته‌سازی سینتکس رندر می‌کند.
+این کامپوننت زمانی مفید است که نمی‌توانید از [بلوک کد Markdown](/fa/guides/authoring-content/#code-blocks) استفاده کنید؛ برای مثال، وقتی می‌خواهید داده‌ای را نمایش دهید که از منبعی بیرونی مثل فایل، پایگاه داده یا API می‌آید.
+
+import Preview from '~/components/component-preview.astro';
+
+<Preview>
+
+<Code
+	slot="preview"
+	code={`## خوش آمدید
+
+سلام از **فضا**!`}
+lang="md"
+title="example.md"
+ins={3}
+/>
+
+</Preview>
+
+## import
+
+```tsx
+import { Code } from '@astrojs/starlight/components';
+```
+
+## نحوه استفاده
+
+از کامپوننت `<Code>` برای رندر کردن کد با برجسته‌سازی سینتکس استفاده کنید؛ برای مثال وقتی کدی را نمایش می‌دهید که از یک منبع بیرونی دریافت شده است.
+
+برای جزئیات کامل درباره استفاده از کامپوننت `<Code>` و فهرست props موجود، [مستندات «Code Component» در Expressive Code](https://expressive-code.com/key-features/code-component/) را ببینید.
+
+<Preview>
+
+```mdx
+import { Code } from '@astrojs/starlight/components';
+
+export const exampleCode = `console.log('این کد می‌تواند از یک فایل یا CMS بیاید!');`;
+export const fileName = 'example.js';
+export const highlights = ['فایل', 'CMS'];
+
+<Code code={exampleCode} lang="js" title={fileName} mark={highlights} />
+```
+
+<Fragment slot="markdoc">
+
+```markdoc
+{% code
+   code="console.log('این کد می‌تواند از یک فایل یا CMS بیاید!');"
+   lang="js"
+   title="example.js"
+   meta="'فایل' 'CMS'" /%}
+```
+
+</Fragment>
+
+export const exampleCode = `console.log('این کد می‌تواند از یک فایل یا CMS بیاید!');`;
+export const fileName = 'example.js';
+export const highlights = ['فایل', 'CMS'];
+
+<Code
+	slot="preview"
+	code={exampleCode}
+	lang="js"
+	title={fileName}
+	mark={highlights}
+/>
+
+</Preview>
+
+### نمایش کد import‌شده
+
+در فایل‌های MDX و کامپوننت‌های Astro، با [پسوند `?raw` در import های Vite](https://vite.dev/guide/assets#importing-asset-as-string) می‌توانید هر فایل کدی را به‌شکل یک رشته (string) import کنید.
+سپس می‌توانید این رشته را به کامپوننت `<Code>` بدهید تا در صفحه نمایش داده شود.
+
+<Preview>
+
+```mdx "?raw"
+# src/content/docs/example.mdx
+
+import { Code } from '@astrojs/starlight/components';
+import importedCode from '/tsconfig.json?raw';
+
+<Code code={importedCode} lang="json" title="tsconfig.json" />
+```
+
+import importedCode from '../../../../../../examples/basics/tsconfig.json?raw';
+
+<Code slot="preview" code={importedCode} lang="json" title="tsconfig.json" />
+
+</Preview>
+
+## props کامپوننت `<Code>`
+
+**پیاده‌سازی:** [`Code.astro`](https://github.com/expressive-code/expressive-code/blob/main/packages/astro-expressive-code/components/Code.astro)
+
+کامپوننت `<Code>` همه props معرفی‌شده در [مستندات «Code Component» در Expressive Code](https://expressive-code.com/key-features/code-component/#available-props) را می‌پذیرد.

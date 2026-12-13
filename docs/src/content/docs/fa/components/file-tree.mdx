@@ -1,0 +1,265 @@
+---
+title: درخت فایل
+description: یاد بگیرید چطور در Starlight ساختار یک پوشه را همراه با آیکون فایل‌ها و زیرپوشه‌های باز و بسته‌شونده نمایش دهید.
+---
+
+import { FileTree } from '@astrojs/starlight/components';
+
+برای نمایش ساختار یک پوشه همراه با آیکون فایل‌ها و زیرپوشه‌هایی که باز و بسته می‌شوند، از کامپوننت `<FileTree>` استفاده کنید.
+
+import Preview from '~/components/component-preview.astro';
+
+<Preview>
+
+<FileTree slot="preview">
+
+- astro.config.mjs یک فایل **مهم**
+- package.json
+- README.md
+- src
+  - components
+    - **Header.astro**
+  - …
+- pages/
+
+</FileTree>
+
+</Preview>
+
+## import
+
+```tsx
+import { FileTree } from '@astrojs/starlight/components';
+```
+
+## نحوه استفاده
+
+با کامپوننت `<FileTree>` یک درخت فایل همراه با آیکون فایل‌ها و زیرپوشه‌های باز و بسته‌شونده نمایش دهید.
+
+ساختار فایل‌ها و پوشه‌ها را با یک [فهرست نامرتب (unordered list) در Markdown](https://www.markdownguide.org/basic-syntax/#unordered-lists) داخل `<FileTree>` مشخص کنید.
+برای ساختن زیرپوشه از یک فهرست تودرتو استفاده کنید، یا به انتهای یک آیتم فهرست `/` اضافه کنید تا به‌شکل یک پوشه بدون محتوای مشخص نمایش داده شود.
+
+<Preview>
+
+```mdx
+import { FileTree } from '@astrojs/starlight/components';
+
+<FileTree>
+
+- astro.config.mjs
+- package.json
+- src
+  - components
+    - Header.astro
+    - Title.astro
+  - pages/
+
+</FileTree>
+```
+
+<Fragment slot="markdoc">
+
+```markdoc
+{% filetree %}
+- astro.config.mjs
+- package.json
+- src
+  - components
+    - Header.astro
+    - Title.astro
+  - pages/
+{% /filetree %}
+```
+
+</Fragment>
+
+<FileTree slot="preview">
+
+- astro.config.mjs
+- package.json
+- src
+  - components
+    - Header.astro
+    - Title.astro
+  - pages/
+
+</FileTree>
+
+</Preview>
+
+### برجسته کردن آیتم‌ها
+
+برای برجسته کردن یک فایل یا پوشه، نام آن را پررنگ (bold) کنید؛ مثلاً `**README.md**`.
+
+<Preview>
+
+```mdx {7}
+import { FileTree } from '@astrojs/starlight/components';
+
+<FileTree>
+
+- src
+  - components
+    - **Header.astro**
+    - Title.astro
+
+</FileTree>
+```
+
+<Fragment slot="markdoc">
+
+```markdoc {4}
+{% filetree %}
+- src
+  - components
+    - **Header.astro**
+    - Title.astro
+{% /filetree %}
+```
+
+</Fragment>
+
+<FileTree slot="preview">
+
+- src
+  - components
+    - **Header.astro**
+    - Title.astro
+
+</FileTree>
+
+</Preview>
+
+### افزودن توضیح
+
+برای اضافه کردن توضیح به یک فایل یا پوشه، بعد از نام آن متن بیشتری بنویسید.
+قالب‌بندی‌های درون‌خطی Markdown، مثل پررنگ و ایتالیک، در توضیح‌ها پشتیبانی می‌شوند.
+
+<Preview>
+
+```mdx {7}
+import { FileTree } from '@astrojs/starlight/components';
+
+<FileTree>
+
+- src
+  - components
+    - Header.astro یک فایل **مهم**
+    - Title.astro
+
+</FileTree>
+```
+
+<Fragment slot="markdoc">
+
+```markdoc {4}
+{% filetree %}
+- src
+  - components
+    - Header.astro یک فایل **مهم**
+    - Title.astro
+{% /filetree %}
+```
+
+</Fragment>
+
+<FileTree slot="preview">
+
+- src
+  - components
+    - Header.astro یک فایل **مهم**
+    - Title.astro
+
+</FileTree>
+
+</Preview>
+
+### افزودن جای‌نگهدار
+
+برای اضافه کردن فایل یا پوشه جای‌نگهدار (placeholder)، از `...` یا `…` به‌عنوان نام استفاده کنید.
+این کار به خواننده نشان می‌دهد که پوشه آیتم‌های بیشتری دارد، بدون اینکه لازم باشد همه آن‌ها را نام ببرید.
+
+<Preview>
+
+```mdx {8}
+import { FileTree } from '@astrojs/starlight/components';
+
+<FileTree>
+
+- src
+  - components
+    - Header.astro
+    - …
+
+</FileTree>
+```
+
+<Fragment slot="markdoc">
+
+```markdoc {5}
+{% filetree %}
+- src
+  - components
+    - Header.astro
+    - …
+{% /filetree %}
+```
+
+</Fragment>
+
+<FileTree slot="preview">
+
+- src
+  - components
+    - Header.astro
+    - …
+
+</FileTree>
+
+</Preview>
+
+### نوشتن کاراکترهای خاص
+
+برای نمایش درست کاراکترهای خاص، مثل زیرخط (underscore) یا فاصله در نام فایل، نام فایل را داخل بک‌تیک (`` ` ``) قرار دهید.
+
+<Preview>
+
+```mdx
+import { FileTree } from '@astrojs/starlight/components';
+
+<FileTree>
+
+- `__init__.py`
+- `Hello world.txt`
+- **`READ ME FIRST.md`**
+
+</FileTree>
+```
+
+<Fragment slot="markdoc">
+
+```markdoc
+{% filetree %}
+- `__init__.py`
+- `Hello world.txt`
+- **`READ ME FIRST.md`**
+{% /filetree %}
+```
+
+</Fragment>
+
+<FileTree slot="preview">
+
+- `__init__.py`
+- `Hello world.txt`
+- **`READ ME FIRST.md`**
+
+</FileTree>
+
+</Preview>
+
+## props کامپوننت `<FileTree>`
+
+**پیاده‌سازی:** [`FileTree.astro`](https://github.com/withastro/starlight/blob/main/packages/starlight/src/user-components/FileTree.astro)
+
+کامپوننت `<FileTree>` هیچ propای نمی‌پذیرد.
