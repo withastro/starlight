@@ -63,7 +63,7 @@ interface StarlightPlugin {
 ```ts
 import type { HookParameters } from '@astrojs/starlight/types';
 
-function configSetup(options: HookParameters['config:setup']) {
+function configSetup(options: HookParameters<'config:setup'>) {
   options.useTranslations('ru');
 }
 ```
@@ -178,7 +178,7 @@ export default {
     'config:setup'({ config, updateConfig }) {
       updateConfig({
         social: [
-          ...config.social,
+          ...(config.social ?? []),
           {
             icon: 'twitter',
             label: 'Twitter',

@@ -4,7 +4,7 @@ import Page from '../components/Page.astro';
 import { getRoute, useRouteData } from '../utils/routing/data';
 import { attachRouteDataAndRunMiddleware } from '../utils/routing/middleware';
 
-const route = await getRoute(Astro);
+const route = getRoute(Astro);
 /**
  * The call to `render` from `astro:content` is purposely made in this file to work around a
  * development mode head propagation issue which is heavily tied to `astro:content` imports. Even

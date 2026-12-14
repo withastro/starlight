@@ -82,7 +82,7 @@ title: 부분적으로 색인이 생성된 페이지
 
    </Tabs>
 
-2. `astro.config.mjs` 파일의 Starlight [`plugins`](/ko/reference/configuration/#plugins) 구성에 DocSearch를 추가하고 Algolia `appId`, `apiKey`, `indexName`를 전달합니다.
+2. `astro.config.mjs` 파일의 Starlight [`plugins`](/ko/reference/configuration/#plugins) 구성에 DocSearch를 추가하고 Algolia `appId`, `apiKey`, `indices`를 전달합니다.
 
    ```js ins={4,10-16}
    // astro.config.mjs
@@ -98,7 +98,7 @@ title: 부분적으로 색인이 생성된 페이지
    				starlightDocSearch({
    					appId: 'YOUR_APP_ID',
    					apiKey: 'YOUR_SEARCH_API_KEY',
-   					indexName: 'YOUR_INDEX_NAME',
+   					indices: ['YOUR_INDEX_NAME'],
    				}),
    			],
    		}),
@@ -114,14 +114,15 @@ title: 부분적으로 색인이 생성된 페이지
 
 Starlight DocSearch 플러그인은 다음과 같은 인라인 옵션을 통해 DocSearch 컴포넌트를 사용자 지정할 수 있습니다:
 
+- `indices`: 검색할 Algolia 인덱스를 설정합니다. 각 항목은 인덱스 이름이거나, 해당 인덱스의 [Algolia Search Parameters](https://www.algolia.com/doc/api-reference/search-api-parameters/)를 사용자 정의하는 선택적 `searchParameters` 객체와 `name`을 포함하는 객체일 수 있습니다.
 - `maxResultsPerGroup`: 각 검색 그룹에 표시되는 결과 수를 제한합니다. 기본값은 `5`입니다.
 - `disableUserPersonalization`: DocSearch가 사용자의 최근 검색 및 즐겨찾기를 로컬 스토리지에 저장하지 못하도록 합니다. 기본값은 `false`입니다.
 - `insights`: Algolia Insights 플러그인을 활성화하고 검색 이벤트를 DocSearch 인덱스로 보냅니다. 기본값은 `false`입니다.
-- `searchParameters`: [Algolia Search Parameters](https://www.algolia.com/doc/api-reference/search-api-parameters/)를 사용자 정의하는 객체입니다.
+- `askAi`: [Algolia Agent Studio](https://docsearch.algolia.com/docs/agent-studio/getting-started/) 에이전트의 ID를 사용하여 Ask AI를 활성화합니다. 다른 Ask AI 옵션을 사용자 정의하려면 ["추가 DocSearch 옵션"](#추가-docsearch-옵션)을 참조하세요.
 
 ##### 추가 DocSearch 옵션
 
-`transformItems()` 또는 `resultsFooterComponent()`와 같은 함수 옵션을 DocSearch 컴포넌트에 전달하려면 별도의 구성 파일이 필요합니다.
+`transformItems()` 또는 `resultsFooterComponent()`와 같은 함수 옵션을 포함하여 DocSearch 컴포넌트에 다른 옵션을 전달하려면 별도의 구성 파일이 필요합니다.
 
 <Steps>
 
@@ -134,7 +135,7 @@ Starlight DocSearch 플러그인은 다음과 같은 인라인 옵션을 통해 
    export default {
    	appId: 'YOUR_APP_ID',
    	apiKey: 'YOUR_SEARCH_API_KEY',
-   	indexName: 'YOUR_INDEX_NAME',
+   	indices: ['YOUR_INDEX_NAME'],
    	getMissingResultsUrl({ query }) {
    		return `https://github.com/algolia/docsearch/issues/new?title=${encodeURIComponent(query)}`;
    	},
@@ -166,12 +167,14 @@ Starlight DocSearch 플러그인은 다음과 같은 인라인 옵션을 통해 
 
 </Steps>
 
-지원되는 모든 옵션은 [DocSearch JavaScript 클라이언트 API 참조](https://docsearch.algolia.com/docs/api/)를 확인하세요.
+지원되는 모든 옵션은 [DocSearch JavaScript 클라이언트 API 참조](https://docsearch.algolia.com/docs/packages/js/api-reference/)를 확인하세요.
 
 #### DocSearch UI 번역
 
 DocSearch는 기본적으로 영어 UI 문자열만 제공합니다.
 Starlight에 내장된 [국제화 시스템](/ko/guides/i18n/#starlight-ui-번역)을 사용하여 모달 UI 번역을 추가하세요.
+
+import DocSearchUIStringsList from '~/components/docsearch-ui-strings-list.astro';
 
 <Steps>
 
@@ -195,41 +198,9 @@ Starlight에 내장된 [국제화 시스템](/ko/guides/i18n/#starlight-ui-번�
 
 2. `src/content/i18n/` 디렉터리에 있는 JSON 파일에 번역을 추가하세요.
 
-   DocSearch에서 사용되는 영어 기본값은 다음과 같습니다.
+   <DocSearchUIStringsList title="DocSearch에서 사용되는 영어 기본값" />
 
-   ```json title="src/content/i18n/en.json"
-   {
-   	"docsearch.searchBox.resetButtonTitle": "Clear the query",
-   	"docsearch.searchBox.resetButtonAriaLabel": "Clear the query",
-   	"docsearch.searchBox.cancelButtonText": "Cancel",
-   	"docsearch.searchBox.cancelButtonAriaLabel": "Cancel",
-   	"docsearch.searchBox.searchInputLabel": "Search",
-
-   	"docsearch.startScreen.recentSearchesTitle": "Recent",
-   	"docsearch.startScreen.noRecentSearchesText": "No recent searches",
-   	"docsearch.startScreen.saveRecentSearchButtonTitle": "Save this search",
-   	"docsearch.startScreen.removeRecentSearchButtonTitle": "Remove this search from history",
-   	"docsearch.startScreen.favoriteSearchesTitle": "Favorite",
-   	"docsearch.startScreen.removeFavoriteSearchButtonTitle": "Remove this search from favorites",
-
-   	"docsearch.errorScreen.titleText": "Unable to fetch results",
-   	"docsearch.errorScreen.helpText": "You might want to check your network connection.",
-
-   	"docsearch.footer.selectText": "to select",
-   	"docsearch.footer.selectKeyAriaLabel": "Enter key",
-   	"docsearch.footer.navigateText": "to navigate",
-   	"docsearch.footer.navigateUpKeyAriaLabel": "Arrow up",
-   	"docsearch.footer.navigateDownKeyAriaLabel": "Arrow down",
-   	"docsearch.footer.closeText": "to close",
-   	"docsearch.footer.closeKeyAriaLabel": "Escape key",
-   	"docsearch.footer.searchByText": "Search by",
-
-   	"docsearch.noResultsScreen.noResultsText": "No results for",
-   	"docsearch.noResultsScreen.suggestedQueryText": "Try searching for",
-   	"docsearch.noResultsScreen.reportMissingResultsText": "Believe this query should return results?",
-   	"docsearch.noResultsScreen.reportMissingResultsLinkText": "Let us know."
-   }
-   ```
+   Ask AI가 활성화되면 DocSearch 모달의 자리 표시자에는 Starlight의 [`search.label` UI 문자열](/ko/guides/i18n/#starlight-ui-번역) 대신 `Search docs or ask AI a question`이 표시됩니다. `docsearch.searchBox.placeholderText` UI 문자열을 사용하여 번역하세요.
 
 </Steps>
 

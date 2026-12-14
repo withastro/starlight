@@ -18,13 +18,16 @@
   "page.lastUpdated": "آخرین به‌روزرسانی:",
   "page.previousLink": "قبلی",
   "page.nextLink": "بعدی",
-  "page.draft": "This content is a draft and will not be included in production builds.",
+  "page.draft": "این محتوا پیش‌نویس است و در نسخه‌های تولیدی گنجانده نخواهد شد.",
   "404.text": "صفحه یافت نشد. لطفاً URL را بررسی کنید یا از جستجو استفاده نمایید.",
   "aside.note": "یادداشت",
   "aside.tip": "نکته",
   "aside.caution": "احتیاط",
   "aside.danger": "خطر",
-  "fileTree.directory": "فهرست",
-  "builtWithStarlight.label": "Built with Starlight",
-  "heading.anchorLabel": "Section titled “{{title}}”"
+  "expressiveCode.terminalWindowFallbackTitle": "پنجرهٔ ترمینال",
+  "expressiveCode.copyButtonTooltip": "کپی در حافظهٔ موقت",
+  "expressiveCode.copyButtonCopied": "کپی شد!",
+  "fileTree.directory": "پوشه",
+  "builtWithStarlight.label": "ساخته‌شده با Starlight",
+  "heading.anchorLabel": "بخش با عنوان «{{title}}»"
 }
