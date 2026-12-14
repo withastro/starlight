@@ -60,7 +60,7 @@ Im folgenden Beispiel wird der Parameter `options` so eingegeben, dass er mit de
 ```ts
 import type { HookParameters } from '@astrojs/starlight/types';
 
-function configSetup(options: HookParameters['config:setup']) {
+function configSetup(options: HookParameters<'config:setup'>) {
   options.useTranslations('de');
 }
 ```
