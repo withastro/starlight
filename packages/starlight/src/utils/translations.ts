@@ -23,9 +23,14 @@ export type UserI18nKeys = keyof RemoveIndexSignature<UserI18nSchema>;
 
 /** Get all translation data from the i18n collection, keyed by `lang`, which are BCP-47 language tags. */
 async function loadTranslations() {
-	// Briefly override `console.warn()` to silence logging when a project has no i18n collection.
-	const warn = console.warn;
-	console.warn = () => {};
+	// Briefly silence logging when a project has no i18n collection.
+	// Astro logs this warning with `console.info()` since v7.3 and with `console.warn()` before.
+	// Custom loggers not using these console methods are not silenced.
+	// TODO: use `getCollectionsMetadata()` to check for the i18n collection instead once Starlight
+	// uses collection metadata.
+	// https://github.com/withastro/roadmap/blob/rfc/enhanced-content-collections/proposals/0065-enhanced-content-collections.md#collection-metadata
+	const { info, warn } = console;
+	console.info = console.warn = () => {};
 	const userTranslations: Record<string, UserI18nSchema> = Object.fromEntries(
 		(await getCollection('i18n')).map(({ id, data, filePath }) => {
 			const lang = !filePath
@@ -34,7 +39,8 @@ async function loadTranslations() {
 			return [lang, data] as const;
 		})
 	);
-	// Restore the original warn implementation.
+	// Restore the original implementations.
+	console.info = info;
 	console.warn = warn;
 	return userTranslations;
 }

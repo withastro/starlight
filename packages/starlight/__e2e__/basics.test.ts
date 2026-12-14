@@ -364,6 +364,28 @@ test.describe('components', () => {
 			// The Astro's Rust compiler may add insignificant whitespace between siblings so we compare
 			// heading wrappers individually rather than the entire content.
 			expect(markdownHeadings).toEqual(componentHeadings);
+
+			// We also compare each label against its heading text to catch an invalid label present in
+			// both Markdown headings and Astro component headings.
+			for (const wrapper of await page.locator('.sl-markdown-content .sl-heading-wrapper').all()) {
+				const headingText = await wrapper.getByRole('heading').textContent();
+				await expect(wrapper.getByRole('link')).toHaveAccessibleName(
+					`Section titled “${headingText}”`
+				);
+			}
+		});
+
+		test('does not include non-visible elements in the accessible label of anchor links rendered by the Astro component', async ({
+			getProdServer,
+			page,
+		}) => {
+			const starlight = await getProdServer();
+
+			await starlight.goto('/anchor-heading-non-visible-elements');
+
+			await expect(
+				page.locator('a[href="#heading-with-non-visible-elements"]')
+			).toHaveAccessibleName('Section titled “Heading with non-visible elements”');
 		});
 
 		test('does not render headings anchor links for individual Markdown pages and entries not part of the `docs` collection', async ({

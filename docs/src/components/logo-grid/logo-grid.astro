@@ -13,7 +13,7 @@ const logos = {
 	// e.g. https://github.github.com/gh-aw/
 	github: { label: 'GitHub', h: 40 },
 	// e.g. https://docs.netlify.com/
-	netlify: { label: 'Netlify', h: 80 },
+	netlify: { label: 'Netlify', h: 45 },
 	// e.g. https://aws.github.io/graph-explorer/
 	aws: { label: 'AWS', h: 55 },
 	// e.g. https://microsoft.github.io/genaiscript/, https://azure.github.io/typespec-azure/, https://aspire.dev/
@@ -26,6 +26,8 @@ const logos = {
 	roblox: { label: 'Roblox', h: 33 },
 	// e.g. https://docs.warp.dev/
 	warp: { label: 'Warp', h: 42 },
+	// e.g. https://compileflow.github.io/docs/
+	alibaba: { label: 'Alibaba', h: 40 },
 	// e.g. https://system76.com/tech-docs/
 	system76: { label: 'System76', h: 58 },
 	// e.g. https://resources.frame.work/
@@ -48,6 +50,8 @@ const logos = {
 	knip: { label: 'Knip', h: 38 },
 	// e.g. https://bomb.sh/
 	bombshell: { label: 'Bombshell', h: 45 },
+	// e.g. http://stylelint.io/
+	stylelint: { label: 'Stylelint', h: 48 },
 };
 
 const maxHeight = Math.max(...Object.values(logos).map(({ h }) => h));
@@ -85,7 +89,7 @@ const maxHeight = Math.max(...Object.values(logos).map(({ h }) => h));
 		/* Scaling factor for logo heights and other dimensions. */
 		--scale: 0.36;
 		/* Vertical gap between rows. */
-		--row-gap: calc(1rem * var(--scale));
+		--row-gap: calc(2.5rem * var(--scale));
 
 		/* Reset default user-agent list styles. */
 		list-style: none;
