@@ -144,7 +144,7 @@ declare namespace StarlightApp {
 
 ### `config:setup`
 
-Plugin-Konfiguration-Setup-Funktion, die aufgerufen wird, wenn Starlight initialisiert wird (während des [`astro:config:setup`](https://docs.astro.build/de/reference/integrations-reference/#astroconfigsetup) Integrations-Hooks).
+Plugin-Konfiguration-Setup-Funktion, die aufgerufen wird, wenn Starlight initialisiert wird (während des [`astro:config:setup`](https://docs.astro.build/de/reference/integrations-reference/#astroconfigsetup)-Integrations-Hooks).
 Der `config:setup`-Hook kann verwendet werden, um die Starlight-Konfiguration zu aktualisieren oder Astro-Integrationen hinzuzufügen.
 
 Dieser Hook wird mit den folgenden Optionen aufgerufen:
@@ -165,7 +165,7 @@ Gib die Konfigurations&shy;schlüssel der root-Ebene an, die du überschreiben m
 Um verschachtelte Konfigurationswerte zu aktualisieren, musst du das gesamte verschachtelte Objekt bereitstellen.
 
 Um eine vorhandene Konfigurations&shy;option zu erweitern, ohne sie außer Kraft zu setzen, wird der vorhandene Wert in den neuen Wert übertragen.
-Im folgenden Beispiel wird ein neues [`social`](/de/reference/configuration/#social) Medienkonto zur bestehenden Konfiguration hinzugefügt, indem `config.social` in das neue `social`-Array übertragen wird:
+Im folgenden Beispiel wird ein neues [`social`](/de/reference/configuration/#social)-Medienkonto zur bestehenden Konfiguration hinzugefügt, indem `config.social` in das neue `social`-Array übertragen wird:
 
 ```ts {6-15}
 // plugin.ts
@@ -263,9 +263,9 @@ Eine schreibgeschützte Kopie der vom Benutzer bereitgestellten [Astro-Konfigura
 
 Der Befehl, mit dem Starlight gestartet wird:
 
-- `dev` - Projekt wird mit `astro dev` ausgeführt
-- `build` - Projekt wird mit `astro build` ausgeführt
-- `preview` - Projekt wird mit `astro preview` ausgeführt
+- `dev` – Projekt wird mit `astro dev` ausgeführt
+- `build` – Projekt wird mit `astro build` ausgeführt
+- `preview` – Projekt wird mit `astro preview` ausgeführt
 
 #### `isRestart`
 

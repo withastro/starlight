@@ -5,7 +5,7 @@ sidebar:
   label: Konfiguration
 ---
 
-## Konfiguriere die `starlight` Integration
+## Konfiguriere die `starlight`-Integration
 
 Starlight ist eine Integration, die auf dem [Astro](https://astro.build) Web-Framework aufbaut. Du kannst dein Projekt innerhalb der Astro-Konfigurationsdatei `astro.config.mjs` anpassen:
 
@@ -23,7 +23,7 @@ export default defineConfig({
 });
 ```
 
-Du kannst die folgenden Optionen an die `starlight` Integration übergeben.
+Du kannst die folgenden Optionen an die `starlight`-Integration übergeben.
 
 ### `title` (erforderlich)
 
@@ -104,13 +104,13 @@ Konfiguriere die Navigationselemente der Seitenleiste deiner Website.
 Eine Seitenleiste besteht aus einer Reihe von Links, Linkgruppen und automatisch generierten Einträgen.
 Seitenleisten-Elemente werden mithilfe einer der folgenden Eigenschaften definiert:
 
-- `link` - ein einzelner Link zu einer bestimmten URL, z.&nbsp;B. `'/home'` oder `'https://example.com'`. Ein Link muss außerdem ein `label` haben.
+- `link` – ein einzelner Link zu einer bestimmten URL, z.&nbsp;B. `'/home'` oder `'https://example.com'`. Ein Link muss außerdem ein `label` haben.
 
-- `slug` - ein Verweis auf eine interne Seite, z.&nbsp;B. `'guides/getting-started'`. Der Titel der verlinkten Seite wird standardmäßig als Bezeichnung verwendet.
+- `slug` – ein Verweis auf eine interne Seite, z.&nbsp;B. `'guides/getting-started'`. Der Titel der verlinkten Seite wird standardmäßig als Bezeichnung verwendet.
 
-- `items` - ein Array, das weitere Seitenleisten-Links, Untergruppen und automatisch generierte Einträge enthält. Eine Gruppe muss außerdem ein `label` haben.
+- `items` – ein Array, das weitere Seitenleisten-Links, Untergruppen und automatisch generierte Einträge enthält. Eine Gruppe muss außerdem ein `label` haben.
 
-- `autogenerate` - ein Objekt, das ein Verzeichnis deiner Dokumente angibt, für das automatisch Links und Untergruppen generiert werden sollen. Die automatisch generierten Einträge können in das `items`-Array einer Gruppe eingefügt werden.
+- `autogenerate` – ein Objekt, das ein Verzeichnis deiner Dokumente angibt, für das automatisch Links und Untergruppen generiert werden sollen. Die automatisch generierten Einträge können in das `items`-Array einer Gruppe eingefügt werden.
 
 Interne Links können auch als Zeichenkette anstelle eines Objekts mit der Eigenschaft `slug` angegeben werden.
 
@@ -505,9 +505,9 @@ Pagefind kann nicht aktiviert werden, wenn die Option [`prerender`](#prerender) 
 
 Setze `pagefind` auf ein Objekt, um den Pagefind-Suchclient zu konfigurieren:
 
-- Siehe [„Anpassen des Pagefind-Rankings (EN)“](https://pagefind.app/docs/ranking/) in der Pagefind-Dokumentation für weitere Details über die Verwendung der Option `pagefind.ranking`, um zu kontrollieren, wie die Rangfolge der Suchergebnisse berechnet wird
-- Siehe [„Mehrere Websites durchsuchen (EN)“](https://pagefind.app/docs/multisite/) in der Pagefind-Dokumentation für weitere Informationen über die Verwendung der Option `pagefind.mergeIndex` zur Steuerung der Suche über mehrere Websites
-- Siehe [„Selektoren ausschließen (EN)“](https://pagefind.app/docs/config-options/#exclude-selectors) und [„Zeichen einbeziehen (EN)“](https://pagefind.app/docs/config-options/#include-characters) in der Pagefind-Dokumentation für weitere Informationen über die Verwendung der Option `pagefind.index`, um anzupassen, wie Inhalte indexiert werden.
+- Siehe [„Anpassen des Pagefind-Rankings“ (EN)](https://pagefind.app/docs/ranking/) in der Pagefind-Dokumentation für weitere Details über die Verwendung der Option `pagefind.ranking`, um zu kontrollieren, wie die Rangfolge der Suchergebnisse berechnet wird
+- Siehe [„Mehrere Websites durchsuchen“ (EN)](https://pagefind.app/docs/multisite/) in der Pagefind-Dokumentation für weitere Informationen über die Verwendung der Option `pagefind.mergeIndex` zur Steuerung der Suche über mehrere Websites
+- Siehe [„Selektoren ausschließen“ (EN)](https://pagefind.app/docs/config-options/#exclude-selectors) und [„Zeichen einbeziehen“ (EN)](https://pagefind.app/docs/config-options/#include-characters) in der Pagefind-Dokumentation für weitere Informationen über die Verwendung der Option `pagefind.index`, um anzupassen, wie Inhalte indexiert werden.
   (Andere Pagefind-Indexierungsoptionen sind in Starlight nicht verfügbar.)
 
 #### `PagefindOptions`
@@ -594,7 +594,7 @@ interface HeadConfig {
 
 Legt fest, ob in der Fußzeile angezeigt werden soll, wann die Seite zuletzt aktualisiert wurde.
 
-Standardmäßig verwendet diese Funktion die Git-Historie deines Repositorys und kann auf einigen Bereitstellungs&shy;plattformen, die [shallow clones](https://git-scm.com/docs/git-clone#Documentation/git-clone.txt---depthdepth) durchführen, nicht genau sein. Eine Seite kann diese Einstellung oder das Git-basierte Datum mit dem [`lastUpdated` Frontmatter-Feld](/de/reference/frontmatter/#lastupdated) überschreiben.
+Standardmäßig verwendet diese Funktion die Git-Historie deines Repositorys und kann auf einigen Bereitstellungs&shy;plattformen, die [shallow clones](https://git-scm.com/docs/git-clone#Documentation/git-clone.txt---depthdepth) durchführen, nicht genau sein. Eine Seite kann diese Einstellung oder das Git-basierte Datum mit dem [`lastUpdated`-Frontmatter-Feld](/de/reference/frontmatter/#lastupdated) überschreiben.
 
 ### `pagination`
 
