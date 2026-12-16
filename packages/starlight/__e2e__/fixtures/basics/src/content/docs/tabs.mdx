@@ -58,13 +58,26 @@ A set of tabs using the `os` sync key.
 <Tabs syncKey="os">
 	<TabItem label="macos">macOS</TabItem>
 	<TabItem label="windows">Windows</TabItem>
-	<TabItem label="linux">GNU/Linux</TabItem>
+	<TabItem label="GNU/Linux" value="linux">
+		GNU/Linux
+	</TabItem>
+	<TabItem label=" ">Blank label</TabItem>
+	<TabItem label="Other" value="">
+		Other OS
+	</TabItem>
 </Tabs>
 
-Another set of tabs using the `os` sync key.
+Another set of tabs using the `os` sync key with different labels.
 
 <Tabs syncKey="os">
 	<TabItem label="macos">ls</TabItem>
-	<TabItem label="windows">Get-ChildItem</TabItem>
-	<TabItem label="linux">ls</TabItem>
+	<TabItem label="Windows commands" value="windows">
+		Get-ChildItem
+	</TabItem>
+	<TabItem label="Linux commands" value="linux">
+		ls
+	</TabItem>
+	<TabItem label="Other commands" value="">
+		Other commands
+	</TabItem>
 </Tabs>

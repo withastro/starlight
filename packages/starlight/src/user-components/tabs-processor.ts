@@ -9,6 +9,7 @@ interface Panel {
 	tabId: string;
 	label: string;
 	icon?: StarlightIcon;
+	value?: string;
 }
 
 export const TabItemTagname = 'starlight-tab-item';
@@ -57,18 +58,20 @@ export const processPanels = (html: string, index: number) => {
 			return CONTINUE;
 		}
 
-		const { dataLabel, dataIcon } = node.properties;
+		const { dataLabel, dataIcon, dataValue } = node.properties;
 		const ids = getIDs();
 		const panel: Panel = {
 			...ids,
 			label: String(dataLabel),
 		};
 		if (dataIcon) panel.icon = String(dataIcon) as StarlightIcon;
+		if (dataValue !== undefined) panel.value = String(dataValue);
 		panels.push(panel);
 
 		// Remove `<TabItem>` props
 		delete node.properties.dataLabel;
 		delete node.properties.dataIcon;
+		delete node.properties.dataValue;
 		// Turn into `<div>` with required attributes
 		node.tagName = 'div';
 		node.properties.id = ids.panelId;

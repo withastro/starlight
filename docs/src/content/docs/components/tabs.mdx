@@ -68,14 +68,16 @@ Io, Europa, Ganymede
 
 Keep multiple tab groups synchronized by adding the [`syncKey`](#synckey) attribute.
 
-All `<Tabs>` on a page with the same `syncKey` value will display the same active label.
+All `<Tabs>` on a page with the same `syncKey` value will display the same active tab.
 This allows your reader to choose once (e.g. their operating system or package manager), and see their choice persisted across page navigations.
 
-To synchronize related tabs, add an identical `syncKey` property to each `<Tabs>` component and ensure that they all use the same `<TabItem>` labels:
+To synchronize related tabs, add an identical `syncKey` property to each `<Tabs>` component.
+By default, Starlight matches `<TabItem>` components by their `label`.
+To synchronize tabs with different labels, set the [`value`](#value) property on `<TabItem>`:
 
 <Preview>
 
-```mdx 'syncKey="constellations"'
+```mdx 'syncKey="constellations"' /value="\w+"/
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 _Some stars:_
@@ -88,14 +90,18 @@ _Some stars:_
 _Some exoplanets:_
 
 <Tabs syncKey="constellations">
-	<TabItem label="Orion">HD 34445 b, Gliese 179 b, Wasp-82 b</TabItem>
-	<TabItem label="Gemini">Pollux b, HAT-P-24b, HD 50554 b</TabItem>
+	<TabItem label="The Hunter" value="Orion">
+		HD 34445 b, Gliese 179 b, Wasp-82 b
+	</TabItem>
+	<TabItem label="The Twins" value="Gemini">
+		Pollux b, HAT-P-24b, HD 50554 b
+	</TabItem>
 </Tabs>
 ```
 
 <Fragment slot="markdoc">
 
-```markdoc 'syncKey="constellations"'
+```markdoc 'syncKey="constellations"' /value="\w+"/
 _Some stars:_
 
 {% tabs syncKey="constellations" %}
@@ -111,11 +117,11 @@ Pollux, Castor A, Castor B
 _Some exoplanets:_
 
 {% tabs syncKey="constellations" %}
-{% tabitem label="Orion" %}
+{% tabitem label="The Hunter" value="Orion" %}
 HD 34445 b, Gliese 179 b, Wasp-82 b
 {% /tabitem %}
 
-{% tabitem label="Gemini" %}
+{% tabitem label="The Twins" value="Gemini" %}
 Pollux b, HAT-P-24b, HD 50554 b
 {% /tabitem %}
 {% /tabs %}
@@ -135,8 +141,12 @@ _Some stars:_
 _Some exoplanets:_
 
 <Tabs syncKey="constellations">
-	<TabItem label="Orion">HD 34445 b, Gliese 179 b, Wasp-82 b</TabItem>
-	<TabItem label="Gemini">Pollux b, HAT-P-24b, HD 50554 b</TabItem>
+	<TabItem label="The Hunter" value="Orion">
+		HD 34445 b, Gliese 179 b, Wasp-82 b
+	</TabItem>
+	<TabItem label="The Twins" value="Gemini">
+		Pollux b, HAT-P-24b, HD 50554 b
+	</TabItem>
 </Tabs>
 
 </Fragment>
@@ -213,6 +223,13 @@ A set of tabs is composed of tab items, each with the following props:
 **type:** `string`
 
 A tab item must include a `label` attribute set to the text that will be displayed in the tab.
+
+### `value`
+
+**type:** `string`
+
+Starlight uses `value` to match tabs in groups with the same [`syncKey`](#synckey).
+If you omit `value`, Starlight uses the tab’s [`label`](#label).
 
 ### `icon`
 

@@ -5,13 +5,14 @@ import type { StarlightIcon } from '../components-internals/Icons';
 interface Props {
 	icon?: StarlightIcon;
 	label: string;
+	value?: string;
 }
 
-const { icon, label } = Astro.props;
+const { icon, label, value } = Astro.props;
 
 if (!label) {
 	throw new Error('Missing prop `label` on `<TabItem>` component.');
 }
 ---
 
-<TabItemTagname data-label={label} data-icon={icon}><slot /></TabItemTagname>
+<TabItemTagname data-label={label} data-icon={icon} data-value={value}><slot /></TabItemTagname>
