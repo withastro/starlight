@@ -91,46 +91,21 @@ test.describe('components', () => {
 			getProdServer,
 		}) => {
 			const starlight = await getProdServer();
-			await starlight.goto('/tabs');
+			await starlight.goto('/tabs-values');
 
 			const tabs = page.locator('starlight-tabs');
-			const osTabsA = tabs.nth(5);
-			const osTabsB = tabs.nth(6);
+			const platforms = tabs.nth(0);
+			const commands = tabs.nth(1);
 
-			await osTabsA.getByRole('tab', { name: 'GNU/Linux' }).click();
-			await expectSelectedTab(osTabsB, 'Linux commands', 'ls');
-
-			await page.reload();
-			await expectSelectedTab(osTabsA, 'GNU/Linux', 'GNU/Linux');
-			await expectSelectedTab(osTabsB, 'Linux commands', 'ls');
-
-			await osTabsB.getByRole('tab', { name: 'Windows commands' }).click();
-			await expectSelectedTab(osTabsA, 'windows', 'Windows');
-		});
-
-		test('ignores whitespace-only labels but syncs explicit empty values', async ({
-			page,
-			getProdServer,
-		}) => {
-			const starlight = await getProdServer();
-			await starlight.goto('/tabs');
-
-			const tabs = page.locator('starlight-tabs');
-			const osTabsA = tabs.nth(5);
-			const osTabsB = tabs.nth(6);
-
-			await osTabsA.getByRole('tab', { name: 'windows' }).click();
-			await osTabsA.getByRole('tab', { name: '', exact: true }).click();
-			await expectSelectedTab(osTabsB, 'Windows commands', 'Get-ChildItem');
+			await platforms.getByRole('tab', { name: 'GNU/Linux' }).click();
+			await expectSelectedTab(commands, 'Linux commands', 'ls');
 
 			await page.reload();
-			await expectSelectedTab(osTabsA, 'windows', 'Windows');
+			await expectSelectedTab(platforms, 'GNU/Linux', 'GNU/Linux');
+			await expectSelectedTab(commands, 'Linux commands', 'ls');
 
-			await osTabsB.getByRole('tab', { name: 'Other commands' }).click();
-			await expectSelectedTab(osTabsA, 'Other', 'Other OS');
-
-			await page.reload();
-			await expectSelectedTab(osTabsA, 'Other', 'Other OS');
+			await commands.getByRole('tab', { name: 'Windows commands' }).click();
+			await expectSelectedTab(platforms, 'Windows', 'Windows');
 		});
 
 		test('persists the focus when syncing tabs', async ({ page, getProdServer }) => {
@@ -281,7 +256,7 @@ test.describe('components', () => {
 			await expectSelectedTab(pkgTabsC, 'pnpm', 'another pnpm command');
 
 			// Select the windows tab in the set of tabs synced with the 'os' key.
-			await osTabsB.getByRole('tab', { name: 'Windows commands' }).click();
+			await osTabsB.getByRole('tab').filter({ hasText: 'windows' }).click();
 
 			await page.reload();
 
@@ -292,7 +267,7 @@ test.describe('components', () => {
 
 			// The synced tabs with a persisted state for the `os` sync key should be restored.
 			await expectSelectedTab(osTabsA, 'windows', 'Windows');
-			await expectSelectedTab(osTabsB, 'Windows commands', 'Get-ChildItem');
+			await expectSelectedTab(osTabsB, 'windows', 'Get-ChildItem');
 		});
 
 		test('includes the `<starlight-tabs-restore>` element only for synced tabs', async ({
