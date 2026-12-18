@@ -4,9 +4,20 @@ import { selectAll } from 'hast-util-select';
 import { htmlToHast } from 'satteri';
 import { processPanels, TabItemTagname } from '../../src/user-components/tabs-processor';
 
-const TabItem = ({ label, slot, icon }: { label: string; slot: string; icon?: string }) => {
+const TabItem = ({
+	label,
+	slot,
+	icon,
+	value,
+}: {
+	label: string;
+	slot: string;
+	icon?: string;
+	value?: string;
+}) => {
 	const iconAttr = icon ? ` data-icon="${icon}"` : '';
-	return `<${TabItemTagname} data-label="${label}"${iconAttr}>${slot}</${TabItemTagname}>`;
+	const valueAttr = value === undefined ? '' : ` data-value="${value}"`;
+	return `<${TabItemTagname} data-label="${label}"${iconAttr}${valueAttr}>${slot}</${TabItemTagname}>`;
 };
 
 /** Get an array of HTML strings, one for each `<div role="tabpanel">` created by tabs-processor for each tab item. */
@@ -109,4 +120,29 @@ test('processes a tab item icon', () => {
 	);
 	expect(panels).toHaveLength(1);
 	expect(panels?.[0]?.icon).toBe(icon);
+});
+
+test('trims the sync value or falls back to the trimmed label', () => {
+	const input = [
+		TabItem({ label: ' npm ', slot: 'npm command' }),
+		TabItem({ label: 'Install with pnpm', value: ' pnpm ', slot: 'pnpm command' }),
+	].join('');
+	const { panels, html } = processPanels(input, 0);
+
+	expect(panels).toMatchObject([
+		{ label: ' npm ', syncValue: 'npm' },
+		{ label: 'Install with pnpm', syncValue: 'pnpm' },
+	]);
+	expect(html).not.toContain('data-value');
+});
+
+test('omits empty and whitespace-only sync values', () => {
+	const input = [
+		TabItem({ label: ' ', slot: 'Blank label' }),
+		TabItem({ label: 'One', value: '', slot: 'Empty value' }),
+		TabItem({ label: 'Two', value: ' ', slot: 'Blank value' }),
+	].join('');
+	const { panels } = processPanels(input, 0);
+
+	expect(panels.map((panel) => panel.syncValue)).toEqual([undefined, undefined, undefined]);
 });

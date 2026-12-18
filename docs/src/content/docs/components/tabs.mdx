@@ -68,7 +68,7 @@ Io, Europa, Ganymede
 
 Keep multiple tab groups synchronized by adding the [`syncKey`](#synckey) attribute.
 
-All `<Tabs>` on a page with the same `syncKey` value will display the same active label.
+All `<Tabs>` on a page with the same `syncKey` value will display the same active tab.
 This allows your reader to choose once (e.g. their operating system or package manager), and see their choice persisted across page navigations.
 
 To synchronize related tabs, add an identical `syncKey` property to each `<Tabs>` component and ensure that they all use the same `<TabItem>` labels:
@@ -143,6 +143,57 @@ _Some exoplanets:_
 
 </Preview>
 
+### Sync tabs with different labels
+
+You might use different labels for the same choice, for example when translating a page or adding context to a tab label.
+To keep these tabs synchronized, give the corresponding `<TabItem>` components the same [`value`](#value).
+If you omit `value`, Starlight uses the tab’s `label`.
+
+This example shares the `syncKey` from the [previous example](#sync-tabs).
+Select **Nebulae in Gemini** to also select **Gemini** in both of those tab groups.
+
+<Preview>
+
+```mdx /value="\w+"/
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs syncKey="constellations">
+	<TabItem label="Nebulae in Orion" value="Orion">
+		Orion Nebula, Horsehead Nebula
+	</TabItem>
+	<TabItem label="Nebulae in Gemini" value="Gemini">
+		Jellyfish Nebula, Medusa Nebula
+	</TabItem>
+</Tabs>
+```
+
+<Fragment slot="markdoc">
+
+```markdoc /value="\w+"/
+{% tabs syncKey="constellations" %}
+{% tabitem label="Nebulae in Orion" value="Orion" %}
+Orion Nebula, Horsehead Nebula
+{% /tabitem %}
+
+{% tabitem label="Nebulae in Gemini" value="Gemini" %}
+Jellyfish Nebula, Medusa Nebula
+{% /tabitem %}
+{% /tabs %}
+```
+
+</Fragment>
+
+<Tabs syncKey="constellations" slot="preview">
+	<TabItem label="Nebulae in Orion" value="Orion">
+		Orion Nebula, Horsehead Nebula
+	</TabItem>
+	<TabItem label="Nebulae in Gemini" value="Gemini">
+		Jellyfish Nebula, Medusa Nebula
+	</TabItem>
+</Tabs>
+
+</Preview>
+
 ### Add icons to tabs
 
 Include an icon in a tab item using the [`icon`](#icon) attribute set to the name of [one of Starlight’s built-in icons](/reference/icons/#all-icons) to display an icon next to the label.
@@ -213,6 +264,15 @@ A set of tabs is composed of tab items, each with the following props:
 **type:** `string`
 
 A tab item must include a `label` attribute set to the text that will be displayed in the tab.
+
+### `value`
+
+**type:** `string`
+
+Starlight uses `value` to match tabs in groups with the same [`syncKey`](#synckey).
+If you omit `value`, Starlight uses the tab’s [`label`](#label).
+Starlight ignores leading and trailing whitespace when matching tabs.
+Tabs with an empty or whitespace-only value don’t sync.
 
 ### `icon`
 

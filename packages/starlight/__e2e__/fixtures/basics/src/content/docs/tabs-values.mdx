@@ -1,0 +1,21 @@
+---
+title: Tabs with different labels
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs syncKey="platform">
+	<TabItem label="Windows">Windows</TabItem>
+	<TabItem label="GNU/Linux" value="linux">
+		GNU/Linux
+	</TabItem>
+</Tabs>
+
+<Tabs syncKey="platform">
+	<TabItem label="Windows commands" value="Windows">
+		Get-ChildItem
+	</TabItem>
+	<TabItem label="Linux commands" value=" linux ">
+		ls
+	</TabItem>
+</Tabs>
