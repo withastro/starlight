@@ -808,6 +808,16 @@ test.describe('ToC highlighting', () => {
 		);
 	});
 
+	test(
+		'highlights a custom heading ID with punctuation and non-ASCII text',
+		testTOCHighlighting({
+			width: 1280,
+			height: 720,
+			path: '/custom-heading-id#api:résumé/v1',
+			pattern: /Résumé API/,
+		})
+	);
+
 	test('does not freeze when the page title heading is missing', async ({
 		page,
 		getProdServer,

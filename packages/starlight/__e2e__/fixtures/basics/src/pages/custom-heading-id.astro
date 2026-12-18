@@ -1,0 +1,16 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+
+const heading = { depth: 2, slug: 'api:résumé/v1', text: 'Résumé API' };
+---
+
+<StarlightPage frontmatter={{ title: 'Custom heading ID' }} headings={[heading]}>
+	<h2 id={heading.slug}>{heading.text}</h2>
+	<p>This section is tall enough to scroll its heading to the top of the page.</p>
+</StarlightPage>
+
+<style>
+	p {
+		min-height: 100vh;
+	}
+</style>
