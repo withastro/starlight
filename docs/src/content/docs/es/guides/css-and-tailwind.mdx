@@ -1,0 +1,347 @@
+---
+title: CSS y estilos
+description: Aprende a personalizar los estilos de tu sitio Starlight con CSS personalizado o a integrarlo con Tailwind CSS.
+---
+
+import { Tabs, TabItem, Steps } from '@astrojs/starlight/components';
+
+Puedes dar estilo a tu sitio Starlight con archivos CSS personalizados o usar el plugin de Tailwind de Starlight.
+
+Para cambiar rápidamente el estilo predeterminado de tu sitio, echa un vistazo a los [temas de la comunidad](/es/resources/themes/).
+
+## Estilos CSS personalizados
+
+Personaliza los estilos aplicados a tu sitio Starlight proporcionando archivos CSS adicionales que modifiquen o amplíen los estilos predeterminados de Starlight.
+
+<Steps>
+
+1. Agrega un archivo CSS a tu directorio `src/`.
+   Por ejemplo, podrías establecer un ancho de columna predeterminado mayor y un tamaño de texto más grande para los títulos de página:
+
+   ```css
+   /* src/styles/custom.css */
+   :root {
+   	--sl-content-width: 50rem;
+   	--sl-text-5xl: 3.5rem;
+   }
+   ```
+
+2. Agrega la ruta de tu archivo CSS al array `customCss` de Starlight en `astro.config.mjs`:
+
+   ```diff lang="js"
+   // astro.config.mjs
+   import { defineConfig } from 'astro/config';
+   import starlight from '@astrojs/starlight';
+
+   export default defineConfig({
+   	integrations: [
+   		starlight({
+   			title: 'Documentación con CSS personalizado',
+   			customCss: [
+   +				// Ruta relativa al archivo CSS personalizado
+   +				'./src/styles/custom.css',
+   			],
+   		}),
+   	],
+   });
+   ```
+
+</Steps>
+
+Puedes ver todas las propiedades personalizadas de CSS que usa Starlight y que puedes definir para personalizar tu sitio en el [archivo `props.css` en GitHub](https://github.com/withastro/starlight/blob/main/packages/starlight/src/style/props.css).
+
+### Capas de cascada
+
+Starlight usa internamente [capas de cascada](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Cascade_layers) para gestionar el orden de sus estilos.
+Esto garantiza un orden de CSS predecible y permite sobrescribir estilos de forma más sencilla.
+Cualquier CSS personalizado que no esté en una capa sobrescribirá los estilos predeterminados de Starlight.
+
+Si usas capas de cascada, puedes utilizar [`@layer`](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) en tu CSS personalizado para definir el orden de precedencia de las distintas capas con respecto a los estilos de la capa `starlight`:
+
+```css "starlight"
+/* src/styles/custom.css */
+@layer my-reset, starlight, my-overrides;
+```
+
+El ejemplo anterior define una capa personalizada llamada `my-reset`, que se aplica antes que todas las capas de Starlight, y otra llamada `my-overrides`, que se aplica después de todas las capas de Starlight.
+Cualquier estilo en la capa `my-overrides` tendrá precedencia sobre los estilos de Starlight, pero Starlight aún podría cambiar los estilos definidos en la capa `my-reset`.
+
+## Tailwind CSS
+
+La compatibilidad con Tailwind CSS v4 en proyectos de Astro la proporciona el [plugin de Vite de Tailwind](https://tailwindcss.com/docs/installation/using-vite).
+Starlight proporciona CSS complementario para ayudar a configurar Tailwind de modo que sea compatible con los estilos de Starlight.
+
+El CSS de Tailwind de Starlight aplica la siguiente configuración:
+
+- Configura las variantes `dark:` de Tailwind para que funcionen con el modo oscuro de Starlight.
+- Usa los [colores y fuentes del tema](#dar-estilo-a-starlight-con-tailwind) de Tailwind en la interfaz de Starlight.
+- Restaura partes esenciales de los estilos de reinicio Preflight de Tailwind.
+
+### Crea un nuevo proyecto con Tailwind
+
+Crea un nuevo proyecto de Starlight con Tailwind CSS preconfigurado usando `create astro`:
+
+<Tabs syncKey="pkg">
+<TabItem label="npm">
+
+```sh
+npm create astro@latest -- --template starlight/tailwind
+```
+
+</TabItem>
+<TabItem label="pnpm">
+
+```sh
+pnpm create astro --template starlight/tailwind
+```
+
+</TabItem>
+<TabItem label="Yarn">
+
+```sh
+yarn create astro --template starlight/tailwind
+```
+
+</TabItem>
+</Tabs>
+
+### Agrega Tailwind a un proyecto existente
+
+Si ya tienes un sitio Starlight y quieres agregar Tailwind CSS, sigue estos pasos.
+
+<Steps>
+
+1.  Configura Tailwind en tu proyecto ejecutando el siguiente comando y siguiendo las instrucciones de la terminal:
+
+    <Tabs syncKey="pkg">
+
+    <TabItem label="npm">
+
+    ```sh
+    npx astro add tailwind
+    ```
+
+    </TabItem>
+
+    <TabItem label="pnpm">
+
+    ```sh
+    pnpm astro add tailwind
+    ```
+
+    </TabItem>
+
+    <TabItem label="Yarn">
+
+    ```sh
+    yarn astro add tailwind
+    ```
+
+    </TabItem>
+
+    </Tabs>
+
+2.  Instala el paquete de compatibilidad con Tailwind de Starlight:
+
+    <Tabs syncKey="pkg">
+
+    <TabItem label="npm">
+
+    ```sh
+    npm install @astrojs/starlight-tailwind
+    ```
+
+    </TabItem>
+
+    <TabItem label="pnpm">
+
+    ```sh
+    pnpm add @astrojs/starlight-tailwind
+    ```
+
+    </TabItem>
+
+    <TabItem label="Yarn">
+
+    ```sh
+    yarn add @astrojs/starlight-tailwind
+    ```
+
+    </TabItem>
+
+    </Tabs>
+
+3.  Reemplaza el contenido del archivo `src/styles/global.css` generado por Astro para que sea compatible con Starlight:
+
+    ```css
+    /* src/styles/global.css */
+    @layer base, starlight, theme, components, utilities;
+
+    @import '@astrojs/starlight-tailwind';
+    @import 'tailwindcss/theme.css' layer(theme);
+    @import 'tailwindcss/utilities.css' layer(utilities);
+    ```
+
+    Esta configuración de tema de Tailwind define el orden de las [capas de cascada](#capas-de-cascada) de Starlight, importa el CSS complementario de Tailwind de Starlight e importa los estilos de tema y de utilidades de Tailwind.
+    Si tu proyecto requiere configuración adicional de Tailwind, consulta la sección [“Usa varias configuraciones de Tailwind”](#usa-varias-configuraciones-de-tailwind).
+
+4.  Actualiza la configuración de Starlight para agregar el archivo CSS de Tailwind como primer elemento del array `customCss`:
+
+    ```js ins={11-12}
+    // astro.config.mjs
+    import { defineConfig } from 'astro/config';
+    import starlight from '@astrojs/starlight';
+    import tailwindcss from '@tailwindcss/vite';
+
+    export default defineConfig({
+    	integrations: [
+    		starlight({
+    			title: 'Documentación con Tailwind',
+    			customCss: [
+    				// Ruta a los estilos base de Tailwind:
+    				'./src/styles/global.css',
+    			],
+    		}),
+    	],
+    	vite: { plugins: [tailwindcss()] },
+    });
+    ```
+
+</Steps>
+
+### Dar estilo a Starlight con Tailwind
+
+Al [crear un nuevo proyecto de Starlight con Tailwind](#crea-un-nuevo-proyecto-con-tailwind), o al [agregar Tailwind a un proyecto existente de Starlight](#agrega-tailwind-a-un-proyecto-existente), Starlight usará los valores de la [configuración de tema de Tailwind](https://tailwindcss.com/docs/theme) ubicada en el archivo `src/styles/global.css` para dar estilo a su interfaz.
+
+Si se definen, las siguientes propiedades personalizadas de CSS sobrescribirán los estilos predeterminados de Starlight:
+
+- `--color-accent-*` — se usa para los enlaces y el resaltado del elemento actual
+- `--color-gray-*` — se usa para los colores de fondo y los bordes
+- `--font-sans` — se usa para el texto de la interfaz y del contenido
+- `--font-mono` — se usa para los ejemplos de código
+
+```css {9,11,13,25}
+/* src/styles/global.css */
+@layer base, starlight, theme, components, utilities;
+
+@import '@astrojs/starlight-tailwind';
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@theme {
+	/* Fuente de texto preferida. Starlight usa por defecto la pila de fuentes del sistema. */
+	--font-sans: 'Atkinson Hyperlegible';
+	/* Fuente de código preferida. Starlight usa por defecto las fuentes monoespaciadas del sistema. */
+	--font-mono: 'IBM Plex Mono';
+	/* Color de acento preferido. Indigo es el más cercano a los valores predeterminados de Starlight. */
+	--color-accent-50: var(--color-indigo-50);
+	--color-accent-100: var(--color-indigo-100);
+	--color-accent-200: var(--color-indigo-200);
+	--color-accent-300: var(--color-indigo-300);
+	--color-accent-400: var(--color-indigo-400);
+	--color-accent-500: var(--color-indigo-500);
+	--color-accent-600: var(--color-indigo-600);
+	--color-accent-700: var(--color-indigo-700);
+	--color-accent-800: var(--color-indigo-800);
+	--color-accent-900: var(--color-indigo-900);
+	--color-accent-950: var(--color-indigo-950);
+	/* Escala de grises preferida. Zinc es la más cercana a los valores predeterminados de Starlight. */
+	--color-gray-50: var(--color-zinc-50);
+	--color-gray-100: var(--color-zinc-100);
+	--color-gray-200: var(--color-zinc-200);
+	--color-gray-300: var(--color-zinc-300);
+	--color-gray-400: var(--color-zinc-400);
+	--color-gray-500: var(--color-zinc-500);
+	--color-gray-600: var(--color-zinc-600);
+	--color-gray-700: var(--color-zinc-700);
+	--color-gray-800: var(--color-zinc-800);
+	--color-gray-900: var(--color-zinc-900);
+	--color-gray-950: var(--color-zinc-950);
+}
+```
+
+### Usa varias configuraciones de Tailwind
+
+Se pueden usar varias configuraciones de Tailwind para aplicar distintos estilos a diferentes partes de tu sitio, por ejemplo, al [usar Starlight en una subruta](/es/manual-setup/#usa-starlight-en-una-subruta) o al agregar [páginas personalizadas](/es/guides/pages/#páginas-personalizadas) a tu sitio.
+Por ejemplo, puede que quieras usar los estilos de reinicio Preflight de Tailwind en tus páginas personalizadas y, al mismo tiempo, seguir aplicando la capa de compatibilidad de Starlight a las páginas de Starlight.
+
+La siguiente configuración de Tailwind CSS configura Tailwind sin plugins ni configuración adicional y puede servir como punto de partida para las páginas que no son de Starlight:
+
+```css title="src/styles/custom-pages-tailwind.css"
+/* Carga Tailwind sin el CSS complementario de Starlight. */
+@import 'tailwindcss';
+```
+
+<Steps>
+
+1. Para las páginas de Starlight, aplica tu configuración preferida de Tailwind CSS siguiendo [“Agrega Tailwind a un proyecto existente”](#agrega-tailwind-a-un-proyecto-existente).
+
+2. Para las demás páginas, aplica tu configuración preferida de Tailwind CSS importándola en esas páginas. Esto suele hacerse en un componente de diseño para que los estilos de Tailwind puedan usarse en todas las páginas que comparten ese diseño.
+   ```astro
+   ---
+   // src/layouts/CustomPageLayout.astro
+   import '../styles/custom-pages-tailwind.css';
+   ---
+   ```
+
+</Steps>
+
+Para obtener más información sobre las configuraciones de tema de Tailwind, consulta la [documentación de Tailwind CSS](https://tailwindcss.com/docs/theme).
+
+## Personalización del tema
+
+El tema de color de Starlight se puede controlar sobrescribiendo sus propiedades personalizadas predeterminadas.
+Estas variables se usan en toda la interfaz, con una gama de tonos de gris para los colores del texto y del fondo, y un color de acento para los enlaces y para resaltar los elementos actuales en la navegación.
+
+### Editor de temas de color
+
+Usa los controles deslizantes de abajo para modificar las paletas de color de acento y de gris de Starlight.
+Las áreas de vista previa oscura y clara mostrarán los colores resultantes, y toda la página también se actualizará para previsualizar los cambios.
+
+Usa la opción de nivel de contraste para especificar cuál de los [estándares de contraste de color](https://developer.mozilla.org/es/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable/Color_contrast) de las Pautas de Accesibilidad para el Contenido Web se debe cumplir.
+
+Cuando los cambios te convenzan, copia el código CSS o Tailwind de abajo y úsalo en tu proyecto.
+
+import ThemeDesigner from '~/components/theme-designer.astro';
+
+<ThemeDesigner
+	labels={{
+		presets: {
+			label: 'Preajustes',
+			ocean: 'Océano',
+			forest: 'Bosque',
+			oxide: 'Óxido',
+			nebula: 'Nebulosa',
+			default: 'Predeterminado',
+			random: 'Aleatorio',
+		},
+		contrast: {
+			label: 'Nivel de contraste',
+		},
+		editor: {
+			accentColor: 'Acento',
+			grayColor: 'Gris',
+			hue: 'Tono',
+			chroma: 'Croma',
+			pickColor: 'Elegir color',
+		},
+		preview: {
+			darkMode: 'Modo oscuro',
+			lightMode: 'Modo claro',
+			bodyText:
+				'El texto principal se muestra en un tono de gris con un alto contraste con el fondo.',
+			linkText: 'Los enlaces tienen color.',
+			dimText: 'Algunos textos, como la tabla de contenidos, tienen menor contraste.',
+			inlineCode: 'El código en línea tiene un fondo distinto.',
+		},
+	}}
+>
+	<Fragment slot="css-docs">
+		Agrega el siguiente CSS a tu proyecto en un [archivo CSS
+		personalizado](#estilos-css-personalizados) para aplicar este tema a tu sitio.
+	</Fragment>
+	<Fragment slot="tailwind-docs">
+		Agrega las siguientes variables CSS al bloque `@theme` de tu [archivo CSS de
+		Tailwind](#dar-estilo-a-starlight-con-tailwind) para aplicar este tema a tu sitio.
+	</Fragment>
+</ThemeDesigner>
