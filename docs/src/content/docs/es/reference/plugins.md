@@ -58,7 +58,7 @@ En el siguiente ejemplo, el parámetro `options` se define para que coincida con
 ```ts
 import type { HookParameters } from '@astrojs/starlight/types';
 
-function configSetup(options: HookParameters['config:setup']) {
+function configSetup(options: HookParameters<'config:setup'>) {
   options.useTranslations('en');
 }
 ```
