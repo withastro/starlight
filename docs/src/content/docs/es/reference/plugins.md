@@ -173,7 +173,7 @@ export default {
     'config:setup'({ config, updateConfig }) {
       updateConfig({
         social: [
-          ...config.social,
+          ...(config.social ?? []),
           {
             icon: 'twitter',
             label: 'Twitter',
@@ -261,9 +261,9 @@ Una copia de solo lectura de la [configuración de Astro](https://docs.astro.bui
 
 El comando utilizado para ejecutar Starlight:
 
-- `dev` - El proyecto se ejecuta con `astro dev`
-- `build` - El proyecto se ejecuta con `astro build`
-- `preview` - El proyecto se ejecuta con `astro preview`
+- `dev` — El proyecto se ejecuta con `astro dev`
+- `build` — El proyecto se ejecuta con `astro build`
+- `preview` — El proyecto se ejecuta con `astro preview`
 
 #### `isRestart`
 
