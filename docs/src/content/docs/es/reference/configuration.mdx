@@ -482,7 +482,7 @@ Cuando estableces `themes`, debes proporcionar por lo menos un tema oscuro y uno
 **tipo:** `boolean`  
 **por defecto:** `true` si `themes` no está establecido, de lo contrario `false`
 
-Cuando sea `true`, se utilizan las variables CSS de Starlight para los colores de los elementos de la UI del bloque de código (fondos, botones, sombras, etc.), coincidiendo con el [tema de color del sitio](/es/guides/css-and-tailwind/#theming).
+Cuando sea `true`, se utilizan las variables CSS de Starlight para los colores de los elementos de la UI del bloque de código (fondos, botones, sombras, etc.), coincidiendo con el [tema de color del sitio](/es/guides/css-and-tailwind/#personalización-del-tema).
 Cuando sea `false`, se utilizan los colores proporcionados por el tema de resaltado de sintaxis activo para estos elementos.
 
 :::note
@@ -505,6 +505,8 @@ Establece `pagefind` como un objeto para configurar el cliente de búsqueda de P
 
 - Consulta [“Personalizar el ranking de resultados de Pagefind”](https://pagefind.app/docs/ranking/) en la documentación de Pagefind para obtener más detalles sobre cómo usar la opción `pagefind.ranking` para controlar cómo se calcula el ranking de los resultados de búsqueda.
 - Consulta [“Buscar en varios sitios”](https://pagefind.app/docs/multisite/) en la documentación de Pagefind para obtener más detalles sobre cómo usar la opción `pagefind.mergeIndex` para controlar cómo buscar en varios sitios.
+- Consulta [“Excluir selectores”](https://pagefind.app/docs/config-options/#exclude-selectors) y [“Incluir caracteres”](https://pagefind.app/docs/config-options/#include-characters) en la documentación de Pagefind para obtener más detalles sobre como usar la opción `pagefind.index` para personalizar cómo se indexa el contenido.
+  (Otras opciones de indexación de Pagefind no están disponibles en Starlight.)
 
 #### `PagefindOptions`
 
@@ -521,6 +523,10 @@ interface PagefindOptions {
 		language?: string;
 		ranking?: PagefindRankingOptions;
 	}>;
+	index?: {
+		excludeSelectors?: string[];
+		includeCharacters?: string;
+	};
 }
 
 interface PagefindRankingOptions {
@@ -664,7 +670,7 @@ Proporciona las rutas a los componentes para sobreescribir las implementaciones 
 ```js
 starlight({
 	components: {
-		SocialLinks: './src/components/MySocialLinks.astro',
+		SocialIcons: './src/components/MySocialIcons.astro',
 	},
 });
 ```

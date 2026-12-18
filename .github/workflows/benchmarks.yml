@@ -47,13 +47,40 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e # v3.1.2
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           cache: true
           install: false
       - run: pnpm i --filter @astrojs/starlight
       - name: Run benchmarks
-        uses: CodSpeedHQ/action@af75f77f17a054769abefaa42fe8dc2975469b5f # v5.6.3
+        uses: CodSpeedHQ/action@ca909ca8b60401c041f627a1d9117aa90dce9524 # v5.8.1
         with:
           mode: simulation
-          run: pnpm --filter @astrojs/starlight bench
+          run: pnpm --filter @astrojs/starlight bench:functional
+
+  e2e-benchmarks:
+    # Skip benchmarks on Changesets draft release PRs.
+    if: >
+      github.repository_owner == 'withastro' &&
+      !(github.event.pull_request.draft &&
+        github.head_ref == 'changeset-release/main' &&
+        github.event.pull_request.head.repo.full_name == 'withastro/starlight')
+    # https://codspeed.io/docs/features/macro-runners#amd-ryzen-9950x-x86_64
+    runs-on: codspeed-macro-x64-ryzen-9950x-ubuntu-24-04
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          cache: true
+          install: false
+      - run: pnpm i --filter @astrojs/starlight --filter "@bench/*"
+      - name: Run E2E benchmarks
+        uses: CodSpeedHQ/action@ca909ca8b60401c041f627a1d9117aa90dce9524 # v5.8.1
+        with:
+          mode: walltime
+          run: pnpm --filter @astrojs/starlight bench:e2e

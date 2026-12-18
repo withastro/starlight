@@ -1,0 +1,13 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import AnchorHeading from '@astrojs/starlight/components/AnchorHeading.astro';
+
+/**
+ * This page is used to test that non-visible elements rendered in a heading are not included in
+ * the accessible label of its anchor link, e.g. the ones Astro renders for an island.
+ */
+---
+
+<StarlightPage frontmatter={{ title: 'Anchor heading with non-visible elements' }}>
+	<AnchorHeading level="2" id="heading-with-non-visible-elements">Heading with non-visible elements<script is:inline>/* inline script */</script><style is:inline>.inline-style {}</style><template>inline template</template></AnchorHeading>
+</StarlightPage>

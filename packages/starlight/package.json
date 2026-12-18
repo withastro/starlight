@@ -1,6 +1,6 @@
 {
   "name": "@astrojs/starlight",
-  "version": "0.42.10",
+  "version": "0.43.3",
   "description": "Build beautiful, high-performance documentation websites with Astro",
   "scripts": {
     "build": "rm -rf types && tsc -p tsconfig.types.json --runExternalCode && tsdown",
@@ -8,8 +8,9 @@
     "test:coverage": "VITE_CONFIG_NATIVE_IGNORE_WARNING=true vitest run --coverage",
     "test:dist": "pnpm build && pnpm test:dist:ci",
     "test:dist:ci": "VITE_CONFIG_NATIVE_IGNORE_WARNING=true STARLIGHT_TEST_DIST=true vitest run",
-    "bench": "pnpm bench:functional",
+    "bench": "pnpm bench:functional && pnpm bench:e2e",
     "bench:functional": "tsdown --config tsdown.bench.config.ts && VITE_CONFIG_NATIVE_IGNORE_WARNING=true vitest bench --run --config vitest.functional.bench.config.ts __bench_fn__/*.bench.ts",
+    "bench:e2e": "VITE_CONFIG_NATIVE_IGNORE_WARNING=true vitest bench --run --config vitest.e2e.bench.config.ts __bench_e2e__/*.bench.ts",
     "test:e2e": "playwright install --with-deps chromium && playwright test",
     "test:e2e:ci": "playwright test"
   },
@@ -57,7 +58,7 @@
   },
   "devDependencies": {
     "@astrojs/markdown-remark": "^7.3.2",
-    "@codspeed/vitest-plugin": "^6.0.0",
+    "@codspeed/vitest-plugin": "^6.1.1",
     "@playwright/test": "^1.61.1",
     "@types/node": "^22.19.17",
     "@vitest/coverage-v8": "^5.0.2",
@@ -80,7 +81,7 @@
     "hast-util-to-html": "^9.0.5",
     "hast-util-to-string": "^3.0.1",
     "hastscript": "^9.0.1",
-    "i18next": "^26.0.7",
+    "i18next": "^27.0.1",
     "klona": "^2.0.6",
     "magic-string": "^1.2.3",
     "mdast-util-directive": "^3.1.0",
@@ -89,7 +90,6 @@
     "pagefind": "^1.5.2",
     "remark-directive": "^4.0.0",
     "satteri": "^0.10.3",
-    "ultrahtml": "^1.6.0",
     "unified": "^11.0.5",
     "unist-util-visit": "^5.1.0",
     "vfile": "^6.0.3",

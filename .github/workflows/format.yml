@@ -17,7 +17,7 @@ jobs:
     if: github.repository_owner == 'withastro'
     permissions:
       contents: write
-    uses: withastro/automation/.github/workflows/format.yml@d6bf66bb1fbfb68577eccfa1211ff7357fea0054 # v1.3.3
+    uses: withastro/automation/.github/workflows/format.yml@83b7b26dc58d78d268049156ddc42eab72fdd8c0 # v1.3.5
     with:
       command: "format"
     secrets:

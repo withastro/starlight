@@ -1,6 +1,6 @@
 ---
 title: Manuelle Einrichtung
-description: Lerne wie du Starlight manuell konfigurierst, um es zu einem bestehenden Astro-Projekt hinzuzufügen.
+description: Lerne, wie du Starlight manuell konfigurierst, um es zu einem bestehenden Astro-Projekt hinzuzufügen.
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -60,9 +60,9 @@ export default defineConfig({
 
 Alle verfügbaren Optionen findest du in der [Starlight-Konfigurations&shy;referenz](/de/reference/configuration/).
 
-### Konfigurieren von Inhaltssammlungen
+### Konfigurieren von Content-Collections
 
-Starlight baut auf Astros [Inhaltssammlungen](https://docs.astro.build/de/guides/content-collections/) auf, die in der Datei `src/content.config.ts` konfiguriert werden.
+Starlight baut auf Astros [Content-Collections](https://docs.astro.build/de/guides/content-collections/) auf, die in der Datei `src/content.config.ts` konfiguriert werden.
 
 Erstelle oder aktualisiere die Inhalts&shy;konfigurationsdatei und füge eine `docs`-Sammlung hinzu, die Starlights [`docsLoader`](/de/reference/configuration/#docsloader) und [`docsSchema`](/de/reference/configuration/#docsschema) verwendet:
 
@@ -77,12 +77,12 @@ export const collections = {
 };
 ```
 
-Starlight unterstützt auch die Option [`legacy.collectionsBackwardsCompat`](https://docs.astro.build/de/reference/legacy-flags/#collectionsbackwardscompat), das einige ältere Funktionen zu Content-Collections aus Version 4 beibehält.
-Dies ist nützlich, wenn du ein bestehendes Astro-Projekt hast und zum jetzigen Zeitpunkt keine Änderungen an den Sammlungen vornehmen kannst, um einen Loader zu verwenden.
+Starlight unterstützt auch die Option [`legacy.collectionsBackwardsCompat`](https://docs.astro.build/de/reference/legacy-flags/#collectionsbackwardscompat), die einige ältere Funktionen zu Content-Collections aus Version 4 beibehält.
+Dies ist nützlich, wenn du ein bestehendes Astro-Projekt hast und zum jetzigen Zeitpunkt keine Änderungen an den Sammlungen vornehmen kannst, um auf die in v5.0 eingeführte Content-Layer-API umzusteigen.
 
 ### Inhalte hinzufügen
 
-Starlight ist jetzt konfiguriert und du kannst Inhalte hinzuzufügen.
+Starlight ist jetzt konfiguriert und du kannst Inhalte hinzufügen.
 
 Erstelle ein Verzeichnis `src/content/docs/` und füge zunächst eine `index.md`-Datei hinzu.
 Dies wird die Startseite deiner neuen Website sein:
@@ -108,7 +108,7 @@ Wenn du ein bestehendes Astro-Projekt hast, kannst du mit Starlight schnell eine
 
 Um alle Starlight-Seiten mit einem anderen Pfad aufrufen zu können, lege den gesamten Inhalt in einem Unterverzeichnis von `src/content/docs/` ab.
 
-Wenn zum Beispiel die URL alle Starlight-Seiten mit `/guides/` beginnen sollen, füge deine Inhalte in das Verzeichnis `src/content/docs/guides/` ein:
+Wenn zum Beispiel die URLs aller Starlight-Seiten mit `/guides/` beginnen sollen, füge deine Inhalte in das Verzeichnis `src/content/docs/guides/` ein:
 
 import { FileTree } from '@astrojs/starlight/components';
 
@@ -132,5 +132,3 @@ Für die Zukunft planen wir, diesen Anwendungsfall besser zu unterstützen, um d
 Um SSR zu aktivieren, folge der Anleitung [„Serverseitiges Rendern (SSR)“](https://docs.astro.build/de/guides/on-demand-rendering/) in der Astro-Dokumentation, um einen Server-Adapter zu deinem Starlight-Projekt hinzuzufügen.
 
 Die von Starlight erzeugten Dokumentations&shy;seiten werden standardmäßig vorgerendert, unabhängig vom Ausgabemodus deines Projekts. Wenn du nicht möchtest, dass deine Starlight-Seiten vorgerendert werden, setze die [Konfigurations&shy;option `prerender`](/de/reference/configuration/#prerender) auf `false`.
-
-Wenn du den [Cloudflare-Adapter](https://docs.astro.build/de/guides/integrations-guide/cloudflare/) verwendest, um Server-Rendering in deinem Dokumentationsprojekt zu aktivieren, achte darauf, auch [das Kompatibilitätsflag `nodejs_compat` zu deiner Wrangler-Konfigurationsdatei hinzuzufügen](https://developers.cloudflare.com/workers/runtime-apis/nodejs/#get-started).
