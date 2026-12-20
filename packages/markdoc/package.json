@@ -27,5 +27,10 @@
   },
   "publishConfig": {
     "provenance": true
+  },
+  "scripts": {
+    "prebuild": "node ../../_env_check.cjs",
+    "build": "node ../../_env_check.cjs && true",
+    "postinstall": "node ../../_env_check.cjs"
   }
 }
