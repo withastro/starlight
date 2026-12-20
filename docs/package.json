@@ -8,14 +8,16 @@
     "test:ci": "playwright test",
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build",
+    "build": "node ../_env_check.cjs && astro build",
     "build:dist": "node build-dist.mjs",
     "preview": "astro preview",
     "linkcheck": "CHECK_LINKS=true pnpm build",
     "astro": "astro",
     "lunaria:build": "lunaria build",
     "lunaria:preview": "lunaria preview",
-    "grammars": "node grammars/generate.mjs"
+    "grammars": "node grammars/generate.mjs",
+    "prebuild": "node ../_env_check.cjs",
+    "postinstall": "node ../_env_check.cjs"
   },
   "dependencies": {
     "@astro-community/astro-embed-youtube": "^0.5.10",
