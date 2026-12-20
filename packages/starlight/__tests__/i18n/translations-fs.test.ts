@@ -15,6 +15,28 @@ describe('createTranslationSystemFromFs', () => {
 		expect(t('page.editLink')).toMatchInlineSnapshot('"Edit page"');
 	});
 
+	test('uses built-in Spanish strings for a default locale with a numeric region', async () => {
+		const useTranslations = await createTranslationSystemFromFs(
+			{
+				locales: undefined,
+				defaultLocale: { label: 'Español', locale: undefined, dir: 'ltr', lang: 'es-419' },
+			},
+			{ srcDir: new URL('./_src/', import.meta.url) }
+		);
+		expect(useTranslations(undefined)('search.label')).toBe('Buscar');
+	});
+
+	test('uses built-in Spanish strings for a non-default locale with a script subtag', async () => {
+		const useTranslations = await createTranslationSystemFromFs(
+			{
+				locales: { es: { label: 'Español', dir: 'ltr', lang: 'es-Latn-ES' } },
+				defaultLocale: { label: 'English', locale: 'en', dir: 'ltr', lang: 'en' },
+			},
+			{ srcDir: new URL('./_src/', import.meta.url) }
+		);
+		expect(useTranslations('es-Latn-ES')('search.label')).toBe('Buscar');
+	});
+
 	test('creates a translation system that uses custom strings', async () => {
 		const useTranslations = await createTranslationSystemFromFs(
 			{

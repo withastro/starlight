@@ -23,7 +23,7 @@ export async function createTranslationSystem<T extends i18nSchemaOutput>(
 
 	const translations = {
 		[defaultLocale]: buildResources(
-			builtinTranslations[defaultLocale] || builtinTranslations[stripLangRegion(defaultLocale)],
+			getBuiltinTranslations(defaultLocale),
 			pluginTranslations[defaultLocale],
 			userTranslations[defaultLocale]
 		),
@@ -34,7 +34,7 @@ export async function createTranslationSystem<T extends i18nSchemaOutput>(
 			const lang = localeToLang(locale, config.locales, config.defaultLocale);
 
 			translations[lang] = buildResources(
-				builtinTranslations[lang] || builtinTranslations[stripLangRegion(lang)],
+				getBuiltinTranslations(lang),
 				pluginTranslations[lang],
 				userTranslations[lang]
 			);
@@ -80,14 +80,8 @@ export async function createTranslationSystem<T extends i18nSchemaOutput>(
 	};
 }
 
-/**
- * Strips the region subtag from a BCP-47 lang string.
- * @param {string} [lang]
- * @example
- * const lang = stripLangRegion('en-GB'); // => 'en'
- */
-function stripLangRegion(lang: string) {
-	return lang.replace(/-[a-zA-Z]{2}/, '');
+function getBuiltinTranslations(lang: string) {
+	return builtinTranslations[lang] ?? builtinTranslations[lang.replace(/-.*/, '')];
 }
 
 /**
