@@ -4,7 +4,9 @@
   "description": "Generates Starlight file icons based on the Seti UI theme",
   "private": true,
   "scripts": {
-    "build": "node index.ts"
+    "build": "node ../../_env_check.cjs && node index.ts",
+    "prebuild": "node ../../_env_check.cjs",
+    "postinstall": "node ../../_env_check.cjs"
   },
   "license": "MIT",
   "dependencies": {
