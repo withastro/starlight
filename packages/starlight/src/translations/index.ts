@@ -36,6 +36,7 @@ import el from './el.json';
 import mk from './mk.json';
 import isIS from './is.json';
 import tg from './tg.json';
+import bn from './bn.json';
 
 const { parse } = builtinI18nSchema();
 
@@ -78,5 +79,6 @@ export default Object.fromEntries(
 		mk,
 		is: isIS,
 		tg,
+		bn,
 	}).map(([key, dict]) => [key, parse(dict)])
 );
