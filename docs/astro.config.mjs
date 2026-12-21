@@ -181,7 +181,7 @@ export default defineConfig({
 						fr: 'Ressources',
 						'pt-BR': 'Recursos',
 						'pt-PT': 'Recursos',
-						id: 'Sumber',
+						id: 'Sumber Daya',
 						ja: 'リソース',
 						ru: 'Ресурсы',
 						ko: '리소스',

@@ -10,11 +10,11 @@ Jika Anda ingin menambahkan Starlight ke proyek Astro yang ada, panduan ini akan
 
 ## Siapkan Starlight
 
-Untuk mengikuti panduan ini, Anda akan membutuhkan [proyek Astro yang ada](https://docs.astro.build/install-and-setup/).
+Untuk mengikuti panduan ini, Anda akan membutuhkan [proyek Astro yang ada](https://docs.astro.build/en/install-and-setup/).
 
 ### Tambahkan integrasi Starlight
 
-Starlight adalah [integrasi Astro](https://docs.astro.build/guides/integrations-guide/). Tambahkan ke situs Anda dengan menjalankan perintah `astro add` di direktori root proyek Anda:
+Starlight adalah [integrasi Astro](https://docs.astro.build/en/guides/integrations-guide/). Tambahkan ke situs Anda dengan menjalankan perintah `astro add` di direktori root proyek Anda:
 
 <Tabs syncKey="pkg">
     <TabItem label="npm">
@@ -62,7 +62,7 @@ Temukan semua opsi yang tersedia di [referensi konfigurasi Starlight](/id/refere
 
 ### Konfigurasikan koleksi konten
 
-Starlight dibangun di atas [koleksi konten](https://docs.astro.build/guides/content-collections/), yang dikonfigurasikan di file `src/content.config.ts`.
+Starlight dibangun di atas [koleksi konten](https://docs.astro.build/en/guides/content-collections/) Astro, yang dikonfigurasikan di file `src/content.config.ts`.
 
 Buat atau perbarui file konfigurasi konten, menambahkan koleksi `docs` yang menggunakan [`docsLoader`](/id/reference/configuration/#docsloader) dan [`docsSchema`](/id/reference/configuration/#docsschema) Starlight:
 
@@ -77,14 +77,14 @@ export const collections = {
 };
 ```
 
-Starlight juga mendukung [penanda `legacy.collectionsBackwardsCompat`](https://docs.astro.build/reference/legacy-flags/#collectionsbackwardscompat) yang mempertahankan fitur koleksi konten v4 lama.
+Starlight juga mendukung [penanda `legacy.collectionsBackwardsCompat`](https://docs.astro.build/en/reference/legacy-flags/#collectionsbackwardscompat) yang mempertahankan fitur koleksi konten v4 lama.
 Ini berguna jika Anda memiliki proyek Astro yang ada dan tidak bisa membuat perubahan apa pun ke koleksi saat ini untuk memigrasikan ke API Content Layer yang diperkenalkan di v5.0.
 
 ### Tambahkan konten
 
 Starlight sekarang dikonfigurasikan dan saatnya menambahkan beberapa konten!
 
-Buat direktori `src/content/docs` dan mulai dengan menambahkan file `index.md`.
+Buat direktori `src/content/docs/` dan mulai dengan menambahkan file `index.md`.
 Ini akan berupa halaman beranda dari situs baru Anda:
 
 ```md
@@ -106,9 +106,9 @@ Jika Anda memiliki proyek Astro yang ada, Anda bisa menggunakan Starlight untuk 
 
 ### Gunakan Starlight di subjalur
 
-Untuk menambahkan semua halaman Starlight di subjalur, tempatkan semua konten dok Anda di dalam subdirektori `src/content/docs`.
+Untuk menambahkan semua halaman Starlight di subjalur, tempatkan semua konten dok Anda di dalam subdirektori `src/content/docs/`.
 
-Contohnya, jika halaman Starlight harus dimulai dengan `/guides/`, tambahkan konten Anda di direktori `src/content/docs/guides`:
+Contohnya, jika halaman Starlight harus dimulai dengan `/guides/`, tambahkan konten Anda di direktori `src/content/docs/guides/`:
 
 import { FileTree } from '@astrojs/starlight/components';
 
@@ -129,6 +129,6 @@ Dalam masa mendatang, kami rencanakan untuk mendukung kasus penggunaan ini yang 
 
 ### Gunakan Starlight dengan SSR
 
-Untuk mengaktifkan SSR, ikuti panduan [“Adaptor Render sesuai Permintaan”](https://docs.astro.build/guides/on-demand-rendering/) di dokumentasi Astro untuk menambahkan adaptor server ke proyek Starlight Anda.
+Untuk mengaktifkan SSR, ikuti panduan [“Adaptor Render sesuai Permintaan”](https://docs.astro.build/en/guides/on-demand-rendering/) di dokumentasi Astro untuk menambahkan adaptor server ke proyek Starlight Anda.
 
 Halaman dokumentasi yang dihasilkan oleh Starlight dipra-render secara bawaan terlepas dari mode luaran proyek Anda. Untuk mengeluarkan pra-render halaman Starlight Anda, atur [opsi konfigurasi `prerender`](/id/reference/configuration/#prerender) ke `false`.
