@@ -1,6 +1,6 @@
 /**
  * This is a modified version of Astro's error map.
- * source: https://github.com/withastro/astro/blob/main/packages/astro/src/content/error-map.ts
+ * source: https://github.com/withastro/astro/blob/main/packages/vite-plugin-astro/src/internal/core/errors/zod-error-map.ts
  */
 
 import { AstroError } from 'astro/errors';
