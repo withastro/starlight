@@ -808,6 +808,36 @@ test.describe('ToC highlighting', () => {
 		);
 	});
 
+	test.describe('highlights a custom heading ID containing URL fragment characters', () => {
+		test(
+			'desktop viewport (1280×720)',
+			testTOCHighlighting({
+				width: 1280,
+				height: 720,
+				path: '/starlight-page-custom-heading-id#api:résumé/v1',
+				pattern: /Résumé API/,
+			})
+		);
+		test(
+			'tablet viewport (810×1080)',
+			testTOCHighlighting({
+				width: 810,
+				height: 1080,
+				path: '/starlight-page-custom-heading-id#api:résumé/v1',
+				pattern: /Résumé API/,
+			})
+		);
+		test(
+			'mobile viewport (375×667)',
+			testTOCHighlighting({
+				width: 375,
+				height: 667,
+				path: '/starlight-page-custom-heading-id#api:résumé/v1',
+				pattern: /Résumé API/,
+			})
+		);
+	});
+
 	test('does not freeze when the page title heading is missing', async ({
 		page,
 		getProdServer,
