@@ -148,6 +148,16 @@ describe('Expressive Code config', () => {
 			);
 			expect(locale).toBe('fr');
 		});
+
+		test('gets a non-root locale when Astro.url is passed and a base is set', async () => {
+			vi.stubEnv('BASE_URL', '/base/');
+			const config = await preprocessEcConfig();
+			const locale = await config.getBlockLocale?.(
+				CodeInput({ path: 'fr/doc.md', url: new URL('https://example.com/base/fr/doc.md') })
+			);
+			expect(locale).toBe('fr');
+			vi.unstubAllEnvs();
+		});
 	});
 
 	describe('customizeTheme()', () => {

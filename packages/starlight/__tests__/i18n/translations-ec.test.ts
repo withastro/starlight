@@ -93,6 +93,20 @@ test('add translations in a multilingual site with french as default locale', ()
 	expect(getExpressiveCodeOverriddenLanguages()).toEqual(['fr', 'ru']);
 });
 
+test('add translations in a multilingual site with a root locale that is not the default', () => {
+	const [config, useTranslations] = getStarlightConfigAndUseTranslations(
+		{
+			root: { label: 'French', lang: 'fr' },
+			en: { label: 'English', lang: 'en' },
+		},
+		'en'
+	);
+
+	addTranslations(config, useTranslations);
+
+	expect(getExpressiveCodeOverriddenLanguages()).toEqual(['en', 'fr']);
+});
+
 test('does not add translations if the label does not exist', () => {
 	const [config] = getStarlightConfigAndUseTranslations(undefined);
 

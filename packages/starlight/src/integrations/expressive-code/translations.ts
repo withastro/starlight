@@ -7,7 +7,7 @@ export function addTranslations(config: StarlightConfig, useTranslations: UseTra
 	addTranslationsForLocale(config.defaultLocale.locale, config, useTranslations);
 	if (config.isMultilingual) {
 		for (const locale in config.locales) {
-			if (locale === config.defaultLocale.locale || locale === 'root') continue;
+			if (locale === (config.defaultLocale.locale ?? 'root')) continue;
 			addTranslationsForLocale(locale, config, useTranslations);
 		}
 	}

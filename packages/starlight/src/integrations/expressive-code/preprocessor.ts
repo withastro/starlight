@@ -10,6 +10,7 @@ import { addTranslations } from './translations';
 import { slugToLocale } from '../shared/slugToLocale';
 import { localeToLang } from '../shared/localeToLang';
 import { absolutePathToLang } from '../shared/absolutePathToLang';
+import { stripTrailingSlash } from '../../utils/path';
 
 type StarlightEcConfigPreprocessorOptions = {
 	docsPath: string;
@@ -112,7 +113,10 @@ export function getStarlightEcConfigPreprocessor({
 				// ignore the `file.url` field for `file://` protocols so this branch only processes the
 				// `<Code>` component case.
 				if (file.url && file.url.protocol !== 'file:') {
-					const locale = slugToLocale(file.url.pathname.slice(1), starlightConfig);
+					const base = stripTrailingSlash(import.meta.env.BASE_URL);
+					let { pathname } = file.url;
+					if (pathname.startsWith(base + '/')) pathname = pathname.slice(base.length);
+					const locale = slugToLocale(pathname.slice(1), starlightConfig);
 					return localeToLang(starlightConfig, locale);
 				}
 				// Note that EC cannot use the `absolutePathToLang` helper passed down to plugins as this callback
