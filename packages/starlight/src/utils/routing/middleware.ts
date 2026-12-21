@@ -29,10 +29,10 @@ class MiddlewareRunnerStep<T> {
 		this.#callback = callback;
 	}
 	async run(context: T, next: () => Promise<void>): Promise<void> {
-		if (this.#callback) {
-			await this.#callback(context, next);
-			this.#callback = null;
-		}
+		const callback = this.#callback;
+		// Clear the callback before running it, so a pending `next()` call can’t start it again.
+		this.#callback = null;
+		await callback?.(context, next);
 	}
 }
 
