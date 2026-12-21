@@ -3,16 +3,20 @@ title: Dokumentasi yang ramah lingkungan
 description: Pelajari bagaimana Starlight bisa membantu Anda membangun website dokumentasi yang lebih ramah lingkungan dan mengurangi jejak karbon Anda.
 ---
 
-Estimasi dampak dari industri web terhadap iklim berkisar antara [2%][sf] hingga [4% dari emisi karbon global ][bbc], kira-kira setara dengan emisi industri penerbangan. Ada banyak faktor kompleks dalam menghitung dampak ekologis sebuah website, namun panduan ini mencakup beberapa tips untuk mengurangi jejak lingkungan dari website dokumentasi Anda.
+Estimasi dampak dari industri web terhadap iklim berkisar antara [2%][sf] hingga [4% dari emisi karbon global ][bbc], kira-kira setara dengan emisi industri penerbangan.
+Ada banyak faktor kompleks dalam menghitung dampak ekologis sebuah website, namun panduan ini mencakup beberapa tips untuk mengurangi jejak lingkungan dari website dokumentasi Anda.
 
-Berita baiknya adalah, memilih Starlight adalah awal yang baik. Menurut Website Carbon Calculator, website ini [lebih bersih daripada 99% website-website yang telah diuji][sl-carbon], menghasilkan 0,01g CO₂ per kunjungan halaman.
+Berita baiknya adalah, memilih Starlight adalah awal yang baik.
+Menurut Website Carbon Calculator, website ini [lebih bersih daripada 99% website-website yang telah diuji][sl-carbon], menghasilkan 0,01g CO₂ per kunjungan halaman.
 
 ## Berat halaman
 
 Semakin banyak data yang ditransfer oleh sebuah halaman web, semakin banyak sumber daya energi yang diperlukan.
-Pada bulan April 2023, nilai median dari banyaknya data yang harus di-_download_ user ketika mengakses sebuah halaman website adalah lebih dari 2.000 KB berdasarkan [data dari HTTP Archive][http].
+Pada bulan April 2023, nilai median dari banyaknya data yang harus diunduh pengguna ketika mengakses sebuah halaman website adalah lebih dari 2.000 KB berdasarkan [data dari HTTP Archive][http].
 
-Starlight membangun halaman-halaman yang seringan mungkin. Sebagai contoh, pada kunjungan pertama, pengguna hanya perlu mengunduh kurang dari 50 KB data yang telah dikompresi — hanya 2,5% dari nilai median HTTP Archive. Dengan strategi caching yang baik, kunjungan selanjutnya dapat mengunduh hanya sekitar 10 KB.
+Starlight membangun halaman-halaman yang seringan mungkin.
+Sebagai contoh, pada kunjungan pertama, pengguna hanya perlu mengunduh kurang dari 50 KB data yang telah dikompresi — hanya 2,5% dari nilai median HTTP Archive.
+Dengan strategi caching yang baik, kunjungan selanjutnya dapat mengunduh hanya sekitar 10 KB.
 
 ### Gambar
 
@@ -82,54 +86,39 @@ Memilih penyedia hosting yang menggunakan energi terbarukan berarti emisi karbon
 
 ## Perbandingan
 
-Tertarik bagaimana perbandingannya dengan _framework_ dokumentasi lainnya? Tes ini dengan [Website Carbon Calculator][wcc] membandingkan halaman-halaman serupa yang dibangun dengan _tool_ yang berbeda.
+Tertarik bagaimana perbandingannya dengan _framework_ dokumentasi lainnya?
+Tes ini dengan [Website Carbon Calculator][wcc] membandingkan halaman-halaman serupa yang dibangun dengan alat yang berbeda.
 
-| Framework                   | CO₂ per kunjungan halaman | Peringkat |
-| --------------------------- | ------------------------- | :-------: |
-| [Starlight][sl-carbon]      | 0.01g                     |    A+     |
-| [Read the Docs][rtd-carbon] | 0.05g                     |    A+     |
-| [Sphinx][sx-carbon]         | 0.06g                     |    A+     |
-| [VitePress][vp-carbon]      | 0.07g                     |    A+     |
-| [Docus][dc-carbon]          | 0.09g                     |    A+     |
-| [docsify][dy-carbon]        | 0.10g                     |     A     |
-| [Nextra][nx-carbon]         | 0.11g                     |     A     |
-| [MkDocs][mk-carbon]         | 0.19g                     |     B     |
-| [Docusaurus][ds-carbon]     | 0.21g                     |     B     |
-| [GitBook][gb-carbon]        | 0.43g                     |     C     |
-| [Mintlify][mt-carbon]       | 1.22g                     |     F     |
+import CarbonComparison from '../../../components/carbon-comparison.astro';
 
-<small>Data dikumpulkan pada 22 Juli 2024. Klik link untuk melihat angka terkini.</small>
-
-[sl-carbon]: https://www.websitecarbon.com/website/starlight-astro-build-getting-started/
-[vp-carbon]: https://www.websitecarbon.com/website/vitepress-dev-guide-what-is-vitepress/
-[dc-carbon]: https://www.websitecarbon.com/website/docus-dev-introduction-getting-started/
-[sx-carbon]: https://www.websitecarbon.com/website/sphinx-doc-org-en-master-usage-quickstart-html/
-[mk-carbon]: https://www.websitecarbon.com/website/mkdocs-org-getting-started/
-[nx-carbon]: https://www.websitecarbon.com/website/nextra-site-docs-docs-theme-start/
-[dy-carbon]: https://www.websitecarbon.com/website/docsify-js-org/
-[ds-carbon]: https://www.websitecarbon.com/website/docusaurus-io-docs/
-[rtd-carbon]: https://www.websitecarbon.com/website/docs-readthedocs-io-en-stable-index-html/
-[gb-carbon]: https://www.websitecarbon.com/website/docs-gitbook-com/
-[mt-carbon]: https://www.websitecarbon.com/website/mintlify-com-docs-quickstart/
+<CarbonComparison
+	labels={{
+		framework: 'Kerangka',
+		co2: 'CO₂ per kunjungan halaman',
+		rating: 'Nilai',
+		note: 'Data dikumpulkan pada {{date}}. Klik tautan untuk melihat angka terkini.',
+	}}
+/>
 
 ## Sumber Tambahan
 
-### Tools
+### Alat
 
 - [Website Carbon Calculator][wcc]
 - [GreenFrame](https://greenframe.io/)
 - [Ecograder](https://ecograder.com/)
 - [WebPageTest Carbon Control](https://www.webpagetest.org/carbon-control/)
 
-### Articles and presentasi
+### Artikel dan presentasi
 
-- [“Building a greener web”](https://youtu.be/EfPoOt7T5lg), talk by Michelle Barker
-- [“Sustainable Web Development Strategies Within An Organization”](https://www.smashingmagazine.com/2022/10/sustainable-web-development-strategies-organization/), article by Michelle Barker
-- [“A sustainable web for everyone”](https://2021.stateofthebrowser.com/speakers/tom-greenwood/), talk by Tom Greenwood
-- [“How Web Content Can Affect Power Usage”](https://webkit.org/blog/8970/how-web-content-can-affect-power-usage/), article by Benjamin Poulain and Simon Fraser
+- [“Building a greener web”](https://youtu.be/EfPoOt7T5lg), pembicaraan oleh Michelle Barker
+- [“Sustainable Web Development Strategies Within An Organization”](https://www.smashingmagazine.com/2022/10/sustainable-web-development-strategies-organization/), artikel oleh Michelle Barker
+- [“A sustainable web for everyone”](https://2021.stateofthebrowser.com/speakers/tom-greenwood/), pembicaraan oleh Tom Greenwood
+- [“How Web Content Can Affect Power Usage”](https://webkit.org/blog/8970/how-web-content-can-affect-power-usage/), artikel oleh Benjamin Poulain dan Simon Fraser
 
 [sf]: https://www.sciencefocus.com/science/what-is-the-carbon-footprint-of-the-internet/
 [bbc]: https://www.bbc.com/future/article/20200305-why-your-internet-habits-are-not-as-clean-as-you-think
+[sl-carbon]: https://www.websitecarbon.com/website/starlight-astro-build-getting-started/
 [http]: https://httparchive.org/reports/state-of-the-web
 [assets]: https://docs.astro.build/en/guides/assets/
 [islands]: https://docs.astro.build/en/concepts/islands/
