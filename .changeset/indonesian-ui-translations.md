@@ -2,4 +2,4 @@
 "@astrojs/starlight": patch
 ---
 
-Updates Indonesian UI translations
+Improves Indonesian UI translations
