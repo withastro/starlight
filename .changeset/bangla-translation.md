@@ -2,4 +2,4 @@
 '@astrojs/starlight': patch
 ---
 
-Add Bangla (bn) UI translation.
+Adds Bangla language support
