@@ -15,16 +15,16 @@
   "tableOfContents.overview": "Ringkasan",
   "i18n.untranslatedContent": "Konten ini belum tersedia dalam bahasa Anda.",
   "page.editLink": "Edit halaman",
-  "page.lastUpdated": "Terakhir diperbaharui:",
+  "page.lastUpdated": "Terakhir diperbarui:",
   "page.previousLink": "Sebelumnya",
   "page.nextLink": "Selanjutnya",
-  "page.draft": "This content is a draft and will not be included in production builds.",
+  "page.draft": "Konten masih berupa draf dan tidak akan disertakan dalam versi produksi.",
   "404.text": "Halaman tidak ditemukan. Cek kembali kolom URL atau gunakan fitur pencarian.",
   "aside.note": "Catatan",
   "aside.tip": "Tips",
   "aside.caution": "Perhatian",
   "aside.danger": "Bahaya",
-  "fileTree.directory": "Directory",
-  "builtWithStarlight.label": "Built with Starlight",
-  "heading.anchorLabel": "Section titled “{{title}}”"
+  "fileTree.directory": "Direktori",
+  "builtWithStarlight.label": "Dibuat dengan Starlight",
+  "heading.anchorLabel": "Bagian berjudul “{{title}}”"
 }
