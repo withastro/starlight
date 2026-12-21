@@ -1,5 +1,15 @@
 # @astrojs/starlight
 
+## 0.43.4
+
+### Patch Changes
+
+- [#4517](https://github.com/withastro/starlight/pull/4517) [`63e28c5`](https://github.com/withastro/starlight/commit/63e28c558c621f00032f9f918816434993cb7916) Thanks [@Ing-China](https://github.com/Ing-China)! - Adds Khmer language support
+
+- [#4519](https://github.com/withastro/starlight/pull/4519) [`459245f`](https://github.com/withastro/starlight/commit/459245fd7a552a29503bae880a87b425c178fd7a) Thanks [@wkazisan](https://github.com/wkazisan)! - Adds Bangla language support
+
+- [#4512](https://github.com/withastro/starlight/pull/4512) [`7f7fe44`](https://github.com/withastro/starlight/commit/7f7fe440a685acfc85fb74e5fbd6421c2fe051e0) Thanks [@fadhilmauludi](https://github.com/fadhilmauludi)! - Improves Indonesian UI translations
+
 ## 0.43.3
 
 ### Patch Changes
