@@ -81,8 +81,21 @@ export async function createTranslationSystem<T extends i18nSchemaOutput>(
 }
 
 function getBuiltinTranslations(lang: string) {
-	const fallback = /^zh-hant/i.test(lang) ? 'zh-TW' : lang.replace(/-.*/, '');
-	return builtinTranslations[lang] ?? builtinTranslations[fallback];
+	if (builtinTranslations[lang]) return builtinTranslations[lang];
+
+	// Normalize the language tag and find the closest built-in translation by matching the
+	// language and script subtags (e.g. `ca-ES-valencia` → `ca`, `zh-HK` → `zh-TW`).
+	try {
+		const locale = new Intl.Locale(lang).maximize();
+		for (const [builtinLang, translations] of Object.entries(builtinTranslations)) {
+			const builtinLocale = new Intl.Locale(builtinLang).maximize();
+			if (locale.language === builtinLocale.language && locale.script === builtinLocale.script) {
+				return translations;
+			}
+		}
+	} catch {
+		// Ignore invalid language tags and fall through to the default locale.
+	}
 }
 
 /**
