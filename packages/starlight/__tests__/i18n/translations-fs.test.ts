@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest';
+import translations from '../../src/translations';
 import { createTranslationSystemFromFs } from '../../src/utils/translations-fs';
 
 describe('createTranslationSystemFromFs', () => {
@@ -117,5 +118,54 @@ describe('createTranslationSystemFromFs', () => {
 		);
 		const t = useTranslations('en');
 		expect(t('page.editLink')).toMatchInlineSnapshot('"Make this page different"');
+	});
+
+	describe('matches built-in translations', () => {
+		// Using non-existent `_src/` to ignore custom files in these tests.
+		const srcDir = new URL('./_src/', import.meta.url);
+
+		test('uses built-in strings of the base language for a default locale with a numeric region', async () => {
+			const useTranslations = await createTranslationSystemFromFs(
+				{
+					locales: undefined,
+					defaultLocale: { label: 'Español', locale: undefined, lang: 'es-419', dir: 'ltr' },
+				},
+				{ srcDir }
+			);
+			const t = useTranslations('es-419');
+			expect(t('page.editLink')).toBe(translations.es?.['page.editLink']);
+		});
+
+		test.each([
+			// Exact match
+			{ lang: 'zh-TW', builtin: 'zh-TW' },
+			// Numeric region
+			{ lang: 'es-419', builtin: 'es' },
+			// Variant after the region
+			{ lang: 'ca-ES-valencia', builtin: 'ca' },
+			// Simplified Chinese implied by the region
+			{ lang: 'zh-CN', builtin: 'zh' },
+			// Simplified Chinese with an explicit script
+			{ lang: 'zh-Hans', builtin: 'zh' },
+			// Traditional Chinese implied by the region
+			{ lang: 'zh-HK', builtin: 'zh-TW' },
+			// Traditional Chinese with an explicit script
+			{ lang: 'zh-Hant', builtin: 'zh-TW' },
+		])('uses built-in `$builtin` strings for locale `$lang`', async ({ lang, builtin }) => {
+			const useTranslations = await createTranslationSystemFromFs(
+				{
+					// No locale uses the base language of `lang` (e.g. `es` for `es-419`) as i18next would
+					// fallback to it and the test would pass even if matching failed.
+					locales: {
+						root: { label: 'English', lang: 'en', dir: 'ltr' },
+						other: { label: lang, lang, dir: 'ltr' },
+					},
+					defaultLocale: { label: 'English', lang: 'en', dir: 'ltr', locale: 'root' },
+				},
+				{ srcDir }
+			);
+			const t = useTranslations(lang);
+			expect(t('page.editLink')).toBe(translations[builtin]?.['page.editLink']);
+		});
 	});
 });
