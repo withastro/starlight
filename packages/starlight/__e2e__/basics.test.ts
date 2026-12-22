@@ -808,7 +808,7 @@ test.describe('ToC highlighting', () => {
 		);
 	});
 
-	test.describe('highlights a custom heading ID containing URL fragment characters', () => {
+	test.describe('highlights a custom heading ID containing characters like `:` and `/`', () => {
 		test(
 			'desktop viewport (1280×720)',
 			testTOCHighlighting({
