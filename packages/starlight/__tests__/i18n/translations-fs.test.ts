@@ -26,6 +26,19 @@ describe('createTranslationSystemFromFs', () => {
 		expect(useTranslations(undefined)('search.label')).toBe('Buscar');
 	});
 
+		test('uses Traditional Chinese strings for zh-Hant locales', async () => {
+			for (const lang of ['zh-Hant', 'zh-Hant-TW']) {
+				const useTranslations = await createTranslationSystemFromFs(
+					{
+						locales: undefined,
+						defaultLocale: { label: '繁體中文', locale: undefined, dir: 'ltr', lang },
+					},
+					{ srcDir: new URL('./_src/', import.meta.url) }
+					);
+				expect(useTranslations(undefined)('search.label')).toBe('搜尋');
+			}
+		});
+
 	test('uses built-in Spanish strings for a non-default locale with a script subtag', async () => {
 		const useTranslations = await createTranslationSystemFromFs(
 			{
