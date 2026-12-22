@@ -81,7 +81,8 @@ export async function createTranslationSystem<T extends i18nSchemaOutput>(
 }
 
 function getBuiltinTranslations(lang: string) {
-	return builtinTranslations[lang] ?? builtinTranslations[lang.replace(/-.*/, '')];
+	const fallback = /^zh-hant/i.test(lang) ? 'zh-TW' : lang.replace(/-.*/, '');
+	return builtinTranslations[lang] ?? builtinTranslations[fallback];
 }
 
 /**
