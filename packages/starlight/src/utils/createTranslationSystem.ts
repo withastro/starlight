@@ -80,21 +80,34 @@ export async function createTranslationSystem<T extends i18nSchemaOutput>(
 	};
 }
 
+/**
+ * Get Starlight built-in UI strings for a specific BCP-47 language tag.
+ * It uses the built-in translation for the exact tag if there is one, otherwise the one with the
+ * same language and script if any, otherwise returns `undefined`.
+ */
 function getBuiltinTranslations(lang: string) {
+	// Exact match, e.g. `fr`, `pt` or `zh-TW`.
 	if (builtinTranslations[lang]) return builtinTranslations[lang];
 
-	// Normalize the language tag and find the closest built-in translation by matching the
-	// language and script subtags (e.g. `ca-ES-valencia` → `ca`, `zh-HK` → `zh-TW`).
 	try {
-		const locale = new Intl.Locale(lang).maximize();
-		for (const [builtinLang, translations] of Object.entries(builtinTranslations)) {
-			const builtinLocale = new Intl.Locale(builtinLang).maximize();
-			if (locale.language === builtinLocale.language && locale.script === builtinLocale.script) {
-				return translations;
-			}
-		}
+		// Figure out the script when the tag doesn't include it, e.g. `zh-HK` → `zh-Hant-HK`.
+		const { language, script } = new Intl.Locale(lang).maximize();
+
+		// Find a built-in translation that matches the maximized language and script.
+		// When a language uses only one script, the scripts always match and so the base language is
+		// used, e.g. `es-419` → `es`.
+		// For languages with multiple scripts, e.g. Chinese, the script determines which built-in
+		// translation to use, e.g. `zh-Hant` and `zh-HK` → `zh-TW` (Traditional) and not `zh`
+		// (Simplified).
+		const match = Object.keys(builtinTranslations).find((key) => {
+			const builtin = new Intl.Locale(key).maximize();
+			return builtin.language === language && builtin.script === script;
+		});
+
+		return match ? builtinTranslations[match] : undefined;
 	} catch {
-		// Ignore invalid language tags and fall through to the default locale.
+		// `new Intl.Locale()` throws an error for invalid tags.
+		return undefined;
 	}
 }
 
