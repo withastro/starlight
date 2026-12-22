@@ -3,9 +3,9 @@ title: Dokumentasi yang ramah lingkungan
 description: Pelajari bagaimana Starlight bisa membantu Anda membangun website dokumentasi yang lebih ramah lingkungan dan mengurangi jejak karbon Anda.
 ---
 
-Estimasi dampak dari industri web terhadap iklim berkisar antara [2%][sf] hingga [4% dari emisi karbon global ][bbc], kira-kira setara dengan emisi industri penerbangan. Ada banyak faktor kompleks dalam menghitung dampak ekologis sebuah website, namun panduan ini mencakup beberapa tips untuk mengurangi jejak lingkungan dari website dokumentasi Anda.
+Estimasi dampak dari industri web terhadap iklim berkisar antara [2%][sf] hingga [4% dari emisi karbon global][bbc], kira-kira setara dengan emisi industri penerbangan. Ada banyak faktor kompleks dalam menghitung dampak ekologis sebuah website, namun panduan ini mencakup beberapa tips untuk mengurangi jejak lingkungan dari website dokumentasi Anda.
 
-Berita baiknya adalah, memilih Starlight adalah awal yang baik. Menurut Website Carbon Calculator, website ini [lebih bersih daripada 99% website-website yang telah diuji][sl-carbon], menghasilkan 0,01g CO₂ per kunjungan halaman.
+Berita baiknya adalah, memilih Starlight adalah awal yang baik. Menurut Website Carbon Calculator, website ini [lebih bersih daripada 98% website-website yang telah diuji][sl-carbon], menghasilkan 0,01g CO₂ per kunjungan halaman.
 
 ## Berat halaman
 
@@ -22,7 +22,7 @@ Starlight menggunakan [dukungan aset yang dioptimalkan][assets] dari Astro untuk
 ### Komponen UI
 
 Komponen yang dibangun dengan _UI frameworks_ seperti React atau Vue dapat dengan mudah menambahkan banyak JavaScript ke halaman.
-Karena Starlight dibangun di atas Astro, komponen seperti ini secara default tidak memuat JavaScript di sisi klien berkat [Astro Islands][islands].
+Karena Starlight dibangun di atas Astro, komponen seperti ini secara default **tidak memuat JavaScript di sisi klien** berkat [Astro Islands][islands].
 
 ### Caching
 
@@ -30,14 +30,14 @@ _Caching_ digunakan untuk mengontrol berapa lama browser menyimpan dan menggunak
 Strategi caching yang baik memastikan bahwa pengguna mendapatkan konten baru sesegera mungkin ketika ada perubahan, tetapi juga menghindari pengunduhan yang tidak perlu dari konten yang sama berulang kali ketika konten tersebut tidak mengalami perubahan.
 
 Cara paling umum untuk mengonfigurasi caching adalah dengan menggunakan [`Cache-Control` HTTP header][cache].
-Ketika menggunakan Starlight, Anda dapat mengatur waktu _cache_ yang lama untuk semua yang ada di direktori /\_astro/.
+Ketika menggunakan Starlight, Anda dapat mengatur waktu _cache_ yang lama untuk semua yang ada di direktori `/_astro/`.
 Direktori ini berisi CSS, JavaScript, dan aset lainnya yang dapat di-cache secara permanen, mengurangi pengunduhan yang tidak perlu:
 
 ```
 Cache-Control: public, max-age=604800, immutable
 ```
 
-Cara mengkonfigurasi caching tergantung pada penyedia hosting website Anda. Misalnya, Vercel menerapkan strategi caching ini untuk Anda tanpa ada konfigurasi yang diperlukan, sementara Anda dapat mengatur [header kustom untuk Netlify][ntl-headers] dengan menambahkan file `public/_headers` ke proyek Anda:
+Cara mengonfigurasi caching tergantung pada penyedia hosting website Anda. Misalnya, Vercel menerapkan strategi caching ini untuk Anda tanpa ada konfigurasi yang diperlukan, sementara Anda dapat mengatur [header kustom untuk Netlify][ntl-headers] dengan menambahkan file `public/_headers` ke proyek Anda:
 
 ```
 /_astro/*
@@ -57,7 +57,7 @@ Dengan menggunakan JavaScript yang minimal, Starlight mengurangi jumlah daya pem
 Perhatikan saat menambahkan fitur seperti skrip pelacakan analitik atau konten yang kaya akan JavaScript seperti video yang disematkan, karena hal ini dapat meningkatkan penggunaan daya halaman.
 Jika Anda memerlukan analitik, pertimbangkan untuk memilih opsi yang lebih ringan seperti [Cabin][cabin], [Fathom][fathom], atau [Plausible][plausible].
 Penyisipan video seperti YouTube dan Vimeo dapat ditingkatkan dengan menunggu [pemuatan video saat ada interaksi pengguna][lazy-video].
-_Package_ seperti [astro-embed][embed] dapat membantu untuk layanan umum.
+_Package_ seperti [`astro-embed`][embed] dapat membantu untuk layanan umum.
 
 :::tip[Tahukah Anda?]
 _Parsing_ dan kompilasi JavaScript adalah salah satu tugas yang paling mahal bagi browser.
@@ -73,7 +73,7 @@ Dibandingkan dengan merender gambar JPEG dengan ukuran yang sama, [pemrosesan Ja
 
 ## Hosting
 
-Dimana website di-_hosting_ dapat memiliki dampak besar terhadap seberapa ramah lingkungan website dokumentasi Anda.
+Di mana sebuah website di-_hosting_ dapat memiliki dampak besar terhadap seberapa ramah lingkungan website dokumentasi Anda.
 Pusat data dan rumah server dapat memiliki dampak ekologis yang besar, termasuk konsumsi listrik yang tinggi dan penggunaan air yang intensif.
 
 Memilih penyedia hosting yang menggunakan energi terbarukan berarti emisi karbon yang lebih rendah untuk website Anda. [Green Web Directory][gwb] adalah salah satu alat yang dapat membantu Anda menemukan perusahaan hosting yang ramah lingkungan.
@@ -84,33 +84,16 @@ Memilih penyedia hosting yang menggunakan energi terbarukan berarti emisi karbon
 
 Tertarik bagaimana perbandingannya dengan _framework_ dokumentasi lainnya? Tes ini dengan [Website Carbon Calculator][wcc] membandingkan halaman-halaman serupa yang dibangun dengan _tool_ yang berbeda.
 
-| Framework                   | CO₂ per kunjungan halaman | Peringkat |
-| --------------------------- | ------------------------- | :-------: |
-| [Starlight][sl-carbon]      | 0.01g                     |    A+     |
-| [Read the Docs][rtd-carbon] | 0.05g                     |    A+     |
-| [Sphinx][sx-carbon]         | 0.06g                     |    A+     |
-| [VitePress][vp-carbon]      | 0.07g                     |    A+     |
-| [Docus][dc-carbon]          | 0.09g                     |    A+     |
-| [docsify][dy-carbon]        | 0.10g                     |     A     |
-| [Nextra][nx-carbon]         | 0.11g                     |     A     |
-| [MkDocs][mk-carbon]         | 0.19g                     |     B     |
-| [Docusaurus][ds-carbon]     | 0.21g                     |     B     |
-| [GitBook][gb-carbon]        | 0.43g                     |     C     |
-| [Mintlify][mt-carbon]       | 1.22g                     |     F     |
+import CarbonComparison from '../../../components/carbon-comparison.astro';
 
-<small>Data dikumpulkan pada 22 Juli 2024. Klik link untuk melihat angka terkini.</small>
-
-[sl-carbon]: https://www.websitecarbon.com/website/starlight-astro-build-getting-started/
-[vp-carbon]: https://www.websitecarbon.com/website/vitepress-dev-guide-what-is-vitepress/
-[dc-carbon]: https://www.websitecarbon.com/website/docus-dev-introduction-getting-started/
-[sx-carbon]: https://www.websitecarbon.com/website/sphinx-doc-org-en-master-usage-quickstart-html/
-[mk-carbon]: https://www.websitecarbon.com/website/mkdocs-org-getting-started/
-[nx-carbon]: https://www.websitecarbon.com/website/nextra-site-docs-docs-theme-start/
-[dy-carbon]: https://www.websitecarbon.com/website/docsify-js-org/
-[ds-carbon]: https://www.websitecarbon.com/website/docusaurus-io-docs/
-[rtd-carbon]: https://www.websitecarbon.com/website/docs-readthedocs-io-en-stable-index-html/
-[gb-carbon]: https://www.websitecarbon.com/website/docs-gitbook-com/
-[mt-carbon]: https://www.websitecarbon.com/website/mintlify-com-docs-quickstart/
+<CarbonComparison
+	labels={{
+		framework: 'Framework',
+		co2: 'CO₂ per kunjungan halaman',
+		rating: 'Peringkat',
+		note: 'Data dikumpulkan pada {{date}}. Klik link untuk melihat angka terkini.',
+	}}
+/>
 
 ## Sumber Tambahan
 
@@ -121,7 +104,7 @@ Tertarik bagaimana perbandingannya dengan _framework_ dokumentasi lainnya? Tes i
 - [Ecograder](https://ecograder.com/)
 - [WebPageTest Carbon Control](https://www.webpagetest.org/carbon-control/)
 
-### Articles and presentasi
+### Artikel dan presentasi
 
 - [“Building a greener web”](https://youtu.be/EfPoOt7T5lg), talk by Michelle Barker
 - [“Sustainable Web Development Strategies Within An Organization”](https://www.smashingmagazine.com/2022/10/sustainable-web-development-strategies-organization/), article by Michelle Barker
@@ -130,7 +113,8 @@ Tertarik bagaimana perbandingannya dengan _framework_ dokumentasi lainnya? Tes i
 
 [sf]: https://www.sciencefocus.com/science/what-is-the-carbon-footprint-of-the-internet/
 [bbc]: https://www.bbc.com/future/article/20200305-why-your-internet-habits-are-not-as-clean-as-you-think
+[sl-carbon]: https://www.websitecarbon.com/website/starlight-astro-build-getting-started/
 [http]: https://httparchive.org/reports/state-of-the-web
-[assets]: https://docs.astro.build/en/guides/assets/
+[assets]: https://docs.astro.build/en/guides/images/
 [islands]: https://docs.astro.build/en/concepts/islands/
 [wcc]: https://www.websitecarbon.com/
