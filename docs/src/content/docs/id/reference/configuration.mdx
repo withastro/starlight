@@ -1,0 +1,823 @@
+---
+title: Referensi Konfigurasi
+description: Ikhtisar dari semua opsi konfigurasi yang didukung oleh Starlight.
+---
+
+## Konfigurasikan integrasi `starlight`
+
+Starlight adalah integrasi yang dibangun di atas kerangka kerja web [Astro](https://astro.build). Anda bisa mengonfigurasikan proyek Anda di dalam berkas konfigurasi `astro.config.mjs`:
+
+```js
+// astro.config.mjs
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+export default defineConfig({
+	integrations: [
+		starlight({
+			title: 'Situs dokumentasi saya yang menawan',
+		}),
+	],
+});
+```
+
+Anda bisa meneruskan opsi berikut ke integrasi `starlight`.
+
+### `title` (diperlukan)
+
+**tipe:** `string | Record<string, string>`
+
+Atur judul untuk situs web Anda. Akan digunakan di metadata dan di judul tab peramban.
+
+Nilai bisa berupa string, atau untuk situs multibahasa, berupa objek dengan nilai untuk setiap bahasa yang berbeda.
+Ketika menggunakan bentuk objek, kunci harus berupa tag BCP-47 (cth. `en`, `ar`, atau `zh-CN`):
+
+```ts
+starlight({
+	title: {
+		en: 'My delightful docs site',
+		de: 'Meine bezaubernde Dokumentationsseite',
+	},
+});
+```
+
+### `description`
+
+**tipe:** `string`
+
+Atur deskripsi untuk situs web Anda. Digunakan di metadata yang dibagikan dengan mesin pencarian di tag `<meta name="description">` jika `description` belum diatur di _frontmatter_ halaman.
+
+### `logo`
+
+**tipe:** [`LogoConfig`](#logoconfig)
+
+Atur gambar logo untuk ditampilkan di batang navigasi berdampingan dengan atau sebagai pengganti judul situs. Anda bisa mengatur satu properti `src` atau mengatur sumber gambar terpisah untuk `light` dan `dark`.
+
+```js
+starlight({
+	logo: {
+		src: './src/assets/my-logo.svg',
+	},
+});
+```
+
+#### `LogoConfig`
+
+```ts
+type LogoConfig = { alt?: string; replacesTitle?: boolean } & (
+	| { src: string }
+	| { light: string; dark: string }
+);
+```
+
+### `tableOfContents`
+
+**tipe:** `false | { minHeadingLevel?: number; maxHeadingLevel?: number }`  
+**bawaan:** `{ minHeadingLevel: 2, maxHeadingLevel: 3 }`
+
+Konfigurasikan daftar isi yang ditampilkan di kanan dari setiap halaman. Secara bawaan, judul `<h2>` dan `<h3>` akan disertakan di daftar isi ini.
+
+### `editLink`
+
+**tipe:** `{ baseUrl: string }`
+
+Aktifkan tautan “Sunting halaman ini” dengan mengatur URL dasar yang seharusnya digunakan. Tautan final akan berupa `editLink.baseUrl` + jalur halaman saat ini. Contohnya, untuk mengaktifkan halaman suntingan di repo `withastro/starlight` di GitHub:
+
+```js
+starlight({
+	editLink: {
+		baseUrl: 'https://github.com/withastro/starlight/edit/main/',
+	},
+});
+```
+
+Dengan konfigurasi ini, halaman `/introduction` akan memiliki tautan suntingan yang diarahkan ke `https://github.com/withastro/starlight/edit/main/src/content/docs/introduction.md`.
+
+### `sidebar`
+
+**tipe:** [`SidebarItem[]`](#sidebaritem)
+
+Konfigurasikan item navigasi sidebar situs Anda.
+
+Sidebar adalah array tautan, grup tautan, dan entri yang dihasilkan otomatis.
+Item sidebar didefinisikan menggunakan salah satu dari properti berikut:
+
+- `link` — tautan tunggal ke URL tertentu, cth. `'/home'` atau `'https://example.com'`. Tautan juga harus memiliki `label`.
+
+- `slug` — referensi ke halaman internal, cth. `'guides/getting-started'`. Judul halaman tertaut akan digunakan sebagai label secara bawaan.
+
+- `items` — array yang berisi lebih banyak tautan sidebar, subgrup, dan entri yang dihasilkan otomatis. Grup juga harus memiliki `label`.
+
+- `autogenerate` — objek yang menentukan direktori dari dokumentasi Anda untuk menghasilkan tautan dan subgrup secara otomatis. Entri yang dihasilkan otomatis bisa ditempatkan di array `items` grup.
+
+Tautan internal juga bisa ditentukan sebagai string, bukan objek dengan properti `slug`.
+
+```js
+starlight({
+	sidebar: [
+		// Item tautan tunggal yang dilabeli Beranda.
+		{ label: 'Beranda', link: '/' },
+		// Grup yang dilabeli “Mulai dari Sini” berisi empat tautan.
+		{
+			label: 'Mulai dari Sini',
+			items: [
+				// Menggunakan `slug` untuk tautan internal.
+				{ slug: 'intro' },
+				{ slug: 'installation' },
+				// Atau menggunakan string sebagai slug singkat untuk tautan internal.
+				'tutorial',
+				'next-steps',
+			],
+		},
+		// Grup yang menautkan ke semua halaman di direktori referensi.
+		{
+			label: 'Referensi',
+			items: [{ autogenerate: { directory: 'reference' } }],
+		},
+	],
+});
+```
+
+#### Menyortir
+
+Grup sidebar yang dihasilkan otomatis disortir berdasarkan nama berkas secara alfabetis.
+Contohnya, halaman yang dihasilkan dari `astro.md` akan muncul di atas halaman untuk `starlight.md`.
+
+#### Menciutkan grup
+
+Grup tautan diluaskan secara bawaan. Anda bisa mengubah perilaku ini dengan mengatur properti `collapsed` grup ke `true`.
+
+Subgrup yang dihasilkan otomatis juga diluaskan secara bawaan. Atur properti `autogenerate.collapsed` untuk menciutkan mereka.
+
+```js {5,15}
+sidebar: [
+  // Grup tautan yang diciutkan.
+  {
+    label: 'Tautan Terciut',
+    collapsed: true,
+    items: ['intro', 'next-steps'],
+  },
+  // Grup yang diluaskan berisi subgrup yang dihasilkan otomatis yang diciutkan.
+  {
+    label: 'Referensi',
+    items: [
+      {
+        autogenerate: {
+          directory: 'reference',
+          collapsed: true,
+        },
+      },
+    ],
+  },
+],
+```
+
+#### Menerjemahkan label
+
+Jika situs Anda multibahasa, setiap `label` item dipertimbangkan sebagai bahasa bawaan. Anda bisa mengatur properti `translations` untuk menyediakan label untuk bahasa terdukung lainnya oleh Anda:
+
+```js {5,9,14}
+sidebar: [
+  // Contoh sidebar dengan label yang diterjemahkan ke bahasa Portugis Brasil.
+  {
+    label: 'Mulai dari Sini',
+    translations: { 'pt-BR': 'Comece Aqui' },
+    items: [
+      {
+        label: 'Memulai',
+        translations: { 'pt-BR': 'Introdução' },
+        link: '/getting-started',
+      },
+      {
+        label: 'Struktur Proyek',
+        translations: { 'pt-BR': 'Estrutura de Projetos' },
+        link: '/structure',
+      },
+    ],
+  },
+],
+```
+
+#### `SidebarItem`
+
+```ts
+type SidebarItem =
+	| string
+	| ({
+			translations?: Record<string, string>;
+			badge?: string | BadgeConfig;
+	  } & (
+			| {
+					// Tautan
+					link: string;
+					label: string;
+					attrs?: Record<string, string | number | boolean | undefined>;
+			  }
+			| {
+					// Tautan internal
+					slug: string;
+					label?: string;
+					attrs?: Record<string, string | number | boolean | undefined>;
+			  }
+			| {
+					// Grup tautan
+					label: string;
+					items: SidebarItem[];
+					collapsed?: boolean;
+			  }
+	  ))
+	| {
+			// Tautan yang dihasilkan otomatis dan subgrup
+			autogenerate: {
+				directory: string;
+				collapsed?: boolean;
+				attrs?: Record<string, string | number | boolean | undefined>;
+			};
+	  };
+```
+
+#### `BadgeConfig`
+
+```ts
+interface BadgeConfig {
+	text: string;
+	variant?: 'note' | 'tip' | 'caution' | 'danger' | 'success' | 'default';
+	class?: string;
+}
+```
+
+### `locales`
+
+**tipe:** <code>\{ \[dir: string\]: [LocaleConfig](#localeconfig) \}</code>
+
+[Konfigurasikan internasionalisasi (i18n)](/id/guides/i18n/) untuk situs Anda dengan mengatur `locales` mana yang didukung.
+
+Setiap entri harus menggunakan direktori di mana berkas bahasa itu disimpan sebagai kunci.
+
+```js
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+export default defineConfig({
+	integrations: [
+		starlight({
+			title: 'Situs Saya',
+			// Atur bahasa Inggris sebagai bahasa bawaan untuk situs ini.
+			defaultLocale: 'en',
+			locales: {
+				// Dokumentasi bahasa Inggris di `src/content/docs/en/`
+				en: {
+					label: 'English',
+				},
+				// Dokumentasi bahasa Tiongkok Sederhana di `src/content/docs/zh-cn/`
+				'zh-cn': {
+					label: '简体中文',
+					lang: 'zh-CN',
+				},
+				// Dokumentasi bahasa Arab di `src/content/docs/ar/`
+				ar: {
+					label: 'العربية',
+					dir: 'rtl',
+				},
+			},
+		}),
+	],
+});
+```
+
+#### `LocaleConfig`
+
+```ts
+interface LocaleConfig {
+	label: string;
+	lang?: string;
+	dir?: 'ltr' | 'rtl';
+}
+```
+
+Anda bisa mengatur opsi berikut untuk setiap bahasa:
+
+##### `label` (diperlukan)
+
+**tipe:** `string`
+
+Label untuk bahasa ini untuk ditampilkan ke pengguna, contohnya di pengalihan bahasa. Biasanya, Anda ingin nama bahasa tersebut ditulis sesuai dengan apa yang diharapkan oleh penutur bahasa tersebut saat membacanya, cth. `"English"`, `"العربية"`, atau `"简体中文"`.
+
+##### `lang`
+
+**tipe:** `string`
+
+Tag BCP-47 untuk bahasa ini, cth. `"en"`, `"ar"`, atau `"zh-CN"`. Jika belum diatur, nama direktori bahasa akan digunakan secara bawaan. Tag bahasa dengan subtag wilayah (cth. `"pt-BR"` atau `"en-US"`) akan menggunakan terjemahan UI bawaan untuk bahasa dasar mereka jika tidak ada terjemahan yang ditentukan wilayah ditemukan.
+
+##### `dir`
+
+**tipe:** `'ltr' | 'rtl'`
+
+Arahan penulisan dari bahasa ini; `"ltr"` untuk kiri-ke-kanan (bawaan) atau `"rtl"` untuk kanan-ke-kiri.
+
+#### Bahasa root
+
+Anda bisa menyajikan bahasa bawaan tanpa direktori `/lang/` dengan mengatur bahasa `root`:
+
+```js {3-6}
+starlight({
+	locales: {
+		root: {
+			label: 'English',
+			lang: 'en',
+		},
+		fr: {
+			label: 'Français',
+		},
+	},
+});
+```
+
+Contohnya, ini mengizinkan Anda untuk menyajikan `/getting-started/` sebagai route bahasa Inggris dan menggunakan `/fr/getting-started/` sebagai halaman bahasa Prancis yang sama.
+
+### `defaultLocale`
+
+**tipe:** `string`
+
+Atur bahasa yang mana yang merupakan bawaan untuk situs ini.
+Nilai harus cocok dengan salah satu dari kunci dari objek [`locales`](#locales) Anda.
+(Jika bahasa bawaan Anda adalah [bahasa root](#bahasa-root) Anda, Anda bisa melewati ini.)
+
+Bahasa bawaan akan digunakan untuk menyediakan konten _fallback_ di mana terjemahan hilang.
+
+### `social`
+
+**tipe:** <code>{`Array<{ label: string; icon: `}[StarlightIcon](/id/reference/icons/){`; href: string }>`}</code>
+
+Rincian opsional tentang akun media sosial untuk situs ini.
+Setiap entri akan ditampilkan sebagai tautan ikon di header situs.
+
+```js
+starlight({
+	social: [
+		{ icon: 'codeberg', label: 'Codeberg', href: 'https://codeberg.org/knut' },
+		{ icon: 'discord', label: 'Discord', href: 'https://astro.build/chat' },
+		{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro' },
+		{ icon: 'gitlab', label: 'GitLab', href: 'https://gitlab.com/delucis' },
+		{ icon: 'mastodon', label: 'Mastodon', href: 'https://m.webtoo.ls/@astro' },
+	],
+}),
+```
+
+### `customCss`
+
+**tipe:** `string[]`
+
+Sediakan berkas CSS untuk menyesuaikan tampilan dan nuansa dari situs Starlight Anda.
+
+Mendukung berkas CSS lokal yang relatif ke root dari proyek Anda, cth. `'./src/custom.css'`, dan CSS yang Anda pasang sebagai modul npm, cth. `'@fontsource/roboto'`.
+
+```js
+starlight({
+	customCss: ['./src/custom-styles.css', '@fontsource/roboto'],
+});
+```
+
+### `markdown`
+
+**tipe:** `{ headingLinks?: boolean; processedDirs?: string[] }`  
+**bawaan:** `{ headingLinks: true, processedDirs: [] }`
+
+Konfigurasikan pemrosesan Markdown Starlight.
+
+#### `headingLinks`
+
+**tipe:** `boolean`  
+**bawaan:** `true`
+
+Mengontrol apakah judul dirender atau tidak dengan tautan ikat yang bisa diklik.
+
+```js
+starlight({
+	markdown: {
+		// Nonaktifkan tautan ikat judul yang bisa diklik Starlight.
+		headingLinks: false,
+	},
+}),
+```
+
+#### `processedDirs`
+
+**tipe:** `string[]`  
+**bawaan:** `[]`
+
+Definisikan direktori tambahan di mana berkas harus diproses oleh pipeline Markdown Starlight.
+Secara bawaan, hanya konten Markdown dan MDX yang dimuat menggunakan [`docsLoader()`](/id/reference/configuration/#docsloader) Starlight yang diproses.
+Mendukung direktori lokal yang relatif ke akar dari proyek Anda, cth. `'./src/data/comments/'`.
+
+Pemrosesan Starlight menyertakan dukungan untuk [tautan ikat judul yang bisa diklik](#headinglinks), [sintaksis direktif Markdown aside](/id/guides/authoring-content/#asides), dan dukungan RTL untuk kode blok.
+Opsi ini bisa berguna jika Anda merender konten dari koleksi konten kustom di [halaman kustom](/id/guides/pages/#custom-pages) menggunakan komponen `<StarlightPage>` dan mengharapkan pemrosesan Markdown Starlight yang diterapkan ke konten itu juga.
+
+```js
+starlight({
+	markdown: {
+		// Proses berkas Markdown dari koleksi konten `reviews` yang berlokasi di
+		// direktori `src/data/reviews/`.
+		processedDirs: ['./src/data/reviews/'],
+	},
+}),
+```
+
+### `expressiveCode`
+
+**tipe:** `StarlightExpressiveCodeOptions | boolean`  
+**bawaan:** `true`
+
+Starlight menggunakan [Expressive Code](https://expressive-code.com) untuk merender blok kode dan menambahkan dukungan untuk bagian tersorot dari contoh kode, menambahkan nama berkas ke blok kode, dan lainnya.
+Lihat [panduan “Blok kode”](/id/guides/authoring-content/#code-blocks) untuk mempelajari cara menggunakan sintaksis Expressive Code di konten Markdown dan MDX Anda.
+
+Anda bisa menggunakan [opsi konfigurasi Expressive Code](https://expressive-code.com/reference/configuration/) standar apa pun dan juga beberapa properti yang ditentukan Starlight, dengan mengatur mereka di opsi `expressiveCode` Starlight.
+Contohnya, atur opsi `styleOverrides` Expressive Code untuk menimpa CSS bawaan. Ini mengaktifkan penyesuaian seperti memberikan blok kode Anda sudut yang bulat:
+
+```js ins={2-4}
+starlight({
+	expressiveCode: {
+		styleOverrides: { borderRadius: '0.5rem' },
+	},
+});
+```
+
+Jika Anda ingin menonaktifkan Expressive Code, atur `expressiveCode: false` di konfigurasi Starlight Anda:
+
+```js ins={2}
+starlight({
+	expressiveCode: false,
+});
+```
+
+Selain opsi Expressive Code standar, Anda juga bisa mengatur properti khusus Starlight berikut di konfigurasi `expressiveCode` Anda untuk menyesuaikan perilaku tema lebih lanjut untuk blok kode Anda :
+
+#### `themes`
+
+**tipe:** `Array<string | ThemeObject | ExpressiveCodeTheme>`  
+**bawaan:** `['starlight-dark', 'starlight-light']`
+
+Atur tema yang digunakan untuk mengatur gaya blok kode.
+Lihat [dokumentasi `themes` Expressive Code](https://expressive-code.com/guides/themes/) untuk rincian dari format tema terdukung.
+
+Starlight menggunakan varian gelap dan terang dari [tema Night Owl](https://github.com/sdras/night-owl-vscode-theme) Sarah Drasner secara bawaan.
+
+Jika Anda menyediakan setidaknya satu tema gelap dan satu tema terang, Starlight secara otomatis mempertahankan tema blok kode aktif tetap tersinkron dengan tema situs saat ini.
+Konfigurasikan perilaku ini dengan opsi [`useStarlightDarkModeSwitch`](#usestarlightdarkmodeswitch).
+
+#### `useStarlightDarkModeSwitch`
+
+**tipe:** `boolean`  
+**bawaan:** `true`
+
+Ketika `true`, blok kode secara otomatis mengalihkan antara tema terang dan gelap ketika tema situs berubah.
+Ketika `false`, Anda harus menambahkan CSS secara manual untuk menangani pengalihan antara beberapa tema.
+
+:::note
+Ketika mengatur `themes`, Anda harus menyediakan setidaknya satu tema gelap dan satu tema terang untuk pengalihan mode gelap Starlight untuk bekerja.
+:::
+
+#### `useStarlightUiThemeColors`
+
+**tipe:** `boolean`  
+**bawaan:** `true` jika `themes` belum diatur, jika tidak `false`
+
+Ketika `true`, variabel CSS Starlight digunakan untuk warna elemen UI blok kode (latar belakang, tombol, bayangan dll.), mencocokkan [tema warna situs](/id/guides/css-and-tailwind/#theming).
+Ketika `false`, warna yang disediakan oleh tema penyorotan sintaksis aktif digunakan untuk elemen ini.
+
+:::note
+Ketika menggunakan tema kustom dan mengatur ini ke `true`, Anda harus menyediakan setidaknya satu tema gelap dan satu tema terang untuk memastikan kontras warna yang sesuai.
+:::
+
+### `pagefind`
+
+**tipe:** <code>boolean | <a href="#pagefindoptions">PagefindOptions</a></code>  
+**bawaan:** `true`
+
+Konfigurasikan penyedia pencarian situs bawaan Starlight [Pagefind](https://pagefind.app/).
+
+Atur ke `false` untuk menonaktifkan pengindeksan situs Anda dengan Pagefind.
+Ini juga akan menyembunyikan UI pencarian bawaan jika digunakan.
+
+Pagefind tidak bisa diaktifkan ketika opsi [`prerender`](#prerender) diatur ke `false`.
+
+Atur `pagefind` ke objek untuk mengonfigurasikan klien pencarian Pagefind:
+
+- Lihat [“Customize Pagefind's result ranking”](https://pagefind.app/docs/ranking/) di dokumentasi Pagefind untuk rincian lebih lanjut tentang menggunakan opsi `pagefind.ranking` untuk mengontrol bagaimana peringkat hasil pencarian dihitung
+- Lihat [“Searching multiple sites”](https://pagefind.app/docs/multisite/) di dokumentasi Pagefind untuk rincian lebih lanjut tentang menggunakan opsi `pagefind.mergeIndex` untuk mengontrol bagaimana cara mencari di beberapa situs
+- Lihat [“Exclude selectors”](https://pagefind.app/docs/config-options/#exclude-selectors) dan [“Include characters”](https://pagefind.app/docs/config-options/#include-characters) di dokumentasi Pagefind untuk rincian lebih lanjut tentang menggunakan opsi `pagefind.index` untuk menyesuaikan bagaimana konten diindeks.
+  (Opsi pengindeksan Pagefind lain tidak tersedia di Starlight.)
+
+#### `PagefindOptions`
+
+```ts
+interface PagefindOptions {
+	ranking?: PagefindRankingOptions;
+	indexWeight?: number;
+	mergeIndex?: Array<{
+		bundlePath: string;
+		indexWeight?: number;
+		basePath?: string;
+		baseUrl?: string;
+		mergeFilter?: Record<string, string | string[]>;
+		language?: string;
+		ranking?: PagefindRankingOptions;
+	}>;
+	index?: {
+		excludeSelectors?: string[];
+		includeCharacters?: string;
+	};
+}
+
+interface PagefindRankingOptions {
+	pageLength?: number;
+	termFrequency?: number;
+	termSaturation?: number;
+	termSimilarity?: number;
+	diacriticSimilarity?: number;
+	metaWeights?: Record<string, number>;
+}
+```
+
+### `prerender`
+
+**tipe:** `boolean`  
+**bawaan:** `true`
+
+Definisikan apakah halaman Starlight harus dipra-render ke HTML statis atau dirender sesuai permintaan oleh [adaptor SSR](https://docs.astro.build/en/guides/on-demand-rendering/).
+
+Halaman Starlight dipra-render secara bawaan.
+Jika Anda menggunakan adaptor SSR dan ingin merender halaman Starlight sesuai permintaan, atur `prerender: false`.
+
+### `head`
+
+**tipe:** [`HeadConfig[]`](#headconfig)
+
+Tambahkan tag kustom ke `<head>` dari situs Starlight Anda.
+Bisa berguna untuk menambahkan analitik dan skrip dan sumber daya pihak ketiga.
+
+```js
+starlight({
+	head: [
+		// Contoh: tambahkan tag skrip analitik Fathom.
+		{
+			tag: 'script',
+			attrs: {
+				src: 'https://cdn.usefathom.com/script.js',
+				'data-site': 'ID-FATHOM-SAYA',
+				defer: true,
+			},
+		},
+	],
+});
+```
+
+Entri di `head` dikonversikan secara langsung ke elemen HTML dan tidak melewati pemrosesan [skrip](https://docs.astro.build/en/guides/client-side-scripts/#script-processing) atau [gaya](https://docs.astro.build/en/guides/styling/#styling-in-astro) Astro.
+Jika Anda perlu mengimpor aset lokal seperti skrip, gaya, atau gambar, [timpa komponen Head](/id/guides/overriding-components/#reuse-a-built-in-component).
+
+#### `HeadConfig`
+
+```ts
+interface HeadConfig {
+	tag: string;
+	attrs?: Record<string, string | boolean | undefined>;
+	content?: string;
+}
+```
+
+### `lastUpdated`
+
+**tipe:** `boolean`  
+**bawaan:** `false`
+
+Kontrol apakah footer ditampilkan ketika halaman terakhir diperbarui.
+
+Secara bawaan, fitur ini tergantung pada riwayat Git repositori Anda dan mungkin tidak akurat pada beberapa platform _deployment_ yang melakukan [kloning dangkal](https://git-scm.com/docs/git-clone#Documentation/git-clone.txt---depthltdepthgt). Halaman bisa menimpa pengaturan ini atau tanggal berbasis Git menggunakan [kolom _frontmatter_ `lastUpdated`](/id/reference/frontmatter/#lastupdated).
+
+### `pagination`
+
+**tipe:** `boolean`  
+**bawaan:** `true`
+
+Definisikan jika footer harus menyertakan tautan halaman sebelumnya dan selanjutnya.
+
+Halaman bisa menimpa pengaturan ini atau teks tautan dan/atau URL menggunakan kolom _frontmatter_ [`prev`](/id/reference/frontmatter/#prev) dan [`next`](/id/reference/frontmatter/#next).
+
+### `favicon`
+
+**tipe:** `string`  
+**bawaan:** `'/favicon.svg'`
+
+Atur jalur favicon bawaan untuk situs web Anda yang seharusnya berlokasi di direktori `public/` dan berupa berkas ikon (`.ico`, `.gif`, `.jpg`, `.png`, atau `.svg`) yang valid.
+
+```js
+starlight({
+  favicon: '/images/favicon.svg',
+}),
+```
+
+Jika Anda perlu mengatur varian tambahan atau favicon _fallback_, Anda bisa menambahkan tag menggunakan [opsi `head`](#head):
+
+```js
+starlight({
+	favicon: '/images/favicon.svg',
+	head: [
+		// Tambahkan fallback favicon ICO untuk Safari.
+		{
+			tag: 'link',
+			attrs: {
+				rel: 'icon',
+				href: '/images/favicon.ico',
+				sizes: '32x32',
+			},
+		},
+	],
+});
+```
+
+### `titleDelimiter`
+
+**tipe:** `string`  
+**bawaan:** `'|'`
+
+Mengatur pemisah antara judul halaman dan judul situs di tag `<title>` halaman, yang ditampilkan pada tab peramban.
+
+Secara bawaan, setiap halaman memiliki `<title>` dari `Judul Halaman | Judul Situs`.
+Contohnya, halaman ini berjudul “Referensi Konfigurasi” dan situs ini berjudul “Starlight”, sehingga `<title>` untuk halaman ini adalah “Referensi Konfigurasi | Starlight”.
+
+### `disable404Route`
+
+**tipe:** `boolean`  
+**bawaan:** `false`
+
+Menonaktifkan menginjeksi [halaman 404](https://docs.astro.build/en/basics/astro-pages/#custom-404-error-page) bawaan Starlight. Untuk menggunakan rute `src/pages/404.astro` kustom di proyek Anda, atur opsi ini ke `true`.
+
+### `routeMiddleware`
+
+**tipe:** `string | string[]`
+
+Sediakan jalur untuk merutekan middleware yang bisa memodifikasikan cara Starlight memproses data Anda.
+Berkas ini tidak harus berkonflik dengan [middleware Astro](https://docs.astro.build/en/guides/middleware/).
+
+Lihat [panduan Data Rute](/id/guides/route-data/#customizing-route-data) untuk rincian tentang cara membuat middleware rute.
+
+### `components`
+
+**tipe:** `Record<string, string>`
+
+Sediakan jalur ke komponen untuk menimpa implementasi bawaan Starlight.
+
+```js
+starlight({
+	components: {
+		SocialIcons: './src/components/MySocialIcons.astro',
+	},
+});
+```
+
+Lihat [Referensi Penimpaan](/id/reference/overrides/) untuk rincian dari semua komponen yang bisa Anda timpa.
+
+### `plugins`
+
+**tipe:** [`StarlightPlugin[]`](/id/reference/plugins/#quick-api-reference)
+
+Luaskan Starlight dengan pengaya kustom.
+Pengaya menerapkan perubahan ke proyek Anda untuk memodifikasikan atau menambahkan ke fitur Starlight.
+
+Kunjungi [pameran pengaya](/id/resources/plugins/#pengaya) untuk melihat cantuman pengaya yang tersedia.
+
+```js
+starlight({
+	plugins: [starlightPlugin()],
+});
+```
+
+Lihat [Referensi Pengaya](/id/reference/plugins/) untuk rincian tentang membuat pengaya Anda sendiri.
+
+### `credits`
+
+**tipe:** `boolean`  
+**bawaan:** `false`
+
+Aktifkan menampilkan tautan “Dibangun dengan Starlight” di footer situs Anda.
+
+```js
+starlight({
+	credits: true,
+});
+```
+
+## Konfigurasikan koleksi konten
+
+Starlight menggunakan [koleksi konten](https://docs.astro.build/en/guides/content-collections/) Astro untuk memuat konten Anda.
+Pemuat dan skema konten Starlight membantu mengonfigurasikan koleksi seperti yang diperlukan.
+
+```js
+// src/content.config.ts
+import { defineCollection } from 'astro:content';
+import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
+import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
+
+export const collections = {
+	docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
+	// Opsional: koleksi i18n digunakan untuk menerjemahkan UI di situs multibahasa
+	i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
+};
+```
+
+### Pemuat
+
+Starlight mengekspor [pemuat Astro](https://docs.astro.build/en/reference/content-loader-reference/) berikut dari modul `@astrojs/starlight/loaders` untuk menyederhanakan konfigurasi koleksi konten.
+
+#### `docsLoader()`
+
+`docsLoader()` memuat berkas Markdown, MDX, dan Markdoc lokal dari direktori `src/content/docs/`.
+Nama berkas yang dimulai dengan garis bawah (`_`) diabaikan.
+
+##### Impor
+
+```js
+import { docsLoader } from '@astrojs/starlight/loaders';
+```
+
+##### Opsi
+
+###### `generateId()`
+
+**tipe:** `({ entry: string; base: URL; data: Record<string, unknown> }) => string`
+
+Secara bawaan, halaman yang dihasilkan menggunakan `docsLoader()` memproses nama berkas Anda menggunakan _sluggifier_, yang menghapus karakter spesial dan memperkecil huruf nama berkas.
+Jika Anda ingin menimpa bawaan ini, sediakan fungsi `generateId()` kustom Anda sendiri.
+
+Contohnya, ini bisa berguna untuk mempertahankan karakter spesial yang seharusnya dihapus.
+Secara bawaan, `Example.File.md` akan disajikan di `/examplefile`.
+Jika Anda ingin menyajikannya di `/Example.File`, Anda bisa menyajikannya dengan mendefinisikan fungsi `generateId()` kustom:
+
+```js
+docsLoader({
+	// Hapus ekstensi `.md` atau `.mdx`, tapi proses nama berkasnya seperti apa adanya.
+	generateId: ({ entry }) => entry.split('.').slice(0, -1).join('.'),
+}),
+```
+
+Lihat [`generateId()` di dokumentasi Astro](https://docs.astro.build/en/reference/content-loader-reference/#generateid) untuk rincian lebih lanjut.
+
+#### `i18nLoader()`
+
+`i18nLoader()` memuat berkas JSON dan YAML lokal dari direktori `src/content/i18n/`.
+Nama berkas yang dimulai dengan garis bawah (`_`) diabaikan.
+
+##### Impor
+
+```js
+import { i18nLoader } from '@astrojs/starlight/loaders';
+```
+
+##### Opsi
+
+Tidak ada opsi saat ini untuk mengonfigurasikan `i18nLoader()`.
+
+### Skema
+
+Starlight menyediakan [skema koleksi konten](https://docs.astro.build/en/guides/content-collections/#defining-the-collection-schema) dari modul `@astrojs/starlight/schema`.
+Skema ini harus digunakan untuk koleksi `docs` dan `i18n` yang tergantung pada Starlight.
+
+#### `docsSchema()`
+
+`docsSchema()` mengurai _frontmatter_ untuk semua konten Anda di koleksi `docs`.
+
+##### Impor
+
+```js
+import { docsSchema } from '@astrojs/starlight/schema';
+```
+
+##### Opsi
+
+###### `extend`
+
+**tipe:** Skema atau fungsi Zod yang mengembalikan skema Zod  
+**bawaan:** `z.object({})`
+
+Luaskan skema _frontmatter_ Starlight dengan kolom tambahan.
+Lihat [“Sesuaikan skema _frontmatter_”](/id/reference/frontmatter/#customize-frontmatter-schema) untuk rincian lebih lanjut tentang menggunakan opsi `extend`.
+
+#### `i18nSchema()`
+
+`i18nSchema()` mengurai semua berkas data di koleksi `i18n`.
+
+##### Impor
+
+```js
+import { i18nSchema } from '@astrojs/starlight/schema';
+```
+
+##### Opsi
+
+###### `extend`
+
+**tipe:** Objek Zod  
+**bawaan:** `z.object({})`
+
+Luaskan skema i18n Starlight dengan kolom tambahan.
+Lihat [“Luaskan skema terjemahan”](/id/guides/i18n/#extend-translation-schema) untuk rincian lebih lanjut tentang menggunakan opsi `extend`.
