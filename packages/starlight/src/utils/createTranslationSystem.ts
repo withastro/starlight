@@ -23,7 +23,7 @@ export async function createTranslationSystem<T extends i18nSchemaOutput>(
 
 	const translations = {
 		[defaultLocale]: buildResources(
-			builtinTranslations[defaultLocale] || builtinTranslations[stripLangRegion(defaultLocale)],
+			getBuiltinTranslations(defaultLocale),
 			pluginTranslations[defaultLocale],
 			userTranslations[defaultLocale]
 		),
@@ -34,7 +34,7 @@ export async function createTranslationSystem<T extends i18nSchemaOutput>(
 			const lang = localeToLang(locale, config.locales, config.defaultLocale);
 
 			translations[lang] = buildResources(
-				builtinTranslations[lang] || builtinTranslations[stripLangRegion(lang)],
+				getBuiltinTranslations(lang),
 				pluginTranslations[lang],
 				userTranslations[lang]
 			);
@@ -81,13 +81,34 @@ export async function createTranslationSystem<T extends i18nSchemaOutput>(
 }
 
 /**
- * Strips the region subtag from a BCP-47 lang string.
- * @param {string} [lang]
- * @example
- * const lang = stripLangRegion('en-GB'); // => 'en'
+ * Get Starlight built-in UI strings for a specific BCP-47 language tag.
+ * It uses the built-in translation for the exact tag if there is one, otherwise the one with the
+ * same language and script if any, otherwise returns `undefined`.
  */
-function stripLangRegion(lang: string) {
-	return lang.replace(/-[a-zA-Z]{2}/, '');
+function getBuiltinTranslations(lang: string) {
+	// Exact match, e.g. `fr`, `pt` or `zh-TW`.
+	if (builtinTranslations[lang]) return builtinTranslations[lang];
+
+	try {
+		// Figure out the script when the tag doesn't include it, e.g. `zh-HK` → `zh-Hant-HK`.
+		const { language, script } = new Intl.Locale(lang).maximize();
+
+		// Find a built-in translation that matches the maximized language and script.
+		// When a language uses only one script, the scripts always match and so the base language is
+		// used, e.g. `es-419` → `es`.
+		// For languages with multiple scripts, e.g. Chinese, the script determines which built-in
+		// translation to use, e.g. `zh-Hant` and `zh-HK` → `zh-TW` (Traditional) and not `zh`
+		// (Simplified).
+		const match = Object.keys(builtinTranslations).find((key) => {
+			const builtin = new Intl.Locale(key).maximize();
+			return builtin.language === language && builtin.script === script;
+		});
+
+		return match ? builtinTranslations[match] : undefined;
+	} catch {
+		// `new Intl.Locale()` throws an error for invalid tags.
+		return undefined;
+	}
 }
 
 /**

@@ -1,0 +1,203 @@
+---
+title: Tema
+description: Tata gaya dokumentasi Anda dengan tema komunitas untuk Starlight
+tableOfContents: false
+sidebar:
+  order: 2
+head:
+  - tag: style
+    content: |
+      body { --sl-content-width: 66.75rem; }
+---
+
+import ThemeGrid from '~/components/theme-grid.astro';
+
+Tema adalah pengaya Starlight yang mengubah tampilan visual dari situs dengan [CSS kustom](/id/guides/css-and-tailwind/), [penimpaan komponen](/id/guides/overriding-components/), atau fitur baru yang lain.
+
+## Tema Komunitas
+
+Pasang tema yang dibangun oleh komunitas untuk menyesuaikan secara cepat tampilan dan nuansa dari situs Anda.
+
+Pratinjau cantuman dari semua tema di bawah atau coba mereka secara interaktif pada [situs demo Starlight Themes](https://starlight-themes.netlify.app/).
+
+<ThemeGrid
+	labels={{
+		/** Label yang bisa diakses untuk pengalihan tema. */
+		legend: 'Pratinjau',
+		/** Label yang bisa diakses untuk varian skema warna gelap. */
+		dark: 'Gelap',
+		/** Label yang bisa diakses untuk varian skema warna terang. */
+		light: 'Terang',
+	}}
+	themes={[
+		{
+			title: 'Starlight Rapide',
+			description:
+				'Tema Starlight yang terinspirasi oleh tema Visual Studio Code Vitesse.',
+			href: 'https://starlight-theme-rapide.vercel.app/',
+			previews: { light: 'rapide-light.png', dark: 'rapide-dark.png' },
+		},
+		{
+			title: 'Starlight Obsidian',
+			description:
+				'Tema Starlight yang terinspirasi oleh gaya situs Obsidian Publish.',
+			href: 'https://fevol.github.io/starlight-theme-obsidian/',
+			previews: { light: 'obsidian-light.png', dark: 'obsidian-dark.png' },
+		},
+		{
+			title: 'Catppuccin untuk Starlight',
+			description: 'Tema pastel yang menenangkan untuk Starlight.',
+			href: 'https://starlight.catppuccin.com/',
+			previews: { light: 'catppuccin-light.png', dark: 'catppuccin-dark.png' },
+		},
+		{
+			title: 'Ion',
+			description: 'Tema yang elegan dan modern untuk Starlight.',
+			href: 'https://louisescher.github.io/starlight-ion-theme/',
+			previews: { light: 'ion-light.png', dark: 'ion-dark.png' },
+		},
+		{
+			title: 'Starlight Black',
+			description: 'Tema Starlight yang terinspirasi oleh dokumentasi shadcn.',
+			href: 'https://starlight-theme-black.vercel.app/',
+			previews: { light: 'black-light.png', dark: 'black-dark.png' },
+		},
+		{
+			title: 'Starlight Flexoki',
+			description:
+				'Tema yang hangat dan ramah berdasarkan palet warna Flexoki.',
+			href: 'https://delucis.github.io/starlight-theme-flexoki/',
+			previews: { light: 'flexoki-light.png', dark: 'flexoki-dark.png' },
+		},
+		{
+			title: 'Starlight Nova',
+			description: 'Tema yang modern dan indah untuk Starlight.',
+			href: 'https://starlight-theme-nova.pages.dev/',
+			previews: { light: 'nova-light.png', dark: 'nova-dark.png' },
+		},
+		{
+			title: 'Starlight Next.js',
+			description: 'Tema Starlight yang terinspirasi oleh dokumentasi Next.js.',
+			href: 'https://starlight-theme-next.netlify.app/',
+			previews: { light: 'next-light.png', dark: 'next-dark.png' },
+		},
+		{
+			title: 'Starlight Galaxy',
+			description:
+				'Tema Astro Starlight yang dirancang khusus untuk menerbitkan dokumentasi dan konten edukasi.',
+			href: 'https://frostybee.github.io/starlight-theme-galaxy/',
+			previews: { light: 'galaxy-light.png', dark: 'galaxy-dark.png' },
+		},
+		{
+			title: 'Starlight Page',
+			description:
+				'Tema Starlight yang intuitif dan modern dengan animasi yang mulus dan mengambang.',
+			href: 'https://pelagornis-page.netlify.app/',
+			previews: { light: 'page-light.png', dark: 'page-dark.png' },
+		},
+		{
+			title: 'Starlight Gruvbox',
+			description: 'Tema retro untuk Starlight.',
+			href: 'https://starlight-theme-gruvbox.otterlord.dev/',
+			previews: { light: 'gruvbox-light.png', dark: 'gruvbox-dark.png' },
+		},
+		{
+			title: 'Starlight Six',
+			description:
+				'Tema Starlight Astro.js yang bersih dan modern oleh Six Technology.',
+			href: 'https://six-tech.github.io/Six.StarlightTheme/',
+			previews: { light: 'six-light.png', dark: 'six-dark.png' },
+		},
+		{
+			title: 'Starlight Vintage',
+			description:
+				'Tema Starlight yang terinspirasi oleh gaya klasik dari dokumentasi Astro lama.',
+			href: 'https://starlight-theme-vintage.netlify.app/',
+			previews: { light: 'vintage-light.png', dark: 'vintage-dark.png' },
+		},
+		{
+			title: 'Starlight Rosé Pine',
+			description: 'Bergaya soho untuk Starlight.',
+			href: 'https://starlight-theme-rose-pine.netlify.app/',
+			previews: { light: 'rose-pine-light.png', dark: 'rose-pine-dark.png' },
+		},
+		{
+			title: 'Starlight Nord',
+			description:
+				'Tema arktik dan biru utara untuk Starlight, terinspirasi oleh Nord Theme dari Arctic Ice Studio',
+			href: 'https://kazettique.github.io/starlight-theme-nord/',
+			previews: { light: 'nord-light.png', dark: 'nord-dark.png' },
+		},
+		{
+			title: 'Starlight Terminal',
+			description:
+				'Tema Astro Starlight yang menggabungkan elemen modern dan retro.',
+			href: 'https://madlinux7.github.io/starlight-theme-terminal/',
+			previews: { light: 'terminal-light.png', dark: 'terminal-dark.png' },
+		},
+		{
+			title: 'Starlight Celestia',
+			description:
+				'Tema yang bersih dan modern dengan sidebar yang mulus dan aksen yang hangat.',
+			href: 'https://starlight-theme-celestia.devxy.codefloe.page/',
+			previews: { light: 'celestia-light.png', dark: 'celestia-dark.png' },
+		},
+		{
+			title: 'Starlight Lucode',
+			description:
+				'Tema dokumentasi produk yang tajam dan berpoles yang terinspirasi oleh shadcn/ui.',
+			href: 'https://lucas-labs.github.io/lucode-starlight-theme/',
+			previews: { light: 'lucode-light.png', dark: 'lucode-dark.png' },
+		},
+		{
+			title: 'Starlight MD3',
+			description:
+				'Tema terinspirasi dari Material Design 3 dan Material You dengan peran warna dinamis, permukaan berwarna, lapisan status, dan gerakan.',
+			href: 'https://axiaobo7788.github.io/starlight-material-design-theme/',
+			previews: { light: 'md3-light.png', dark: 'md3-dark.png' },
+		},
+		{
+			title: 'Starlight mdBook',
+			description:
+				'Tema yang membuat ulang tampilan dan nuansa mdBook rust-lang, dengan tata letak, kroma, dan lima skema warna bawaan.',
+			href: 'https://starlight-theme-mdbook.netlify.app/',
+			previews: { light: 'mdbook-light.png', dark: 'mdbook-dark.png' },
+		},
+		{
+			title: 'Exquisitus',
+			description:
+				'Tema Starlight yang memadukan keterbacaan dan keindahan tanpa mengorbankan salah satunya.',
+			href: 'https://starlight-theme-exquisitus.aka-300.workers.dev/',
+			previews: { light: 'exquisitus-light.png', dark: 'exquisitus-dark.png' },
+		},
+		{
+			title: 'Dracula untuk Starlight',
+			description:
+				'Palet Dracula klasik, dengan Alucard sebagai varian terangnya.',
+			href: 'https://wasi-master.github.io/dracula-for-starlight/',
+			previews: { light: 'dracula-light.png', dark: 'dracula-dark.png' },
+		},
+		{
+			title: 'Large Print',
+			description:
+				'Tema membaca yang ramah bagi lansia: jenis serif besar, kontrol ukuran font pembaca, mode gelap yang hangat, dan font web CJK yang di-host sendiri opsional.',
+			href: 'https://www.xianmi.co/starlight/',
+			previews: {
+				light: 'large-print-light.png',
+				dark: 'large-print-dark.png',
+			},
+		},
+		{
+			title: 'Starlight Fluent',
+			description:
+				'Tema Starlight yang terinspirasi oleh sistem desain Microsoft Fluent 2.',
+			href: 'https://stefanomerotta.github.io/starlight-theme-fluent/',
+			previews: { light: 'fluent-light.png', dark: 'fluent-dark.png' },
+		},
+	]}
+/>
+
+:::tip[Tambahkan Anda sendiri!]
+Apakah Anda membuat tema Starlight?
+[Buka PR](https://github.com/withastro/starlight/blob/main/CONTRIBUTING.md#themes) yang menambahkan tema Anda ke halaman ini!
+:::
