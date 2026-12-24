@@ -1,0 +1,32 @@
+---
+title: Referensi Ikon
+description: Ikhtisar dari semua ikon yang tersedia di Starlight.
+---
+
+Starlight menyediakan set ikon bawaan yang bisa Anda tampilkan di konten Anda menggunakan komponen `<Icon>`.
+
+## Gunakan ikon
+
+Ikon bisa ditampilkan menggunakan komponen [`<Icon>`](/id/components/icons/).
+Mereka sering digunakan di komponen lain, seperti [card](/id/components/cards/) atau pengaturan seperti [tindakan hero](/id/reference/frontmatter/#hero).
+
+## Tipe `StarlightIcon`
+
+Gunakan tipe TypeScript `StarlightIcon` untuk mereferensikan nama [ikon bawaan Starlight](#semua-ikon).
+
+```ts {2} /icon: (StarlightIcon)/
+// src/icon.ts
+import type { StarlightIcon } from '@astrojs/starlight/types';
+
+function getIconLabel(icon: StarlightIcon) {
+	// …
+}
+```
+
+## Semua ikon
+
+Daftar semua ikon yang tersedia ditunjukkan di bawah dengan nama terasosiasi mereka. Klik ikon untuk menyalin namanya ke papan klip Anda.
+
+import IconsList from '~/components/icons-list.astro';
+
+<IconsList labels={{ copied: 'Disalin!' }} />
