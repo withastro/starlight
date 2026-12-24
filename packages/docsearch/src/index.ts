@@ -4,7 +4,7 @@ import type { DocSearchProps as DocSearchAIProps } from '@docsearch/js';
 import type { AstroUserConfig, ViteUserConfig } from 'astro';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DocSearchConfigSchema, type DocSearchIndex } from './config';
+import { DocSearchConfigSchema, type SearchParameters } from './config';
 
 const moduleId = 'virtual:starlight/docsearch-config';
 const resolvedModuleId = `\0${moduleId}`;
@@ -59,7 +59,7 @@ interface DocSearchIndexConfig {
 	 * The Algolia Search Parameters to use for this index.
 	 * @see https://www.algolia.com/doc/api-reference/search-api-parameters/
 	 */
-	searchParameters?: DocSearchIndex['searchParameters'] | undefined;
+	searchParameters?: SearchParameters | undefined;
 }
 
 interface DocSearchModuleUserConfig {
