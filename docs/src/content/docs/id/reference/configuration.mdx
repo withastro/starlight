@@ -592,7 +592,7 @@ interface HeadConfig {
 
 Kontrol apakah footer ditampilkan ketika halaman terakhir diperbarui.
 
-Secara bawaan, fitur ini tergantung pada riwayat Git repositori Anda dan mungkin tidak akurat pada beberapa platform _deployment_ yang melakukan [kloning dangkal](https://git-scm.com/docs/git-clone#Documentation/git-clone.txt---depthltdepthgt). Halaman bisa menimpa pengaturan ini atau tanggal berbasis Git menggunakan [kolom _frontmatter_ `lastUpdated`](/id/reference/frontmatter/#lastupdated).
+Secara bawaan, fitur ini tergantung pada riwayat Git repositori Anda dan mungkin tidak akurat pada beberapa platform penyebaran yang melakukan [kloning dangkal](https://git-scm.com/docs/git-clone#Documentation/git-clone.txt---depthltdepthgt). Halaman bisa menimpa pengaturan ini atau tanggal berbasis Git menggunakan [kolom _frontmatter_ `lastUpdated`](/id/reference/frontmatter/#lastupdated).
 
 ### `pagination`
 
@@ -679,7 +679,7 @@ Lihat [Referensi Penimpaan](/id/reference/overrides/) untuk rincian dari semua k
 
 ### `plugins`
 
-**tipe:** [`StarlightPlugin[]`](/id/reference/plugins/#quick-api-reference)
+**tipe:** [`StarlightPlugin[]`](/id/reference/plugins/#referensi-api-cepat)
 
 Luaskan Starlight dengan pengaya kustom.
 Pengaya menerapkan perubahan ke proyek Anda untuk memodifikasikan atau menambahkan ke fitur Starlight.
@@ -800,7 +800,7 @@ import { docsSchema } from '@astrojs/starlight/schema';
 **bawaan:** `z.object({})`
 
 Luaskan skema _frontmatter_ Starlight dengan kolom tambahan.
-Lihat [“Sesuaikan skema _frontmatter_”](/id/reference/frontmatter/#customize-frontmatter-schema) untuk rincian lebih lanjut tentang menggunakan opsi `extend`.
+Lihat [“Sesuaikan skema _frontmatter_”](/id/reference/frontmatter/#sesuaikan-skema-frontmatter) untuk rincian lebih lanjut tentang menggunakan opsi `extend`.
 
 #### `i18nSchema()`
 
