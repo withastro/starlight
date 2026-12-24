@@ -39,8 +39,9 @@ export function processFileTree(html: string, directoryLabel: string) {
 		const comment: Child[] = [];
 
 		// Extract text comment that follows the file name, e.g. `README.md This is a comment`
+		// The comment can also start on a new line, e.g. when a formatter wraps long lines.
 		if (firstChild?.type === 'text') {
-			const [filename, ...fragments] = firstChild.value.split(' ');
+			const [filename, ...fragments] = firstChild.value.split(/[ \n]/);
 			firstChild.value = filename || '';
 			const textComment = fragments.join(' ').trim();
 			if (textComment.length > 0) {

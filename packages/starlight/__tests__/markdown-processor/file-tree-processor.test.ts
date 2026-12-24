@@ -78,6 +78,18 @@ describe('processor', () => {
 		);
 	});
 
+	test('processes text comments starting on a new line', () => {
+		const html = processTestFileTree(
+			`<ul><li>README.md\nThis is a comment</li><li>directory/\nThis is a comment</li></ul>`
+		);
+
+		expect(
+			extractFileTree(html).match(/<span class="comment">This is a comment<\/span>/g)
+		).toHaveLength(2);
+		expect(extractFileTree(html)).toContain('<li class="directory">');
+		expectHtmlToIncludeIcon(html, Icons['seti:info']);
+	});
+
 	test('processes comment nodes', async () => {
 		const html = processTestFileTree(
 			`<ul><li>file this is an <strong>important</strong> comment</li></ul>`
