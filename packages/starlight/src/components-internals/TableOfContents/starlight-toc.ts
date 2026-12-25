@@ -63,7 +63,9 @@ export class StarlightTOC extends HTMLElement {
 				if (!isIntersecting) continue;
 				const heading = getElementHeading(target);
 				if (!heading) continue;
-				const link = links.find((link) => link.hash === '#' + encodeURIComponent(heading.id));
+				// Serialize the ID like the browser does for link hashes, which differs from `encodeURIComponent()`.
+				const hash = new URL('#' + heading.id, location.href).hash;
+				const link = links.find((link) => link.hash === hash);
 				if (link) {
 					this.current = link;
 					break;
