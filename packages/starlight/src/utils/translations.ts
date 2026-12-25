@@ -52,7 +52,7 @@ async function loadTranslations() {
  * const t = useTranslations('en');
  * const label = t('search.label'); // => 'Search'
  */
-export const useTranslations = await createTranslationSystem(
+export const useTranslations = createTranslationSystem(
 	config,
 	await loadTranslations(),
 	pluginTranslations

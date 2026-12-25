@@ -7,6 +7,7 @@ import {
 	type StarlightConfig,
 	type StarlightUserConfig,
 } from '../utils/user-config';
+import { processI18nConfig } from './i18n';
 import type { UserI18nSchema } from './translations';
 import { createTranslationSystemFromFs } from './translations-fs';
 import { absolutePathToLang as getAbsolutePathFromLang } from '../integrations/shared/absolutePathToLang';
@@ -59,8 +60,16 @@ export async function runPlugins(
 		}
 	}
 
+	// Keep the user config passed to plugins separate from the locales inferred from Astro.
+	function resolveLocales(config: StarlightConfig) {
+		return config.isUsingBuiltInDefaultLocale && context.config.i18n
+			? processI18nConfig(config, context.config.i18n).starlightConfig
+			: config;
+	}
+
+	let localeConfig = resolveLocales(starlightConfig);
 	const useTranslations = await createTranslationSystemFromFs(
-		starlightConfig,
+		() => localeConfig,
 		context.config,
 		pluginTranslations
 	);
@@ -68,7 +77,7 @@ export async function runPlugins(
 	function absolutePathToLang(path: string) {
 		return getAbsolutePathFromLang(path, {
 			docsPath: getCollectionPosixPath('docs', context.config.srcDir),
-			starlightConfig,
+			starlightConfig: localeConfig,
 		});
 	}
 
@@ -110,6 +119,9 @@ export async function runPlugins(
 				// If the updated config is valid, keep track of both the user config and parsed config.
 				userConfig = mergedUserConfig;
 				starlightConfig = mergedConfig;
+				if ('locales' in newConfig || 'defaultLocale' in newConfig) {
+					localeConfig = resolveLocales(mergedConfig);
+				}
 			},
 			addIntegration(integration) {
 				// Collect any Astro integrations added by the plugin.
