@@ -277,6 +277,10 @@ export const StarlightMarkdocPreset = {
 					type: String,
 					required: true,
 				},
+				value: {
+					type: String,
+					required: false,
+				},
 			},
 		},
 		tabs: {
