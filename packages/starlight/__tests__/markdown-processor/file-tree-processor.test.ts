@@ -78,6 +78,25 @@ describe('processor', () => {
 		);
 	});
 
+	test('processes text comments separated from the file name by whitespace', () => {
+		const html = processTestFileTree(
+			`<ul><li>README.md\nThis is a comment</li><li>src/\nSource code of the project</li><li>index.ts\tThis is a tab-separated comment</li></ul>`
+		);
+
+		expect(extractFileTree(html).match(/<span class="comment">/g)).toHaveLength(3);
+		expect(extractFileTree(html)).toContain('<span class="comment">This is a comment</span>');
+		expect(extractFileTree(html)).toContain(
+			'<span class="comment">Source code of the project</span>'
+		);
+		expect(extractFileTree(html)).toContain(
+			'<span class="comment">This is a tab-separated comment</span>'
+		);
+		expect(extractFileTree(html)).toContain('<li class="directory">');
+		expect(extractFileTree(html)).toContain('src/</span>');
+		expect(extractFileTree(html)).toContain('README.md</span>');
+		expectHtmlToIncludeIcon(html, Icons['seti:info']);
+	});
+
 	test('processes comment nodes', async () => {
 		const html = processTestFileTree(
 			`<ul><li>file this is an <strong>important</strong> comment</li></ul>`
