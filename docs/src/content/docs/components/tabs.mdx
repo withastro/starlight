@@ -143,14 +143,15 @@ _Some exoplanets:_
 
 </Preview>
 
-### Sync tabs with different labels
+#### Sync tabs with different labels
 
 You might use different labels for the same choice, for example when translating a page or adding context to a tab label.
-To keep these tabs synchronized, give the corresponding `<TabItem>` components the same [`value`](#value).
+To synchronize tabs with different labels, set the [`value`](#value) property on the matching `<TabItem>` components.
 If you omit `value`, Starlight uses the tab’s `label`.
 
-This example shares the `syncKey` from the [previous example](#sync-tabs).
-Select **Nebulae in Gemini** to also select **Gemini** in both of those tab groups.
+The following example shares its `syncKey` with the tabs in the [previous example](#sync-tabs).
+The labels for these tabs describe nebulae in different constellations.
+Each tab’s `value` matches the constellation name used as a label in the other two groups, so all three groups stay in sync.
 
 <Preview>
 
@@ -271,8 +272,6 @@ A tab item must include a `label` attribute set to the text that will be display
 
 Starlight uses `value` to match tabs in groups with the same [`syncKey`](#synckey).
 If you omit `value`, Starlight uses the tab’s [`label`](#label).
-Starlight ignores leading and trailing whitespace when matching tabs.
-Tabs with an empty or whitespace-only value don’t sync.
 
 ### `icon`
 

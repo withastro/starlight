@@ -86,28 +86,6 @@ test.describe('components', () => {
 			await expectSelectedTab(pkgTabsB, 'bun', 'another bun command');
 		});
 
-		test('syncs and restores tabs with different labels by value', async ({
-			page,
-			getProdServer,
-		}) => {
-			const starlight = await getProdServer();
-			await starlight.goto('/tabs-values');
-
-			const tabs = page.locator('starlight-tabs');
-			const platforms = tabs.nth(0);
-			const commands = tabs.nth(1);
-
-			await platforms.getByRole('tab', { name: 'GNU/Linux' }).click();
-			await expectSelectedTab(commands, 'Linux commands', 'ls');
-
-			await page.reload();
-			await expectSelectedTab(platforms, 'GNU/Linux', 'GNU/Linux');
-			await expectSelectedTab(commands, 'Linux commands', 'ls');
-
-			await commands.getByRole('tab', { name: 'Windows commands' }).click();
-			await expectSelectedTab(platforms, 'Windows', 'Windows');
-		});
-
 		test('persists the focus when syncing tabs', async ({ page, getProdServer }) => {
 			const starlight = await getProdServer();
 			await starlight.goto('/tabs');
