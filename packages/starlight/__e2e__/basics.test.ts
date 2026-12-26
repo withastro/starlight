@@ -51,6 +51,22 @@ test.describe('components', () => {
 			await expectSelectedTab(pkgTabsB, 'npm', 'another npm command');
 		});
 
+		test('follows the visual order with the arrow keys in RTL', async ({ page, getProdServer }) => {
+			const starlight = await getProdServer();
+			await starlight.goto('/tabs');
+
+			const pkgTabs = page.locator('starlight-tabs').nth(0);
+			const selectedTab = pkgTabs.getByRole('tab', { selected: true });
+			await pkgTabs.evaluate((element) => (element.dir = 'rtl'));
+
+			// The next tab is on the left in RTL.
+			await selectedTab.press('ArrowLeft');
+			await expectSelectedTab(pkgTabs, 'pnpm', 'pnpm command');
+
+			await selectedTab.press('ArrowRight');
+			await expectSelectedTab(pkgTabs, 'npm', 'npm command');
+		});
+
 		test('syncs only tabs using the same sync key', async ({ page, getProdServer }) => {
 			const starlight = await getProdServer();
 			await starlight.goto('/tabs');
