@@ -81,17 +81,17 @@ Configure the table of contents shown on the right of each page. By default, `<h
 
 **type:** `{ baseUrl: string }`
 
-Enable “Edit this page” links by setting the base URL these should use. The final link will be `editLink.baseUrl` + the current page path. For example, to enable editing pages in the `withastro/starlight` repo on GitHub:
+Enable “Edit this page” links by setting the base URL these should use. The final link will be `editLink.baseUrl` + the path to the current page’s source file. For example, to enable editing pages in the `withastro/starlight` repo on GitHub:
 
 ```js
 starlight({
 	editLink: {
-		baseUrl: 'https://github.com/withastro/starlight/edit/main/',
+		baseUrl: 'https://github.com/withastro/starlight/edit/main/docs/',
 	},
 });
 ```
 
-With this config, a `/introduction` page would have an edit link pointing to `https://github.com/withastro/starlight/edit/main/src/content/docs/introduction.md`.
+With this config, the `/getting-started/` page has an edit link pointing to `https://github.com/withastro/starlight/edit/main/docs/src/content/docs/getting-started.mdx`.
 
 ### `sidebar`
 
