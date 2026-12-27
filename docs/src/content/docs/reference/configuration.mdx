@@ -579,7 +579,7 @@ If you need to import local assets like scripts, styles, or images, [override th
 
 ```ts
 interface HeadConfig {
-	tag: string;
+	tag: 'title' | 'base' | 'link' | 'style' | 'meta' | 'script' | 'noscript' | 'template';
 	attrs?: Record<string, string | boolean | undefined>;
 	content?: string;
 }
