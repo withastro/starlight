@@ -31,7 +31,7 @@ jobs:
           cache: true
 
       - name: Generate Lunaria Overview
-        uses: lunariajs/action@fb6be638db02f58f6e5e5ec125f5505e208adde2 # v0.4.0
+        uses: lunariajs/action@e1742427822bdd1d84a63c684428288b1a200345 # v1-beta
         with:
           token: ${{ secrets.FREDKBOT_GITHUB_TOKEN }}
           working-directory: docs

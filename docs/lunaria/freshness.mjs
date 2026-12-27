@@ -121,7 +121,7 @@ class TranslationFreshness extends HTMLElement {
 		status.textContent =
 			locales.length > 0
 				? `Showing freshness for ${locales.length} ${this.#pluralize('locale', locales.length)}.`
-				: 'No outdated translations match the configured threshold. Try fewer months.';
+				: 'No outdated localizations match the configured threshold. Try fewer months.';
 	}
 
 	/**
@@ -166,7 +166,7 @@ class TranslationFreshness extends HTMLElement {
 			link.href = `#freshness-${locale.lang}`;
 
 			this.#getElement('[data-chart-coverage]', content).textContent =
-				`${total} translated ${this.#pluralize('page', total)}`;
+				`${total} localized ${this.#pluralize('page', total)}`;
 
 			this.#renderBar(this.#getElement('[data-up-to-date-bar]', content), upToDate, total);
 			this.#renderBar(this.#getElement('[data-outdated-within-bar]', content), within, total);

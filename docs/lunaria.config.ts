@@ -1,7 +1,11 @@
 import { readFileSync } from 'node:fs';
-import { html, type Locale, type LunariaConfig, type LunariaStatus } from '@lunariajs/core';
-import { StatusByFile } from '@lunariajs/core/components';
-import { defineConfig } from '@lunariajs/core/config';
+import {
+	defineConfig,
+	html,
+	type Locale,
+	type LunariaConfig,
+	type LunariaStatus,
+} from '@lunariajs/core';
 
 export const locales = [
 	{ label: 'Dansk', lang: 'da' },
@@ -44,65 +48,63 @@ export default defineConfig({
 		},
 	],
 	tracking: {
-		ignoredKeywords: [
-			'lunaria-ignore',
-			'typo',
-			'en-only',
-			'broken link',
-			'i18nReady',
-			'i18nIgnore',
-		],
+		ignoredKeywords: ['typo', 'en-only', 'broken link', 'i18nReady', 'i18nIgnore'],
 	},
 	dashboard: {
-		title: 'Starlight Docs Translation Status',
+		title: 'Starlight Docs',
 		description:
-			'Translation progress tracker for the Starlight Docs site. See how much has been translated in your language and get involved!',
+			'Localization progress tracker for the Starlight Docs site. See how much has been localized in your language and get involved!',
 		site: 'https://i18n.starlight.astro.build/',
 		basesToHide: ['src/content/docs/'],
 		customCss: ['./lunaria/styles.css'],
-		favicon: {
-			external: [{ link: 'https://starlight.astro.build/favicon.svg', type: 'image/svg+xml' }],
+		logo: {
+			light: './src/assets/logo-light.svg',
+			dark: './src/assets/logo-dark.svg',
+			alt: 'Starlight Docs',
+			replacesTitle: true,
 		},
-		ui: {
-			'statusByLocale.heading': 'Translation progress by locale',
-			'statusByLocale.incompleteLocalizationLink': 'incomplete translation',
-			'statusByLocale.outdatedLocalizationLink': 'outdated translation',
-			'statusByLocale.completeLocalization': 'This translation is complete, amazing job! 🎉',
-			'statusByFile.heading': 'Translation status by file',
-		},
-	},
-	renderer: {
-		overrides: {
-			statusByFile: (config, status) => StatusByFile(config, status) + Freshness(config, status),
-		},
+		favicon: 'https://starlight.astro.build/favicon.svg',
 		slots: {
-			head: () => html`
-				<script type="module">
-					${readFileSync(new URL('./lunaria/freshness.mjs', import.meta.url), 'utf8')};
-				</script>
-			`,
-			afterTitle: () => html`
-				<p>
-					If you're interested in helping us translate
-					<a href="https://starlight.astro.build/">starlight.astro.build</a> into one of the
-					languages listed below, you've come to the right place! This auto-updating page always
-					lists all the content that could use your help right now.
-				</p>
-				<p>
-					Before starting a new translation, please read our
-					<a
-						href="https://github.com/withastro/starlight/blob/main/CONTRIBUTING.md#translating-starlights-docs"
-						>translation guide</a
-					>
-					to learn about our translation process and how you can get involved.
-				</p>
-			`,
+			head: ({ page }) =>
+				page.type === 'overview' &&
+				html`
+					<script type="module">
+						${html([readFileSync(new URL('./lunaria/freshness.mjs', import.meta.url), 'utf8')])};
+					</script>
+				`,
+			afterContent: ({ config, status, page }) =>
+				page.type === 'overview' && Freshness(config, status),
+		},
+		overrides: {
+			pageTitle: ({ page, defaultContent }) =>
+				page.type === 'overview'
+					? html`
+							<div class="ln-stack">
+								<h1 class="ln-h1">Starlight Docs Localization Status</h1>
+								<p class="ln-lead">
+									If you're interested in helping us localize
+									<a href="https://starlight.astro.build/">starlight.astro.build</a> into one of the
+									languages listed below, you've come to the right place! This auto-updating page
+									always lists all the content that could use your help right now.
+								</p>
+								<p class="ln-lead">
+									Before starting a new localization, please read our
+									<a
+										href="https://github.com/withastro/starlight/blob/main/CONTRIBUTING.md#translating-starlights-docs"
+										>localization guide</a
+									>
+									to learn about our localization process and how you can get involved.
+								</p>
+							</div>
+						`
+					: defaultContent,
 		},
 	},
 });
 
-const Freshness = (config: LunariaConfig, status: LunariaStatus) => {
+const Freshness = (config: LunariaConfig, status: Readonly<LunariaStatus>) => {
 	const { name, branch, rootDir } = config.repository;
+	const basesToHide = config.dashboard ? config.dashboard.basesToHide : [];
 
 	const data = {
 		locales: config.locales.map(({ lang, label }) => ({
@@ -113,9 +115,7 @@ const Freshness = (config: LunariaConfig, status: LunariaStatus) => {
 					const translation = entry.localizations.find((translation) => translation.lang === lang);
 					if (!translation || translation.status === 'missing') return [];
 
-					const base = config.dashboard.basesToHide?.find(
-						(base) => base !== '' && entry.source.path.includes(base)
-					);
+					const base = basesToHide.find((base) => base !== '' && entry.source.path.includes(base));
 
 					const updatedAt = translation.git.latestTrackedCommit.date.getTime();
 					const sourceUpdatedAt = entry.source.git.latestTrackedCommit.date.getTime();
@@ -137,16 +137,15 @@ const Freshness = (config: LunariaConfig, status: LunariaStatus) => {
 	return html`
 		<translation-freshness>
 			<script type="application/json">
-				${JSON.stringify(data)}
+				${html([JSON.stringify(data).replaceAll('<', '\\u003c')])}
 			</script>
-			<h2 id="freshness">
-				<a href="#freshness">Translation freshness</a>
-			</h2>
+			<h2 id="freshness" class="ln-h2">Localization freshness</h2>
 			<form>
 				<p>
-					<label for="freshness-old-update-age">Old translation threshold (months)</label>
+					<label for="freshness-old-update-age">Old localization threshold (months)</label>
 					<input
 						id="freshness-old-update-age"
+						class="ln-input"
 						aria-describedby="freshness-old-update-age-desc"
 						type="number"
 						min="1"
@@ -157,13 +156,14 @@ const Freshness = (config: LunariaConfig, status: LunariaStatus) => {
 						required
 					/>
 					<small id="freshness-old-update-age-desc">
-						Show locales with outdated translations last updated more than this many months ago.
+						Show locales with outdated localizations last updated more than this many months ago.
 					</small>
 				</p>
 				<p>
 					<label for="freshness-recent-update-age">Recent activity window (months)</label>
 					<input
 						id="freshness-recent-update-age"
+						class="ln-input"
 						aria-describedby="freshness-recent-update-age-desc"
 						type="number"
 						min="1"
@@ -174,10 +174,10 @@ const Freshness = (config: LunariaConfig, status: LunariaStatus) => {
 						required
 					/>
 					<small id="freshness-recent-update-age-desc">
-						Show how many translation files were updated within this many months.
+						Show how many localized files were updated within this many months.
 					</small>
 				</p>
-				<button type="submit">Compute freshness</button>
+				<button type="submit" class="ln-btn">Compute freshness</button>
 			</form>
 			<p id="freshness-status" role="status"></p>
 			<div id="freshness-results" hidden>
@@ -202,20 +202,20 @@ const Freshness = (config: LunariaConfig, status: LunariaStatus) => {
 					</ul>
 					<div class="freshness-chart-header" aria-hidden="true">
 						<span>Locale</span>
-						<span>Translation status</span>
+						<span>Localization status</span>
 					</div>
 					<ul class="freshness-chart-rows"></ul>
 				</div>
 				<div id="freshness-details"></div>
 			</div>
 			<template id="freshness-locale-template">
-				<h3></h3>
+				<h3 class="ln-h3"></h3>
 				<div class="table-wrapper" role="region" tabindex="0">
 					<table data-outdated-files>
 						<thead>
 							<tr>
-								<th>Translation</th>
-								<th>Last translation update</th>
+								<th>Localization</th>
+								<th>Last localization update</th>
 								<th>Last source update</th>
 							</tr>
 						</thead>
