@@ -109,7 +109,10 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
 
 			// Listen for `ctrl + k` and `cmd + k` keyboard shortcuts.
 			window.addEventListener('keydown', (e) => {
-				if ((e.metaKey === true || e.ctrlKey === true) && e.key === 'k') {
+				// Keyboard layouts for non-Latin scripts report their own character for the `k` key, e.g. `л`
+				// for Russian, so we fall back to the physical key for these.
+				const isK = e.key === 'k' || (e.code === 'KeyK' && e.key.length === 1 && e.key.charCodeAt(0) > 127);
+				if ((e.metaKey === true || e.ctrlKey === true) && isK) {
 					dialog.open ? closeModal() : openModal();
 					e.preventDefault();
 				}
