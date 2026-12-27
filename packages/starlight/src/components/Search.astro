@@ -110,8 +110,10 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
 			// Listen for `ctrl + k` and `cmd + k` keyboard shortcuts.
 			window.addEventListener('keydown', (e) => {
 				// Keyboard layouts for non-Latin scripts report their own character for the `k` key, e.g. `л`
-				// for Russian, so we fall back to the physical key for these.
-				const isK = e.key === 'k' || (e.code === 'KeyK' && e.key.length === 1 && e.key.charCodeAt(0) > 127);
+				// for Russian, so we fall back to the physical key for these. With `Alt`/`AltGr` the key types
+				// text, e.g. `ķ` for Latvian, so there is no fallback.
+				const isNonLatin = e.key.length === 1 && e.key.charCodeAt(0) > 127;
+				const isK = e.key === 'k' || (isNonLatin && !e.altKey && e.code === 'KeyK');
 				if ((e.metaKey === true || e.ctrlKey === true) && isK) {
 					dialog.open ? closeModal() : openModal();
 					e.preventDefault();
