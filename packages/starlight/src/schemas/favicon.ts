@@ -24,7 +24,7 @@ export const FaviconSchema = () =>
 			if (!isFaviconExt(ext)) {
 				ctx.issues.push({
 					code: 'custom',
-					message: 'favicon must be a .ico, .gif, .jpg, .png, or .svg file',
+					message: 'favicon must be a .ico, .gif, .jpeg, .jpg, .png, or .svg file',
 					input: favicon,
 				});
 
