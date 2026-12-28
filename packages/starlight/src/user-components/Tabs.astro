@@ -187,13 +187,16 @@ const { html, panels } = processPanels(panelHtml, tabInstanceCount);
 
 				// Handle keyboard input
 				tab.addEventListener('keydown', (e) => {
+					// Leave browser shortcuts such as Alt + Left Arrow alone.
+					if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
 					const index = this.tabs.indexOf(e.currentTarget as any);
 					// Work out which key the user is pressing and
 					// Calculate the new tab's index where appropriate
+					const isRtl = getComputedStyle(tablist).direction === 'rtl';
 					const nextIndex =
-						e.key === 'ArrowLeft'
+						e.key === (isRtl ? 'ArrowRight' : 'ArrowLeft')
 							? index - 1
-							: e.key === 'ArrowRight'
+							: e.key === (isRtl ? 'ArrowLeft' : 'ArrowRight')
 								? index + 1
 								: e.key === 'Home'
 									? 0
