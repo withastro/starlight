@@ -2,4 +2,4 @@
 '@astrojs/starlight': patch
 ---
 
-Fixes the page staying unclickable in Firefox after widening the window while the mobile menu is open.
+Fixes page content remaining non-interactive in Firefox after resizing to a desktop viewport while the mobile menu is open.
