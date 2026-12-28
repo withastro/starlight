@@ -18,7 +18,7 @@
   "page.lastUpdated": "最後更新於：",
   "page.previousLink": "前一則",
   "page.nextLink": "下一則",
-  "page.draft": "This content is a draft and will not be included in production builds.",
+  "page.draft": "此內容為草稿，不會包含在正式版本中。",
   "404.text": "找不到頁面。請檢查網址或改用搜尋功能。",
   "aside.note": "注意",
   "aside.tip": "提示",
@@ -28,6 +28,6 @@
   "expressiveCode.copyButtonTooltip": "複製到剪貼簿",
   "expressiveCode.copyButtonCopied": "複製成功！",
   "fileTree.directory": "目錄",
-  "builtWithStarlight.label": "Built with Starlight",
-  "heading.anchorLabel": "Section titled “{{title}}”"
+  "builtWithStarlight.label": "使用 Starlight 建置",
+  "heading.anchorLabel": "標題為「{{title}}」的章節"
 }

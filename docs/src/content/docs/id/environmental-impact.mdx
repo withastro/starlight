@@ -1,16 +1,16 @@
 ---
 title: Dokumentasi yang ramah lingkungan
-description: Pelajari bagaimana Starlight bisa membantu Anda membangun website dokumentasi yang lebih ramah lingkungan dan mengurangi jejak karbon Anda.
+description: Pelajari bagaimana Starlight bisa membantu Anda membangun situs web dokumentasi yang lebih ramah lingkungan dan mengurangi jejak karbon Anda.
 ---
 
-Estimasi dampak dari industri web terhadap iklim berkisar antara [2%][sf] hingga [4% dari emisi karbon global][bbc], kira-kira setara dengan emisi industri penerbangan. Ada banyak faktor kompleks dalam menghitung dampak ekologis sebuah website, namun panduan ini mencakup beberapa tips untuk mengurangi jejak lingkungan dari website dokumentasi Anda.
+Estimasi dampak dari industri web terhadap iklim berkisar antara [2%][sf] hingga [4% dari emisi karbon global][bbc], kira-kira setara dengan emisi industri penerbangan. Ada banyak faktor kompleks dalam menghitung dampak ekologis sebuah situs web, namun panduan ini mencakup beberapa tips untuk mengurangi jejak lingkungan dari situs web dokumentasi Anda.
 
-Berita baiknya adalah, memilih Starlight adalah awal yang baik. Menurut Website Carbon Calculator, website ini [lebih bersih daripada 98% website-website yang telah diuji][sl-carbon], menghasilkan 0,01g CO₂ per kunjungan halaman.
+Berita baiknya adalah, memilih Starlight adalah awal yang baik. Menurut Website Carbon Calculator, situs web ini [lebih bersih daripada 98% situs web yang telah diuji][sl-carbon], menghasilkan 0,01g CO₂ per kunjungan halaman.
 
 ## Berat halaman
 
 Semakin banyak data yang ditransfer oleh sebuah halaman web, semakin banyak sumber daya energi yang diperlukan.
-Pada bulan April 2023, nilai median dari banyaknya data yang harus di-_download_ user ketika mengakses sebuah halaman website adalah lebih dari 2.000 KB berdasarkan [data dari HTTP Archive][http].
+Pada bulan April 2023, nilai median dari banyaknya data yang harus diunduh pengguna ketika mengakses sebuah halaman situs web adalah lebih dari 2.000 KB berdasarkan [data dari HTTP Archive][http].
 
 Starlight membangun halaman-halaman yang seringan mungkin. Sebagai contoh, pada kunjungan pertama, pengguna hanya perlu mengunduh kurang dari 50 KB data yang telah dikompresi — hanya 2,5% dari nilai median HTTP Archive. Dengan strategi caching yang baik, kunjungan selanjutnya dapat mengunduh hanya sekitar 10 KB.
 
@@ -21,7 +21,7 @@ Starlight menggunakan [dukungan aset yang dioptimalkan][assets] dari Astro untuk
 
 ### Komponen UI
 
-Komponen yang dibangun dengan _UI frameworks_ seperti React atau Vue dapat dengan mudah menambahkan banyak JavaScript ke halaman.
+Komponen yang dibangun dengan kerangka UI seperti React atau Vue dapat dengan mudah menambahkan banyak JavaScript ke halaman.
 Karena Starlight dibangun di atas Astro, komponen seperti ini secara default **tidak memuat JavaScript di sisi klien** berkat [Astro Islands][islands].
 
 ### Caching
@@ -37,7 +37,7 @@ Direktori ini berisi CSS, JavaScript, dan aset lainnya yang dapat di-cache secar
 Cache-Control: public, max-age=604800, immutable
 ```
 
-Cara mengonfigurasi caching tergantung pada penyedia hosting website Anda. Misalnya, Vercel menerapkan strategi caching ini untuk Anda tanpa ada konfigurasi yang diperlukan, sementara Anda dapat mengatur [header kustom untuk Netlify][ntl-headers] dengan menambahkan file `public/_headers` ke proyek Anda:
+Cara mengonfigurasi caching tergantung pada penyedia hosting situs web Anda. Misalnya, Vercel menerapkan strategi caching ini untuk Anda tanpa ada konfigurasi yang diperlukan, sementara Anda dapat mengatur [header kustom untuk Netlify][ntl-headers] dengan menambahkan file `public/_headers` ke proyek Anda:
 
 ```
 /_astro/*
@@ -73,31 +73,31 @@ Dibandingkan dengan merender gambar JPEG dengan ukuran yang sama, [pemrosesan Ja
 
 ## Hosting
 
-Di mana sebuah website di-_hosting_ dapat memiliki dampak besar terhadap seberapa ramah lingkungan website dokumentasi Anda.
+Di mana sebuah situs web di-_hosting_ dapat memiliki dampak besar terhadap seberapa ramah lingkungan situs web dokumentasi Anda.
 Pusat data dan rumah server dapat memiliki dampak ekologis yang besar, termasuk konsumsi listrik yang tinggi dan penggunaan air yang intensif.
 
-Memilih penyedia hosting yang menggunakan energi terbarukan berarti emisi karbon yang lebih rendah untuk website Anda. [Green Web Directory][gwb] adalah salah satu alat yang dapat membantu Anda menemukan perusahaan hosting yang ramah lingkungan.
+Memilih penyedia hosting yang menggunakan energi terbarukan berarti emisi karbon yang lebih rendah untuk situs web Anda. [Green Web Directory][gwb] adalah salah satu alat yang dapat membantu Anda menemukan perusahaan hosting yang ramah lingkungan.
 
 [gwb]: https://www.thegreenwebfoundation.org/directory/
 
 ## Perbandingan
 
-Tertarik bagaimana perbandingannya dengan _framework_ dokumentasi lainnya? Tes ini dengan [Website Carbon Calculator][wcc] membandingkan halaman-halaman serupa yang dibangun dengan _tool_ yang berbeda.
+Tertarik bagaimana perbandingannya dengan kerangka dokumentasi lainnya? Uji ini dengan [Website Carbon Calculator][wcc] membandingkan halaman serupa yang dibangun dengan alat yang berbeda.
 
 import CarbonComparison from '../../../components/carbon-comparison.astro';
 
 <CarbonComparison
 	labels={{
-		framework: 'Framework',
+		framework: 'Kerangka',
 		co2: 'CO₂ per kunjungan halaman',
 		rating: 'Peringkat',
 		note: 'Data dikumpulkan pada {{date}}. Klik link untuk melihat angka terkini.',
 	}}
 />
 
-## Sumber Tambahan
+## Sumber daya lainnya
 
-### Tools
+### Alat
 
 - [Website Carbon Calculator][wcc]
 - [GreenFrame](https://greenframe.io/)
@@ -106,10 +106,10 @@ import CarbonComparison from '../../../components/carbon-comparison.astro';
 
 ### Artikel dan presentasi
 
-- [“Building a greener web”](https://youtu.be/EfPoOt7T5lg), talk by Michelle Barker
-- [“Sustainable Web Development Strategies Within An Organization”](https://www.smashingmagazine.com/2022/10/sustainable-web-development-strategies-organization/), article by Michelle Barker
-- [“A sustainable web for everyone”](https://2021.stateofthebrowser.com/speakers/tom-greenwood/), talk by Tom Greenwood
-- [“How Web Content Can Affect Power Usage”](https://webkit.org/blog/8970/how-web-content-can-affect-power-usage/), article by Benjamin Poulain and Simon Fraser
+- [“Building a greener web”](https://youtu.be/EfPoOt7T5lg), pembicaraan oleh Michelle Barker
+- [“Sustainable Web Development Strategies Within An Organization”](https://www.smashingmagazine.com/2022/10/sustainable-web-development-strategies-organization/), artikel oleh Michelle Barker
+- [“A sustainable web for everyone”](https://2021.stateofthebrowser.com/speakers/tom-greenwood/), pembicaraan oleh Tom Greenwood
+- [“How Web Content Can Affect Power Usage”](https://webkit.org/blog/8970/how-web-content-can-affect-power-usage/), artikel oleh Benjamin Poulain dan Simon Fraser
 
 [sf]: https://www.sciencefocus.com/science/what-is-the-carbon-footprint-of-the-internet/
 [bbc]: https://www.bbc.com/future/article/20200305-why-your-internet-habits-are-not-as-clean-as-you-think
