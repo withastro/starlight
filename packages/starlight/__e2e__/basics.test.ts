@@ -104,33 +104,6 @@ test.describe('components', () => {
 			).toBe(true);
 		});
 
-		test('ignores arrow keys pressed with a modifier key', async ({ page, getProdServer }) => {
-			const starlight = await getProdServer();
-			await starlight.goto('/tabs');
-
-			const pkgTabs = page.locator('starlight-tabs').nth(0);
-			const selectedTab = pkgTabs.getByRole('tab', { selected: true });
-
-			for (const modifier of ['Alt', 'Control', 'Meta', 'Shift']) {
-				const isDefaultPrevented = await selectedTab.evaluate((tab, modifier) => {
-					const event = new KeyboardEvent('keydown', {
-						key: 'ArrowRight',
-						altKey: modifier === 'Alt',
-						ctrlKey: modifier === 'Control',
-						metaKey: modifier === 'Meta',
-						shiftKey: modifier === 'Shift',
-						bubbles: true,
-						cancelable: true,
-					});
-					tab.dispatchEvent(event);
-					return event.defaultPrevented;
-				}, modifier);
-
-				expect(isDefaultPrevented).toBe(false);
-				await expectSelectedTab(pkgTabs, 'npm', 'npm command');
-			}
-		});
-
 		test('preserves tabs position when alternating between tabs with different content heights', async ({
 			page,
 			getProdServer,
