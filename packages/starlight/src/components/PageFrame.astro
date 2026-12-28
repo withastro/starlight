@@ -27,8 +27,11 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 					resetPopoverAttribute();
 					desktopMediaQuery.addEventListener('change', () => resetPopoverAttribute());
 
-					// Update the menu state when the sidebar popover is toggled.
-					this.addEventListener('toggle', ({ newState }) => this.trapFocus(newState === 'open'));
+					// Update the menu state when the sidebar popover is toggled. This uses `beforetoggle` because
+					// Firefox doesn't fire `toggle` when removing the `popover` attribute closes the menu.
+					this.addEventListener('beforetoggle', ({ newState }) =>
+						this.trapFocus(newState === 'open')
+					);
 				}
 				/** Trap keyboard focus inside the header and menu when the menu is expanded. */
 				trapFocus(shouldTrap: boolean) {
