@@ -39,12 +39,13 @@ export function processFileTree(html: string, directoryLabel: string) {
 		const comment: Child[] = [];
 
 		// Extract text comment that follows the file name, e.g. `README.md This is a comment`
+		// Split only on the first whitespace to preserve any special spaces in the comment itself.
 		if (firstChild?.type === 'text') {
-			const [filename, ...fragments] = firstChild.value.split(' ');
-			firstChild.value = filename || '';
-			const textComment = fragments.join(' ').trim();
+			const [filename = ''] = firstChild.value.split(/\s/, 1);
+			const textComment = firstChild.value.slice(filename.length).trimStart();
+			firstChild.value = filename;
 			if (textComment.length > 0) {
-				comment.push(fragments.join(' '));
+				comment.push(textComment);
 			}
 		}
 

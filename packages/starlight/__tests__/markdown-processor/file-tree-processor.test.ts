@@ -78,6 +78,34 @@ describe('processor', () => {
 		);
 	});
 
+	test.each([
+		['a new line', '\n'],
+		['a tab', '\t'],
+	])('processes comments separated from the file name by %s', (_, separator) => {
+		const html = processTestFileTree(`<ul><li>README.md${separator}this is a comment</li></ul>`);
+
+		expect(extractFileTree(html)).toContain(
+			'README.md</span> <span class="comment">this is a comment</span>'
+		);
+		expectHtmlToIncludeIcon(html, Icons['seti:info']);
+	});
+
+	test('processes directory with a comment starting on a new line', () => {
+		const html = processTestFileTree(`<ul><li>directory/\nthis is a comment</li></ul>`);
+
+		expect(extractFileTree(html)).toContain('<li class="directory">');
+	});
+
+	test('preserves non-breaking spaces in comments', () => {
+		const html = processTestFileTree(
+			`<ul><li>Footer.astro «\u00a0Créé avec Starlight\u00a0»</li></ul>`
+		);
+
+		expect(extractFileTree(html)).toContain(
+			'<span class="comment">«\u00a0Créé avec Starlight\u00a0»</span>'
+		);
+	});
+
 	test('processes comment nodes', async () => {
 		const html = processTestFileTree(
 			`<ul><li>file this is an <strong>important</strong> comment</li></ul>`
