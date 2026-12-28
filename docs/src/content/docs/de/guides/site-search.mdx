@@ -48,7 +48,7 @@ Dieser Text wird von der Suche ausgeblendet.
 
 ### Algolia DocSearch
 
-Wenn du Zugang zum [Algolia DocSearch-Programm](https://docsearch.algolia.com/) hast und es anstelle von Pagefind verwenden möchtest, kannst du das offizielle DocSearch-Plugin von Starlight verwenden.
+Wenn du Zugang zum [DocSearch-Programm von Algolia](https://docsearch.algolia.com/) hast und es anstelle von Pagefind verwenden möchtest, kannst du das offizielle DocSearch-Plugin von Starlight verwenden.
 
 <Steps>
 
@@ -82,7 +82,7 @@ Wenn du Zugang zum [Algolia DocSearch-Programm](https://docsearch.algolia.com/) 
 
    </Tabs>
 
-2. Füge DocSearch zu deiner Starlight-Konfiguration [`plugins`](/de/reference/configuration/#plugins) in der Datei `astro.config.mjs` hinzu und gib deine `appId`, `apiKey` und `indexName` von Algolia an:
+2. Füge DocSearch zu deiner Starlight-Konfiguration [`plugins`](/de/reference/configuration/#plugins) in der Datei `astro.config.mjs` hinzu und gib deine `appId`, `apiKey` und `indices` von Algolia an:
 
    ```js ins={4,10-16}
    // astro.config.mjs
@@ -98,7 +98,7 @@ Wenn du Zugang zum [Algolia DocSearch-Programm](https://docsearch.algolia.com/) 
    				starlightDocSearch({
    					appId: 'DEINE_APP_ID',
    					apiKey: 'DEIN_SUCH_API_SCHLÜSSEL',
-   					indexName: 'DEIN_INDEX_NAME',
+   					indices: ['DEIN_INDEX_NAME'],
    				}),
    			],
    		}),
@@ -110,18 +110,19 @@ Wenn du Zugang zum [Algolia DocSearch-Programm](https://docsearch.algolia.com/) 
 
 Mit dieser aktualisierten Konfiguration öffnet die Suchleiste deiner Website nun ein Algolia-Modal anstelle des Standardmodals.
 
-#### DocSearch Konfiguration
+#### DocSearch-Konfiguration
 
-Das Starlight DocSearch Plugin unterstützt die Anpassung der DocSearch Komponente mit den folgenden Optionen, die in der Konfiguration des Erweiterungsmoduls angegeben werden:
+Das DocSearch-Plugin von Starlight unterstützt die Anpassung der DocSearch-Komponente mit den folgenden Optionen, die in der Konfiguration des Erweiterungsmoduls angegeben werden:
 
-- `maxResultsPerGroup`: Begrenzt die Anzahl der Ergebnisse, die für jede Suchgruppe angezeigt werden. Der Standardwert ist `5`.
+- `indices`: Lege die Algolia-Indizes fest, die durchsucht werden sollen. Jeder Eintrag kann entweder ein Indexname oder ein Objekt mit einem `name` und einem optionalen `searchParameters`-Objekt sein, das die [Algolia-Suchparameter (EN)](https://www.algolia.com/doc/api-reference/search-api-parameters/) für diesen Index anpasst.
+- `maxResultsPerGroup`: Begrenze die Anzahl der Ergebnisse, die für jede Suchgruppe angezeigt werden. Der Standardwert ist `5`.
 - `disableUserPersonalization`: Verhindere, dass DocSearch die letzten Suchen und Favoriten eines Nutzers im lokalen Speicher speichert. Der Standardwert ist `false`.
-- `insights`: Aktiviere das Algolia Insights Plugin und sende Suchereignisse an deinen DocSearch-Index. Der Standardwert ist `false`.
-- `searchParameters`: Ein Objekt, das die [Algolia Search Parameters](https://www.algolia.com/doc/api-reference/search-api-parameters/) anpasst.
+- `insights`: Aktiviere das Insights-Plugin von Algolia und sende Suchereignisse an deinen DocSearch-Index. Der Standardwert ist `false`.
+- `askAi`: Aktiviere Ask AI mit der ID deines Agenten in [Algolia Agent Studio (EN)](https://docsearch.algolia.com/docs/agent-studio/getting-started/). Unter [„Zusätzliche DocSearch-Optionen“](#zusätzliche-docsearch-optionen) erfährst du, wie du weitere Optionen für Ask AI anpasst.
 
 ##### Zusätzliche DocSearch-Optionen
 
-Eine separate Konfigurationsdatei ist erforderlich, um Funktionsoptionen wie `transformItems()` oder `resultsFooterComponent()` an die DocSearch-Komponente zu übergeben.
+Eine separate Konfigurationsdatei ist erforderlich, um weitere Optionen an die DocSearch-Komponente zu übergeben, darunter Funktionsoptionen wie `transformItems()` oder `resultsFooterComponent()`.
 
 <Steps>
 
@@ -133,7 +134,7 @@ Eine separate Konfigurationsdatei ist erforderlich, um Funktionsoptionen wie `tr
    export default {
    	appId: 'DEINE_APP_ID',
    	apiKey: 'DEIN_SUCH_API_SCHLÜSSEL',
-   	indexName: 'DEIN_INDEX_NAME',
+   	indices: ['DEIN_INDEX_NAME'],
    	getMissingResultsUrl({ query }) {
    		return `https://github.com/algolia/docsearch/issues/new?title=${encodeURIComponent(query)}`;
    	},
@@ -141,7 +142,7 @@ Eine separate Konfigurationsdatei ist erforderlich, um Funktionsoptionen wie `tr
    } satisfies DocSearchClientOptions;
    ```
 
-2. Übergib den Pfad zu deiner Konfigurationsdatei an das Starlight DocSearch Plugin in der Datei `astro.config.mjs`.
+2. Übergib den Pfad zu deiner Konfigurationsdatei an das DocSearch-Plugin von Starlight in der Datei `astro.config.mjs`.
 
    ```js {11-13}
    // astro.config.mjs
@@ -164,12 +165,14 @@ Eine separate Konfigurationsdatei ist erforderlich, um Funktionsoptionen wie `tr
 
 </Steps>
 
-Alle unterstützten Optionen findest du in der [DocSearch JavaScript Client API Referenz](https://docsearch.algolia.com/docs/api/).
+Alle unterstützten Optionen findest du in der [API-Referenz des DocSearch-JavaScript-Clients (EN)](https://docsearch.algolia.com/docs/packages/js/api-reference/).
 
 #### Die Benutzeroberfläche von DocSearch übersetzen
 
 DocSearch stellt standardmäßig nur englische Benutzeroberflächen-Strings zur Verfügung.
 Füge mithilfe des in Starlight integrierten [Internationalisierungs&shy;systems](/de/guides/i18n/#starlights-ui-übersetzen) Übersetzungen der Benutzeroberfläche des Modals für deine Sprache hinzu.
+
+import DocSearchUIStringsList from '~/components/docsearch-ui-strings-list.astro';
 
 <Steps>
 
@@ -193,41 +196,9 @@ Füge mithilfe des in Starlight integrierten [Internationalisierungs&shy;systems
 
 2. Füge Übersetzungen zu deinen JSON-Dateien in `src/content/i18n/` hinzu.
 
-   Hier sind die englischen Standardwerte, die von DocSearch verwendet werden:
+   <DocSearchUIStringsList title="Englische Standardwerte von DocSearch" />
 
-   ```json title="src/content/i18n/en.json"
-   {
-   	"docsearch.searchBox.resetButtonTitle": "Clear the query",
-   	"docsearch.searchBox.resetButtonAriaLabel": "Clear the query",
-   	"docsearch.searchBox.cancelButtonText": "Cancel",
-   	"docsearch.searchBox.cancelButtonAriaLabel": "Cancel",
-   	"docsearch.searchBox.searchInputLabel": "Search",
-
-   	"docsearch.startScreen.recentSearchesTitle": "Recent",
-   	"docsearch.startScreen.noRecentSearchesText": "No recent searches",
-   	"docsearch.startScreen.saveRecentSearchButtonTitle": "Save this search",
-   	"docsearch.startScreen.removeRecentSearchButtonTitle": "Remove this search from history",
-   	"docsearch.startScreen.favoriteSearchesTitle": "Favorite",
-   	"docsearch.startScreen.removeFavoriteSearchButtonTitle": "Remove this search from favorites",
-
-   	"docsearch.errorScreen.titleText": "Unable to fetch results",
-   	"docsearch.errorScreen.helpText": "You might want to check your network connection.",
-
-   	"docsearch.footer.selectText": "to select",
-   	"docsearch.footer.selectKeyAriaLabel": "Enter key",
-   	"docsearch.footer.navigateText": "to navigate",
-   	"docsearch.footer.navigateUpKeyAriaLabel": "Arrow up",
-   	"docsearch.footer.navigateDownKeyAriaLabel": "Arrow down",
-   	"docsearch.footer.closeText": "to close",
-   	"docsearch.footer.closeKeyAriaLabel": "Escape key",
-   	"docsearch.footer.searchByText": "Search by",
-
-   	"docsearch.noResultsScreen.noResultsText": "No results for",
-   	"docsearch.noResultsScreen.suggestedQueryText": "Try searching for",
-   	"docsearch.noResultsScreen.reportMissingResultsText": "Believe this query should return results?",
-   	"docsearch.noResultsScreen.reportMissingResultsLinkText": "Let us know."
-   }
-   ```
+   Wenn Ask AI aktiviert ist, zeigt der Platzhalter im DocSearch-Modal `Search docs or ask AI a question` anstelle von Starlights [UI-String `search.label`](/de/guides/i18n/#starlights-ui-übersetzen) an. Übersetze ihn mit dem UI-String `docsearch.searchBox.placeholderText`.
 
 </Steps>
 
@@ -239,4 +210,4 @@ Füge mithilfe des in Starlight integrierten [Internationalisierungs&shy;systems
 
 Das Community-Plugin [Starlight DocSearch Typesense](https://starlight-docsearch.typesense.org/) bietet eine Open-Source- und selbst hostbare Alternative, die die [DocSearch](https://github.com/typesense/typesense-docsearch.js)-Schnittstelle mit einem [Typesense](https://typesense.org/)-Backend integriert.
 
-Lies die Anleitung [„Erste Schritte“](https://starlight-docsearch.typesense.org/getting-started/) in der Starlight DocSearch Typesense-Dokumentation, um zu erfahren, wie du es in deinem Projekt verwenden kannst.
+Lies die Anleitung [„Erste Schritte“ (EN)](https://starlight-docsearch.typesense.org/getting-started/) in der Dokumentation von Starlight DocSearch Typesense, um zu erfahren, wie du es in deinem Projekt verwenden kannst.
