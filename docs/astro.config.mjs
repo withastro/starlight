@@ -194,7 +194,7 @@ export default defineConfig({
 			],
 			expressiveCode: { shiki: { langs: [markdocGrammar] } },
 			plugins: [
-				lunaria({ route: false }),
+				lunaria({ route: process.env.NODE_ENV === 'development' ? '/lunaria' : false }),
 				...(process.env.CHECK_LINKS
 					? [
 							starlightLinksValidator({
