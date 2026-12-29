@@ -28,6 +28,7 @@ export default defineVitestConfig(
 						label: 'Astro',
 						link: 'https://astro.build/',
 					},
+					{ label: 'llms.txt', link: '/llms.txt' },
 				],
 			},
 			// A group linking to all pages in the reference directory.

@@ -10,6 +10,7 @@ import type {
 	SidebarItem,
 	SidebarLinkItem,
 } from '../schemas/sidebar';
+import { pathWithBase } from './base';
 import { getCollectionPathFromRoot } from './collection';
 import { createPathFormatter } from './createPathFormatter';
 import { formatPath } from './format-path';
@@ -17,10 +18,12 @@ import { BuiltInDefaultLocale, pickLang } from './i18n';
 import {
 	ensureLeadingSlash,
 	ensureTrailingSlash,
+	hasNonHtmlExtension,
 	stripExtension,
 	stripLeadingAndTrailingSlashes,
+	stripLeadingSlash,
 } from './path';
-import { getLocaleRoutes, getRouteById } from './routing';
+import { getLocaleRoutes, getRouteById, getRouteBySlugParam } from './routing';
 import type {
 	SidebarGroup,
 	SidebarLink,
@@ -129,12 +132,34 @@ function linkFromSidebarLinkItem(item: SidebarLinkItem, locale: string | undefin
 		if (locale) href = '/' + locale + href;
 	}
 	const label = pickLang(item.translations, localeToLang(locale)) || item.label;
-	return makeSidebarLink({
+	const options = {
 		href,
 		label,
 		badge: getSidebarBadge(item.badge, locale, label),
 		attrs: item.attrs,
-	});
+	};
+	// Files are served as is, so page URL formatting must not be applied to them.
+	return isFileLink(href)
+		? makeLink({ ...options, href: pathWithBase(href) })
+		: makeSidebarLink(options);
+}
+
+/** Check if a manual link points to a file, e.g. `/llms.txt`, instead of a page. */
+function isFileLink(href: string): boolean {
+	if (hasProtocol(href)) return false;
+	const pathname = href.replace(/[?#].*$/, '');
+	// The slug of a page can also look like a file name, e.g. `/guides/node.js`.
+	return hasNonHtmlExtension(pathname) && !isDocsPage(pathname);
+}
+
+/** Check if a pathname, which may be percent-encoded, is the path of a page in the docs collection. */
+function isDocsPage(pathname: string): boolean {
+	try {
+		pathname = decodeURIComponent(pathname);
+	} catch {
+		// Not a valid encoded path, e.g. `/100%.pdf`, so use it as is.
+	}
+	return getRouteBySlugParam(stripLeadingSlash(pathname).normalize()) !== undefined;
 }
 
 /** Create a link entry from an automatic internal link item in user config. */

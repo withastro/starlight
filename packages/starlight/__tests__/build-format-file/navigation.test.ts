@@ -1,5 +1,5 @@
 import { describe, expect, test, vi } from 'vitest';
-import { getSidebar } from '../../src/utils/navigation';
+import { getPrevNextLinks, getSidebar } from '../../src/utils/navigation';
 
 vi.mock('astro:content', async () =>
 	(await import('../test-utils')).mockedAstroContent({
@@ -71,6 +71,14 @@ describe('getSidebar with build.format = "file"', () => {
 			        "label": "Astro",
 			        "type": "link",
 			      },
+			      {
+			        "attrs": {},
+			        "badge": undefined,
+			        "href": "/llms.txt",
+			        "isCurrent": false,
+			        "label": "llms.txt",
+			        "type": "link",
+			      },
 			    ],
 			    "label": "Start Here",
 			    "type": "group",
@@ -129,5 +137,10 @@ describe('getSidebar with build.format = "file"', () => {
 			  },
 			]
 		`);
+	});
+
+	test('does not add a file extension to links to files in pagination', () => {
+		const sidebar = getSidebar('/reference/configuration.html', undefined);
+		expect(getPrevNextLinks(sidebar, true, {}).prev?.href).toBe('/llms.txt');
 	});
 });

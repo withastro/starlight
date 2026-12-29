@@ -51,6 +51,14 @@ export function ensureHtmlExtension(path: string) {
 	return ensureLeadingSlash(path);
 }
 
+/**
+ * Check if a path ends with a file extension other than `.html`, e.g. `/llms.txt`.
+ * Extensions must start with a letter so version numbers, e.g. `/v1.2`, are not matched.
+ */
+export function hasNonHtmlExtension(path: string) {
+	return /\.(?!html$)[a-z][a-z\d]*$/i.test(path);
+}
+
 /** Remove the extension from a path. */
 export function stripExtension(path: string) {
 	const periodIndex = path.lastIndexOf('.');
