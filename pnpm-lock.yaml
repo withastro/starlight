@@ -233,14 +233,14 @@ importers:
         specifier: workspace:*
         version: link:../packages/starlight
       '@lunariajs/astro':
-        specifier: https://pkg.pr.new/lunariajs/lunaria/@lunariajs/astro@a2b41fc78ffeab1a3511a2ceb67d99035d6ccbb2
-        version: https://pkg.pr.new/lunariajs/lunaria/@lunariajs/astro@a2b41fc78ffeab1a3511a2ceb67d99035d6ccbb2(@lunariajs/core@https://pkg.pr.new/lunariajs/lunaria/@lunariajs/core@a2b41fc78ffeab1a3511a2ceb67d99035d6ccbb2)(astro@7.4.4(@astrojs/markdown-remark@7.3.5(supports-color@10.2.2))(@types/node@24.12.4)(esbuild@0.28.0)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: https://pkg.pr.new/lunariajs/lunaria/@lunariajs/astro@866e646e774b7b257326d2105e803329a9cb287e
+        version: https://pkg.pr.new/lunariajs/lunaria/@lunariajs/astro@866e646e774b7b257326d2105e803329a9cb287e(@lunariajs/core@https://pkg.pr.new/lunariajs/lunaria/@lunariajs/core@866e646e774b7b257326d2105e803329a9cb287e)(astro@7.4.4(@astrojs/markdown-remark@7.3.5(supports-color@10.2.2))(@types/node@24.12.4)(esbuild@0.28.0)(jiti@2.7.0)(yaml@2.9.1))
       '@lunariajs/core':
-        specifier: https://pkg.pr.new/lunariajs/lunaria/@lunariajs/core@a2b41fc78ffeab1a3511a2ceb67d99035d6ccbb2
-        version: https://pkg.pr.new/lunariajs/lunaria/@lunariajs/core@a2b41fc78ffeab1a3511a2ceb67d99035d6ccbb2
+        specifier: https://pkg.pr.new/lunariajs/lunaria/@lunariajs/core@866e646e774b7b257326d2105e803329a9cb287e
+        version: https://pkg.pr.new/lunariajs/lunaria/@lunariajs/core@866e646e774b7b257326d2105e803329a9cb287e
       '@lunariajs/starlight':
-        specifier: https://pkg.pr.new/lunariajs/lunaria/@lunariajs/starlight@a2b41fc78ffeab1a3511a2ceb67d99035d6ccbb2
-        version: https://pkg.pr.new/lunariajs/lunaria/@lunariajs/starlight@a2b41fc78ffeab1a3511a2ceb67d99035d6ccbb2(@astrojs/starlight@packages+starlight)(@lunariajs/core@https://pkg.pr.new/lunariajs/lunaria/@lunariajs/core@a2b41fc78ffeab1a3511a2ceb67d99035d6ccbb2)
+        specifier: https://pkg.pr.new/lunariajs/lunaria/@lunariajs/starlight@866e646e774b7b257326d2105e803329a9cb287e
+        version: https://pkg.pr.new/lunariajs/lunaria/@lunariajs/starlight@866e646e774b7b257326d2105e803329a9cb287e(@astrojs/starlight@packages+starlight)(@lunariajs/core@https://pkg.pr.new/lunariajs/lunaria/@lunariajs/core@866e646e774b7b257326d2105e803329a9cb287e)
       '@types/culori':
         specifier: ^4.0.1
         version: 4.0.1
@@ -1314,22 +1314,22 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lunariajs/astro@https://pkg.pr.new/lunariajs/lunaria/@lunariajs/astro@a2b41fc78ffeab1a3511a2ceb67d99035d6ccbb2':
-    resolution: {integrity: sha512-+ClMW4tQUAWsi5U/ADADgC55Q9vVMa79AvVSSG3qyO5wehpeARx+0t5Pfxejg335lhE0KdxJCPcdtQgLRGiAIg==, tarball: https://pkg.pr.new/lunariajs/lunaria/@lunariajs/astro@a2b41fc78ffeab1a3511a2ceb67d99035d6ccbb2}
+  '@lunariajs/astro@https://pkg.pr.new/lunariajs/lunaria/@lunariajs/astro@866e646e774b7b257326d2105e803329a9cb287e':
+    resolution: {integrity: sha512-s3Q6TqxzYdc/aZw6C1x9bA87FQeivPylchJtXchxugMvlvvwCm7i4m16SNE46PGCJGJm9yvcsupgipt+c2xyuw==, tarball: https://pkg.pr.new/lunariajs/lunaria/@lunariajs/astro@866e646e774b7b257326d2105e803329a9cb287e}
     version: 0.0.0
     engines: {node: '>=22.12'}
     peerDependencies:
       '@lunariajs/core': workspace:^
       astro: ^7.0.0
 
-  '@lunariajs/core@https://pkg.pr.new/lunariajs/lunaria/@lunariajs/core@a2b41fc78ffeab1a3511a2ceb67d99035d6ccbb2':
-    resolution: {integrity: sha512-mHPrhnbhmx6ANlnwAaVc5a5zS1o3eTnMvqG5wNmLAtaHQZBARjxzwfG70yjyobDnm31XisKzrpMK7zsoOopRMA==, tarball: https://pkg.pr.new/lunariajs/lunaria/@lunariajs/core@a2b41fc78ffeab1a3511a2ceb67d99035d6ccbb2}
+  '@lunariajs/core@https://pkg.pr.new/lunariajs/lunaria/@lunariajs/core@866e646e774b7b257326d2105e803329a9cb287e':
+    resolution: {integrity: sha512-4q1mstxmAPK5cT6NgpqEWoHo4tk221ingMWrk9iaXTmDen9o4oGFl+m46ge601JJ5pNBCNH2Z41MPTXZ4pk1Fw==, tarball: https://pkg.pr.new/lunariajs/lunaria/@lunariajs/core@866e646e774b7b257326d2105e803329a9cb287e}
     version: 0.3.0
     engines: {node: '>=22.12'}
     hasBin: true
 
-  '@lunariajs/starlight@https://pkg.pr.new/lunariajs/lunaria/@lunariajs/starlight@a2b41fc78ffeab1a3511a2ceb67d99035d6ccbb2':
-    resolution: {integrity: sha512-e/0fzO2Sx8TFhDZMIwB2mgxwTPLkNEW3C0kCDCpdDulXzFxuCe/ImcWhMuzeIkUblViBZMSfbZ3i5E2wh9IuWQ==, tarball: https://pkg.pr.new/lunariajs/lunaria/@lunariajs/starlight@a2b41fc78ffeab1a3511a2ceb67d99035d6ccbb2}
+  '@lunariajs/starlight@https://pkg.pr.new/lunariajs/lunaria/@lunariajs/starlight@866e646e774b7b257326d2105e803329a9cb287e':
+    resolution: {integrity: sha512-UPGXzib8uHUhRPGGsPJ7AcYmIlH9lV2OhGhK3Tm5ytox6IjmA358vnluGzYmK/jDKnXBi4rLgbFSEonS0izdhg==, tarball: https://pkg.pr.new/lunariajs/lunaria/@lunariajs/starlight@866e646e774b7b257326d2105e803329a9cb287e}
     version: 0.1.1
     engines: {node: '>=22.12'}
     peerDependencies:
@@ -5309,12 +5309,12 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.1
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lunariajs/astro@https://pkg.pr.new/lunariajs/lunaria/@lunariajs/astro@a2b41fc78ffeab1a3511a2ceb67d99035d6ccbb2(@lunariajs/core@https://pkg.pr.new/lunariajs/lunaria/@lunariajs/core@a2b41fc78ffeab1a3511a2ceb67d99035d6ccbb2)(astro@7.4.4(@astrojs/markdown-remark@7.3.5(supports-color@10.2.2))(@types/node@24.12.4)(esbuild@0.28.0)(jiti@2.7.0)(yaml@2.9.1))':
+  '@lunariajs/astro@https://pkg.pr.new/lunariajs/lunaria/@lunariajs/astro@866e646e774b7b257326d2105e803329a9cb287e(@lunariajs/core@https://pkg.pr.new/lunariajs/lunaria/@lunariajs/core@866e646e774b7b257326d2105e803329a9cb287e)(astro@7.4.4(@astrojs/markdown-remark@7.3.5(supports-color@10.2.2))(@types/node@24.12.4)(esbuild@0.28.0)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
-      '@lunariajs/core': https://pkg.pr.new/lunariajs/lunaria/@lunariajs/core@a2b41fc78ffeab1a3511a2ceb67d99035d6ccbb2
+      '@lunariajs/core': https://pkg.pr.new/lunariajs/lunaria/@lunariajs/core@866e646e774b7b257326d2105e803329a9cb287e
       astro: 7.4.4(@astrojs/markdown-remark@7.3.5(supports-color@10.2.2))(@types/node@24.12.4)(esbuild@0.28.0)(jiti@2.7.0)(yaml@2.9.1)
 
-  '@lunariajs/core@https://pkg.pr.new/lunariajs/lunaria/@lunariajs/core@a2b41fc78ffeab1a3511a2ceb67d99035d6ccbb2':
+  '@lunariajs/core@https://pkg.pr.new/lunariajs/lunaria/@lunariajs/core@866e646e774b7b257326d2105e803329a9cb287e':
     dependencies:
       diff: 10.0.1
       jiti: 2.7.0
@@ -5323,10 +5323,10 @@ snapshots:
       yaml: 2.9.1
       zod: 4.6.7
 
-  '@lunariajs/starlight@https://pkg.pr.new/lunariajs/lunaria/@lunariajs/starlight@a2b41fc78ffeab1a3511a2ceb67d99035d6ccbb2(@astrojs/starlight@packages+starlight)(@lunariajs/core@https://pkg.pr.new/lunariajs/lunaria/@lunariajs/core@a2b41fc78ffeab1a3511a2ceb67d99035d6ccbb2)':
+  '@lunariajs/starlight@https://pkg.pr.new/lunariajs/lunaria/@lunariajs/starlight@866e646e774b7b257326d2105e803329a9cb287e(@astrojs/starlight@packages+starlight)(@lunariajs/core@https://pkg.pr.new/lunariajs/lunaria/@lunariajs/core@866e646e774b7b257326d2105e803329a9cb287e)':
     dependencies:
       '@astrojs/starlight': link:packages/starlight
-      '@lunariajs/core': https://pkg.pr.new/lunariajs/lunaria/@lunariajs/core@a2b41fc78ffeab1a3511a2ceb67d99035d6ccbb2
+      '@lunariajs/core': https://pkg.pr.new/lunariajs/lunaria/@lunariajs/core@866e646e774b7b257326d2105e803329a9cb287e
 
   '@manypkg/find-root@3.1.0':
     dependencies:
