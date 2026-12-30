@@ -1,5 +1,5 @@
 import { glob, type Loader, type LoaderContext } from 'astro/loaders';
-import { getCollectionPathFromRoot, type StarlightCollection } from './utils/collection';
+import { getCollectionUrl, type StarlightCollection } from './utils/collection';
 
 // https://github.com/withastro/astro/blob/main/packages/astro/src/core/constants.ts#L87
 // https://github.com/withastro/astro/blob/main/packages/integrations/mdx/src/index.ts#L59
@@ -53,7 +53,7 @@ function createGlobLoadFn(
 		}
 
 		const options: GlobOptions = {
-			base: getCollectionPathFromRoot(collection, context.config),
+			base: getCollectionUrl(collection, context.config.srcDir),
 			pattern: `**/[^_]*.{${extensions.join(',')}}`,
 		};
 		if (generateId) options.generateId = generateId;
