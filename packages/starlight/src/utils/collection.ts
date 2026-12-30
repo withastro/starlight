@@ -26,12 +26,12 @@ export function getCollectionPathFromRoot(
 	collection: StarlightCollection,
 	{ root, srcDir }: { root: URL | string; srcDir: URL | string }
 ) {
-	return (
+	return decodeURIComponent(
 		(typeof srcDir === 'string' ? srcDir : srcDir.pathname).replace(
 			typeof root === 'string' ? root : root.pathname,
 			''
 		) +
-		'content/' +
-		collection
+			'content/' +
+			collection
 	);
 }
