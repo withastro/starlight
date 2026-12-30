@@ -1,5 +1,6 @@
+import { pathToFileURL } from 'node:url';
 import { expect, test, vi } from 'vitest';
-import { glob, type LoaderContext } from 'astro/loaders';
+import { glob } from 'astro/loaders';
 import { docsLoader } from '../../src/loaders';
 import { getCollectionPathFromRoot } from '../../src/utils/collection';
 
@@ -8,10 +9,11 @@ vi.mock('astro/loaders', () => ({
 }));
 
 test.each(['my docs', '文档', 'docs#1', 'docs%20'])(
-	'resolves collection paths in %s',
+	"returns decoded collection paths for `srcDir` '%s'",
 	(directory) => {
-		const root = new URL('file:///project/');
-		const srcDir = new URL(encodeURIComponent(directory) + '/', root);
+		const root = pathToFileURL('/project/');
+		const srcDir = pathToFileURL(`/project/${directory}/`);
+
 		for (const config of [
 			{ root, srcDir },
 			{ root: root.href, srcDir: srcDir.href },
@@ -22,14 +24,13 @@ test.each(['my docs', '文档', 'docs#1', 'docs%20'])(
 	}
 );
 
-test('keeps reserved URL characters intact when loading docs', async () => {
-	const root = new URL('file:///project/');
-	const srcDir = new URL('docs%231/', root);
-	await docsLoader().load({
-		config: { root, srcDir, integrations: [] },
-	} as unknown as LoaderContext);
-	const options = vi.mocked(glob).mock.calls.at(-1)![0];
-	expect(new URL(options.base!, root).href.replace(/\/$/, '')).toBe(
-		'file:///project/docs%231/content/docs'
+test('passes an encoded collection URL to the glob loader', async () => {
+	const srcDir = new URL('file:///project/docs%231/');
+
+	// @ts-expect-error - we only provide the config used by the loader in this test.
+	await docsLoader().load({ config: { srcDir, integrations: [] } });
+
+	expect(glob).toHaveBeenCalledWith(
+		expect.objectContaining({ base: new URL('file:///project/docs%231/content/docs/') })
 	);
 });
