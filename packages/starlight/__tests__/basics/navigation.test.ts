@@ -117,6 +117,16 @@ describe('getSidebar', () => {
 		}
 	);
 
+	test.each(['/café/', '/caf%C3%A9/', '/a%2Fb/', '/a%252Fb/'])(
+		'marks the current page without double-encoding the sidebar link %s',
+		(link) => {
+			const pathname = new URL(link, 'https://example.com').pathname;
+			const sidebar = [SidebarItemSchema.parse({ label: 'Page', link })];
+			const [item] = getSidebarFromConfig(sidebar, pathname, undefined);
+			expect(item).toMatchObject({ href: link, isCurrent: true });
+		}
+	);
+
 	test('ignore trailing slashes when marking current path with isCurrent', () => {
 		const pathWithTrailingSlash = '/environmental-impact/';
 		const items = flattenSidebar(getSidebar(pathWithTrailingSlash, undefined));

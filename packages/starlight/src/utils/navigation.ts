@@ -442,7 +442,9 @@ function getSidebarCurrentEntry(sidebar: SidebarEntry[], pathname: string): Side
 	if (!entriesByPath) {
 		entriesByPath = new Map();
 		for (const entry of flattenSidebar(sidebar)) {
-			const path = neverPathFormatter(encodeURI(entry.href));
+			// Keep existing percent escapes when encoding a sidebar link for comparison with URL.pathname.
+			const href = encodeURI(entry.href).replace(/%25(?=[\da-f]{2})/gi, '%');
+			const path = neverPathFormatter(href);
 			if (!entriesByPath.has(path)) entriesByPath.set(path, entry);
 		}
 		sidebarEntriesByPath.set(sidebar, entriesByPath);
