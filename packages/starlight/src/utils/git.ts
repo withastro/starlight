@@ -17,10 +17,14 @@ export const makeAPI = (directory: string): GitAPI => {
 };
 
 export function getNewestCommitDate(file: string): Date {
-	const result = spawnSync('git', ['log', '--format=%ct', '--max-count=1', basename(file)], {
-		cwd: dirname(file),
-		encoding: 'utf-8',
-	});
+	const result = spawnSync(
+		'git',
+		['log', '--format=%ct', '--max-count=1', '--', `:(literal)${basename(file)}`],
+		{
+			cwd: dirname(file),
+			encoding: 'utf-8',
+		}
+	);
 
 	if (result.error) {
 		throw new Error(`Failed to retrieve the git history for file "${file}"`);
@@ -70,7 +74,7 @@ export function getAllNewestCommitDate(rootPath: string, docsPath: string): [str
 			// of quoting and escaping them, e.g. `café.md` instead of `"caf\303\251.md"`.
 			'-z',
 			'--',
-			docsPath,
+			`:(literal)${docsPath}`,
 		],
 		{
 			cwd: repoRoot,

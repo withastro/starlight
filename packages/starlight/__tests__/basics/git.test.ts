@@ -70,6 +70,28 @@ describe('getNewestCommitDate', () => {
 		expectCommitDateToEqual(getNewestCommitDate(getFilePath(file)), lastCommitDate);
 	});
 
+	test('returns the newest commit date for a file with a leading hyphen', () => {
+		const file = '-draft.md';
+		const commitDate = '2023-07-12';
+
+		writeFile(file, 'content');
+		commitAllChanges('add -draft.md', commitDate);
+
+		expectCommitDateToEqual(getNewestCommitDate(getFilePath(file)), commitDate);
+	});
+
+	test('does not treat glob characters in file names as pathspec patterns', () => {
+		const file = '[globbed].md';
+		const commitDate = '2023-08-14';
+
+		writeFile(file, 'content');
+		commitAllChanges('add [globbed].md', commitDate);
+		writeFile('g.md', 'content');
+		commitAllChanges('add g.md', '2023-08-15');
+
+		expectCommitDateToEqual(getNewestCommitDate(getFilePath(file)), commitDate);
+	});
+
 	test('throws when failing to retrieve the git history for a file', () => {
 		expect(() => getNewestCommitDate(getFilePath('../not-a-starlight-test-repo/test.md'))).toThrow(
 			/^Failed to retrieve the git history for file "[/\\:-\w ]+[/\\]test\.md"/
@@ -87,7 +109,7 @@ describe('getNewestCommitDate', () => {
 });
 
 describe('getAllNewestCommitDate', () => {
-	const { commitAllChanges, getRepoPath, getFilePath, writeFile } = makeTestRepo();
+	const { commitAllChanges, getRepoPath, getFilePath, writeFile, writeFileTree } = makeTestRepo();
 
 	test('returns the newest commit date', () => {
 		writeFile('added.md', 'content');
@@ -156,6 +178,18 @@ describe('getAllNewestCommitDate', () => {
 			const latestDate = api.getNewestCommitDate(file);
 			expectCommitDateToEqual(latestDate, expectedDate);
 		}
+	});
+
+	test('does not treat glob characters in directory names as pathspec patterns', () => {
+		writeFileTree({ '[docs]': { 'page.md': 'content' } });
+		commitAllChanges('add [docs]/page.md', '2018-04-01');
+		writeFile('d', 'content');
+		commitAllChanges('add d', '2018-04-02');
+
+		const latestDates = new Map(getAllNewestCommitDate(getRepoPath(), getFilePath('[docs]')));
+
+		expect(latestDates.has('[docs]/page.md')).toBe(true);
+		expect(latestDates.has('d')).toBe(false);
 	});
 
 	test('returns the newest commit date from inlined API regardless of the Unicode normalization form', () => {
