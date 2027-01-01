@@ -33,6 +33,12 @@ export function processFileTree(html: string, directoryLabel: string) {
 		// Skip over non-list items.
 		if (node.tagName !== 'li') return CONTINUE;
 
+		// Markdown wraps the content of list items in a paragraph when a list contains blank lines.
+		const [firstNode] = node.children;
+		if (firstNode?.type === 'element' && firstNode.tagName === 'p') {
+			node.children.splice(0, 1, ...firstNode.children);
+		}
+
 		const [firstChild, ...otherChildren] = node.children;
 
 		// Keep track of comments associated with the current file or directory.

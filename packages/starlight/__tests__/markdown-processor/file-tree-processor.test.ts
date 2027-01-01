@@ -141,6 +141,30 @@ describe('processor', () => {
 		expect(extractFileTree(html)).toContain('<li class="file empty">');
 	});
 
+	test('processes lists containing blank lines like lists without them', () => {
+		const looseHtml = processTestFileTree(`<ul>
+<li>
+<p>README.md this is a <strong>comment</strong></p>
+</li>
+<li>
+<p><strong>src/</strong></p>
+<ul>
+<li>index.ts</li>
+</ul>
+</li>
+</ul>`);
+		const tightHtml = processTestFileTree(`<ul>
+<li>README.md this is a <strong>comment</strong></li>
+<li><strong>src/</strong>
+<ul>
+<li>index.ts</li>
+</ul>
+</li>
+</ul>`);
+
+		expect(looseHtml).toBe(tightHtml);
+	});
+
 	test('identifies highlighted with a strong tag', () => {
 		const html = processTestFileTree(`<ul><li><strong>file</strong></li></ul>`);
 
