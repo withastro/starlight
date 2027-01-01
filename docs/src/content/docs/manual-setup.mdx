@@ -84,12 +84,14 @@ This is useful if you have an existing Astro project and are unable to make any 
 
 Starlight is now configured and it’s time to add some content!
 
-Create a `src/content/docs/` directory and start by adding an `index.md` file.
-This will be the homepage of your new site:
+To use Starlight for your homepage, create `src/content/docs/index.md`.
+If you already have a homepage you want to keep, [use Starlight at a subpath](#use-starlight-at-a-subpath) instead.
+For example, create `src/content/docs/guides/index.md` to publish your docs at `/guides/`.
+
+Add the following content to your file:
 
 ```md
 ---
-# src/content/docs/index.md
 title: My docs
 description: Learn more about my project in this docs site built with Starlight.
 ---
