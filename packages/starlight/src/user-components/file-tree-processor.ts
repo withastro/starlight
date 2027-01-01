@@ -88,7 +88,8 @@ export function processFileTree(html: string, directoryLabel: string) {
 		const treeEntryChildren: Child[] = [
 			h('span', { class: isHighlighted ? 'highlight' : '' }, [
 				isPlaceholder ? null : icon,
-				firstChild,
+				// Isolate the name so that `.env` and `src/` keep their punctuation in place on RTL pages.
+				firstChild && h('bdi', [firstChild]),
 			]),
 		];
 
