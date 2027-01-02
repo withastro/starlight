@@ -15,6 +15,7 @@ export function getStaticPaths() {
 const entry = await getEntry('reviews', 'alice');
 if (!entry) throw new Error('Could not find Alice review entry.');
 
+// @ts-expect-error - `entry` has no generated types, see above.
 const { Content } = await render(entry);
 ---
 

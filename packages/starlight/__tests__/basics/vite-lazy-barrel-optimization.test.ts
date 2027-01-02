@@ -52,7 +52,10 @@ async function getTransform(componentBarrelPath: string) {
 
 	return (
 		plugin as {
-			transform: { filter: { id: RegExp }; handler: (code: string, id: string) => unknown };
+			transform: {
+				filter: { id: RegExp };
+				handler: (code: string, id: string, options?: unknown) => unknown;
+			};
 		}
 	).transform;
 }
