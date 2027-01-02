@@ -64,6 +64,17 @@ describe('with `build.output: "directory"`', () => {
 		expect(localizedUrl(constructorUrl, undefined, 'ignore').href).toBe(constructorUrl.href);
 		expect(localizedUrl(toStringUrl, 'root', 'ignore').href).toBe(toStringUrl.href);
 	});
+
+	test('it preserves a root directory when changing from root locale', () => {
+		const url = new URL('https://example.com/root/overview/');
+		expect(localizedUrl(url, 'en', 'ignore').href).toBe('https://example.com/en/root/overview/');
+	});
+
+	test('it preserves a root directory when staying in root locale', () => {
+		const url = new URL('https://example.com/root/overview/');
+		expect(localizedUrl(url, undefined, 'ignore').href).toBe(url.href);
+		expect(localizedUrl(url, 'root', 'ignore').href).toBe(url.href);
+	});
 });
 
 describe('with `trailingSlash: "never"`', () => {

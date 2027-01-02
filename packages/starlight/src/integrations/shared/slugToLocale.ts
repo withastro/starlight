@@ -12,7 +12,9 @@ export function slugToLocale(
 ): string | undefined {
 	const localesConfig = config.locales ?? {};
 	const baseSegment = slug?.split('/')[0];
-	if (baseSegment && Object.hasOwn(localesConfig, baseSegment)) return baseSegment;
+	// `root` is the key of the root locale, not a directory, so `root/` is a regular directory.
+	if (baseSegment && baseSegment !== 'root' && Object.hasOwn(localesConfig, baseSegment))
+		return baseSegment;
 	if (!localesConfig.root) return config.defaultLocale.locale;
 	return undefined;
 }
