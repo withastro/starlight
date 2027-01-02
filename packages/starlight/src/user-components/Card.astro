@@ -53,6 +53,9 @@ const { icon, title } = Astro.props;
 			gap: 1rem;
 			align-items: center;
 		}
+		.title > span {
+			min-width: 0;
+		}
 		.card .icon {
 			border: 1px solid var(--sl-card-border);
 			background-color: var(--sl-card-bg);
@@ -63,6 +66,7 @@ const { icon, title } = Astro.props;
 		.card .body {
 			margin: 0;
 			font-size: clamp(var(--sl-text-sm), calc(0.5rem + 1vw), var(--sl-text-body));
+			overflow-wrap: break-word;
 		}
 	}
 </style>

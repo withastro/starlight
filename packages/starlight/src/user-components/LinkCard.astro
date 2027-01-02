@@ -29,6 +29,7 @@ const { title, description, ...attributes } = Astro.props;
 			padding: 1rem;
 			box-shadow: var(--sl-shadow-sm);
 			position: relative;
+			overflow-wrap: break-word;
 		}
 
 		a {
@@ -46,6 +47,7 @@ const { title, description, ...attributes } = Astro.props;
 		.stack {
 			flex-direction: column;
 			gap: 0.5rem;
+			min-width: 0;
 		}
 
 		.title {
