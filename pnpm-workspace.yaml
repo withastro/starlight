@@ -29,3 +29,8 @@ minimumReleaseAge: 4320
 minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
   - 'starlight-links-validator@0.27.2'
+
+# Only needed for the preview releases of Lunaria, to be removed later.
+# pnpm only allows URLs in direct dependencies, so `@lunariajs/starlight` uses the `@lunariajs/astro` of the project.
+overrides:
+  '@lunariajs/starlight>@lunariajs/astro': '-'

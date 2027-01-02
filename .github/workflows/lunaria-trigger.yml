@@ -1,9 +1,9 @@
 name: Lunaria Trigger
 
 on:
-  # Trigger the workflow every time a pull request is opened or synchronized at the target `main` branch
+  # Trigger the workflow every time a pull request is opened, reopened, edited or synchronized at the target `main` branch
   pull_request:
-    types: [opened, synchronize]
+    types: [opened, synchronize, reopened, edited]
     branches: [main]
     paths:
       - 'docs/**'

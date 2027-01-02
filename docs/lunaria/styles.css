@@ -1,49 +1,36 @@
 :root {
-	--theme-accent: hsl(234, 100%, 87%);
-	--theme-bg: hsl(223, 13%, 10%);
-	--theme-table-header: hsl(222, 13%, 16%);
-	--theme-table-hover: hsl(222, 13%, 16%);
-	--theme-text: hsl(228, 8%, 77%);
-	--theme-text-bright: hsl(0, 0%, 100%);
-	--overlay-blurple: hsla(255, 60%, 60%, 0.2);
+	--ln-color-bg-subtle: #f6f7f9;
+	--ln-color-surface-2: #eceef2;
+	--ln-color-border: #e1e4ec;
+	--ln-color-border-strong: #c1c3c8;
+	--ln-color-text: #17181c;
+	--ln-color-text-muted: #4d525e;
+	--ln-color-text-subtle: #666b78;
 
-	--ln-color-background: linear-gradient(215deg, var(--overlay-blurple), transparent 40%),
-		radial-gradient(var(--overlay-blurple), transparent 40%) no-repeat -60vw -40vh / 105vw 200vh,
-		radial-gradient(var(--overlay-blurple), transparent 65%) no-repeat 50% calc(100% + 20rem) /
-			60rem 30rem,
-		var(--theme-bg);
-	--ln-color-link: var(--theme-accent);
-	--ln-color-black: var(--theme-text);
-	--ln-color-done: var(--ln-color-blue);
-	--ln-color-outdated: #ea580c;
-	--ln-color-missing: var(--theme-text-bright);
-	--ln-color-table-background: var(--theme-table-header);
-	--ln-color-table-border: var(--theme-table-header);
-
-	color-scheme: dark;
+	--ln-color-accent: #3d50f5;
+	--ln-color-accent-low: #cfd3fc;
+	--ln-color-accent-high: #0f1a8a;
+	--ln-color-info: #0f1a8a;
+	--ln-color-info-low: #e7e9fd;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-	color: var(--theme-text-bright);
-}
+:root[data-theme='dark'] {
+	--ln-color-bg: #23262f;
+	--ln-color-bg-subtle: #17181c;
+	--ln-color-surface: #1e2028;
+	--ln-color-surface-2: #272a34;
+	--ln-color-border: #353841;
+	--ln-color-border-strong: #555a66;
+	--ln-color-border-input: #888b96;
+	--ln-color-text: #eceef2;
+	--ln-color-text-muted: #c0c2c7;
+	--ln-color-text-subtle: #9b9ea9;
 
-p a {
-	text-decoration: underline;
-}
-
-.create-button {
-	background-color: hsl(213deg 89% 64% / 20%);
-	border-radius: 0.5em;
-}
-
-sup {
-	display: flex;
-	justify-content: center;
+	--ln-color-accent: #8f9bff;
+	--ln-color-accent-low: #172050;
+	--ln-color-accent-high: #bdc4ff;
+	--ln-color-info: #bdc4ff;
+	--ln-color-info-low: #172050;
 }
 
 .sr-only {
@@ -60,18 +47,19 @@ sup {
 
 translation-freshness {
 	--freshness-color-bar-text: hsl(218, 35%, 14%);
-	--freshness-color-up-to-date: var(--ln-color-done);
+	--freshness-color-up-to-date: hsl(145, 50%, 63%);
 	--freshness-color-outdated-within: hsl(30, 100%, 75%);
-	--freshness-color-outdated-beyond: var(--ln-color-outdated);
-	--freshness-color-recent: hsl(265, 92%, 70%);
+	--freshness-color-outdated-beyond: hsl(21, 90%, 58%);
+	--freshness-color-recent: hsl(265, 92%, 78%);
 
-	display: block;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
 
 	form {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 1rem;
-		margin-bottom: 2rem;
 
 		p {
 			display: grid;
@@ -86,30 +74,16 @@ translation-freshness {
 		}
 
 		small {
-			color: var(--ln-color-black);
+			color: var(--ln-color-text-muted);
 			font-size: 0.875rem;
 		}
 
-		input {
-			background-color: var(--theme-table-header);
-			border: 1px solid var(--ln-color-black);
-			box-sizing: border-box;
-			color: var(--theme-text-bright);
-			padding: 0.5rem 0.75rem;
+		.ln-input {
 			width: 5rem;
 		}
 
 		button {
-			background-color: color-mix(in hsl, var(--theme-accent) 10%, transparent);
-			border: 1px solid currentColor;
-			color: var(--theme-accent);
-			font-size: 0.875rem;
 			justify-self: start;
-			padding: 0.75rem 1rem;
-
-			&:hover {
-				background-color: color-mix(in hsl, var(--theme-accent) 15%, transparent);
-			}
 		}
 	}
 
@@ -148,7 +122,7 @@ translation-freshness {
 		}
 
 		span[aria-hidden] {
-			border: 1px solid var(--ln-color-table-border);
+			border: 1px solid var(--ln-color-border);
 			box-sizing: border-box;
 			display: inline-block;
 			height: 1rem;
@@ -164,7 +138,7 @@ translation-freshness {
 	}
 
 	.freshness-chart-header {
-		color: var(--ln-color-black);
+		color: var(--ln-color-text-muted);
 		font-size: 0.875rem;
 		font-weight: bold;
 		padding-block: 1.25rem 0.75rem;
@@ -172,7 +146,7 @@ translation-freshness {
 
 	.freshness-chart-row {
 		align-items: center;
-		border-bottom: 1px solid var(--ln-color-table-border);
+		border-bottom: 1px solid var(--ln-color-border);
 		padding-block: 1rem;
 
 		& > div {
@@ -181,7 +155,7 @@ translation-freshness {
 		}
 
 		p {
-			color: var(--ln-color-black);
+			color: var(--ln-color-text-muted);
 			margin-top: 0.5rem;
 		}
 
@@ -191,7 +165,7 @@ translation-freshness {
 	}
 
 	.freshness-bar {
-		background-color: var(--ln-color-table-background);
+		background-color: var(--ln-color-surface-2);
 		display: flex;
 		height: 2.125rem;
 		overflow: hidden;
@@ -212,7 +186,7 @@ translation-freshness {
 		}
 
 		& > span:not(:empty) ~ span:not(:empty) {
-			border-inline-start: 1px solid var(--theme-bg);
+			border-inline-start: 1px solid var(--ln-color-bg-subtle);
 		}
 	}
 
@@ -226,7 +200,7 @@ translation-freshness {
 
 		[data-activity-percentage] {
 			align-items: center;
-			color: var(--theme-text-bright);
+			color: var(--ln-color-text);
 			display: flex;
 			flex-shrink: 0;
 			font-size: 0.8125rem;
@@ -235,10 +209,10 @@ translation-freshness {
 			padding-inline: 0.5rem;
 			position: sticky;
 			text-shadow:
-				-1px 0 var(--theme-bg),
-				1px 0 var(--theme-bg),
-				0 -1px var(--theme-bg),
-				0 1px var(--theme-bg);
+				-1px 0 var(--ln-color-bg-subtle),
+				1px 0 var(--ln-color-bg-subtle),
+				0 -1px var(--ln-color-bg-subtle),
+				0 1px var(--ln-color-bg-subtle);
 		}
 	}
 
@@ -253,12 +227,16 @@ translation-freshness {
 		}
 	}
 
+	#freshness-details h3 {
+		margin-block: 2rem 0.75rem;
+	}
+
 	.table-wrapper {
-		width: auto;
+		overflow-x: auto;
 	}
 
 	table {
-		border: 1px solid var(--ln-color-table-border);
+		border: 1px solid var(--ln-color-border);
 		border-collapse: collapse;
 		box-sizing: border-box;
 		font-size: 0.8125rem;
@@ -272,18 +250,18 @@ translation-freshness {
 	}
 
 	thead th {
-		background-color: var(--ln-color-table-background);
+		background-color: var(--ln-color-surface-2);
 		font-weight: bold;
 	}
 
 	th,
 	td {
-		border: 1px solid var(--ln-color-table-border);
+		border: 1px solid var(--ln-color-border);
 		padding: 0.3rem 1rem;
 	}
 
 	tbody tr:is(:hover, :focus-within) {
-		background-color: var(--ln-color-table-background);
+		background-color: var(--ln-color-surface-2);
 	}
 
 	td time {

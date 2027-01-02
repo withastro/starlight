@@ -20,7 +20,9 @@
   "dependencies": {
     "@astro-community/astro-embed-youtube": "^0.5.10",
     "@astrojs/starlight": "workspace:*",
-    "@lunariajs/core": "^0.3.0",
+    "@lunariajs/astro": "https://pkg.pr.new/lunariajs/lunaria/@lunariajs/astro@866e646e774b7b257326d2105e803329a9cb287e",
+    "@lunariajs/core": "https://pkg.pr.new/lunariajs/lunaria/@lunariajs/core@866e646e774b7b257326d2105e803329a9cb287e",
+    "@lunariajs/starlight": "https://pkg.pr.new/lunariajs/lunaria/@lunariajs/starlight@866e646e774b7b257326d2105e803329a9cb287e",
     "@types/culori": "^4.0.1",
     "astro": "^7.3.6",
     "culori": "^4.0.2",

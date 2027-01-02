@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import lunaria from '@lunariajs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 import markdocGrammar from './grammars/markdoc.tmLanguage.json';
 
@@ -192,14 +193,17 @@ export default defineConfig({
 				},
 			],
 			expressiveCode: { shiki: { langs: [markdocGrammar] } },
-			plugins: process.env.CHECK_LINKS
-				? [
-						starlightLinksValidator({
-							errorOnFallbackPages: false,
-							errorOnInconsistentLocale: true,
-						}),
-					]
-				: [],
+			plugins: [
+				lunaria({ route: process.env.NODE_ENV === 'development' ? '/lunaria' : false }),
+				...(process.env.CHECK_LINKS
+					? [
+							starlightLinksValidator({
+								errorOnFallbackPages: false,
+								errorOnInconsistentLocale: true,
+							}),
+						]
+					: []),
+			],
 		}),
 	],
 });
