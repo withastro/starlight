@@ -2,4 +2,4 @@
 '@astrojs/starlight': patch
 ---
 
-Fixes the display of file and directory names such as `.env` and `src/` in the `<FileTree>` component for right-to-left languages.
+Fixes parts of `<FileTree>` file and directory names being displayed in the wrong order for right-to-left languages, e.g. `404.astro` appearing as `astro.404`.
