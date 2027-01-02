@@ -1,7 +1,15 @@
+import type { DocSearchProps } from '@docsearch/js';
 import type { DocSearchClientOptions } from './index';
 import { z } from 'astro/zod';
 
 export type DocSearchIndex = Exclude<DocSearchClientOptions['indices'][number], string>;
+
+// We explicitly use an interface here instead of a type alias to ensure that the declaration files
+// use a local name for the type rather than copying it as this would fail due to its cyclic
+// structure.
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface SearchParameters
+	extends NonNullable<Exclude<DocSearchProps['indices'][number], string>['searchParameters']> {}
 
 /** DocSearch configuration options. */
 export const DocSearchConfigSchema = z
@@ -15,7 +23,7 @@ export const DocSearchConfigSchema = z
 					z.string(),
 					z.strictObject({
 						name: z.string(),
-						searchParameters: z.custom<DocSearchIndex['searchParameters']>().optional(),
+						searchParameters: z.custom<SearchParameters>().optional(),
 					}),
 				])
 			)

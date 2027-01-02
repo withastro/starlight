@@ -29,3 +29,5 @@ minimumReleaseAge: 4320
 minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
   - 'starlight-links-validator@0.27.2'
+  - '@typescript/typescript-*'
+  - 'typescript@7.1.2'
