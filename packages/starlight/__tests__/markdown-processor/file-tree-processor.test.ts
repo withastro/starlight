@@ -85,9 +85,18 @@ describe('processor', () => {
 		const html = processTestFileTree(`<ul><li>README.md${separator}this is a comment</li></ul>`);
 
 		expect(extractFileTree(html)).toContain(
-			'README.md</span> <span class="comment">this is a comment</span>'
+			'README.md</bdi></span> <span class="comment">this is a comment</span>'
 		);
 		expectHtmlToIncludeIcon(html, Icons['seti:info']);
+	});
+
+	test('isolates names from the direction of the page', () => {
+		const html = processTestFileTree(
+			`<ul><li>src/<ul><li><strong>.env</strong></li></ul></li></ul>`
+		);
+
+		expect(extractFileTree(html)).toContain('<bdi>src/</bdi>');
+		expect(extractFileTree(html)).toContain('<bdi><strong>.env</strong></bdi>');
 	});
 
 	test('processes directory with a comment starting on a new line', () => {
