@@ -115,7 +115,7 @@ Wenn du ein `root`-Gebietsschema verwendest, speichere die Seiten für diese Spr
 
 #### Einsprachige Websites
 
-Standardmäßig ist Starlight eine einsprachige (englische) Website. Um eine einsprachige Website in einer anderen Sprache zu erstellen, setze diese als `root` in deiner `locales` Konfiguration:
+Standardmäßig ist Starlight eine einsprachige (englische) Website. Um eine einsprachige Website in einer anderen Sprache zu erstellen, setze diese als `root` in deiner `locales`-Konfiguration:
 
 ```diff lang="js" {10-13}
 // astro.config.mjs
@@ -143,7 +143,7 @@ Dies ermöglicht es dir, die Standardsprache von Starlight zu überschreiben, oh
 
 Starlight erwartet, dass du äquivalente Seiten in allen deinen Sprachen erstellst. Wenn du zum Beispiel eine `en/about.md`-Datei hast, erstelle eine `about.md` für jede andere Sprache, die du unterstützt. Dies ermöglicht Starlight, automatisch Fallback-Inhalte für Seiten zu liefern, die noch nicht übersetzt wurden.
 
-Wenn für eine Sprache noch keine Übersetzung verfügbar ist, zeigt Starlight den Lesern den Inhalt dieser Seite in der Standardsprache (eingestellt über `defaultLocale`). Wenn du z.&nbsp;B. noch keine französische Version deiner "About"-Seite erstellt hast und deine Standardsprache Englisch ist, werden Besucher von `/fr/about` den englischen Inhalt von `/en/about` sehen, mit einem Hinweis, dass diese Seite noch nicht übersetzt wurde. Auf diese Weise kannst du Inhalte in deiner Standardsprache hinzufügen und sie dann nach und nach übersetzen, wenn du Lust dazu hast.
+Wenn für eine Sprache noch keine Übersetzung verfügbar ist, zeigt Starlight den Lesern den Inhalt dieser Seite in der Standardsprache (eingestellt über `defaultLocale`). Wenn du z.&nbsp;B. noch keine französische Version deiner „About“-Seite erstellt hast und deine Standardsprache Englisch ist, werden Besucher von `/fr/about` den englischen Inhalt von `/en/about` sehen, mit einem Hinweis, dass diese Seite noch nicht übersetzt wurde. Auf diese Weise kannst du Inhalte in deiner Standardsprache hinzufügen und sie dann nach und nach übersetzen, wenn du Lust dazu hast.
 
 ## Übersetze den Seitentitel
 
@@ -184,11 +184,11 @@ Starlight bietet nicht nur übersetzte Inhaltsdateien, sondern auch die Möglich
 uns über [Beiträge zur Aufnahme weiterer
 Standardsprachen](https://github.com/withastro/starlight/blob/main/CONTRIBUTING.md).
 
-Du kannst Übersetzungen für zusätzliche Sprachen, die du unterstützt, über die `i18n` Datensammlung zur Verfügung stellen - oder unsere Standard&shy;bezeichnungen überschreiben.
+Du kannst Übersetzungen für zusätzliche Sprachen, die du unterstützt, über die `i18n`-Datensammlung zur Verfügung stellen – oder unsere Standard&shy;bezeichnungen überschreiben.
 
 <Steps>
 
-1. Konfiguriere die `i18n` Datensammlung in `src/content.config.ts`, wenn sie nicht bereits konfiguriert ist:
+1. Konfiguriere die `i18n`-Datensammlung in `src/content.config.ts`, wenn sie nicht bereits konfiguriert ist:
 
    ```diff lang="js" ins=/, (i18nLoader|i18nSchema)/
    // src/content.config.ts

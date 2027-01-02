@@ -134,14 +134,14 @@ Die Komponente wird in der Kopfzeile der Website angezeigt und ermöglicht es de
 ### Globale Seitenleiste
 
 Die globale Seitenleiste von Starlight enthält die Hauptnavigation der Website.
-Bei schmalen Ansichtsfenstern ist diese hinter einem Dropdown-Menü versteckt.
+Bei schmalen Viewports ist diese hinter einem Dropdown-Menü versteckt.
 
 #### `Sidebar`
 
 **Standardkomponente:** [`Sidebar.astro`](https://github.com/withastro/starlight/blob/main/packages/starlight/src/components/Sidebar.astro)
 
 Diese Komponente wird vor dem Seiteninhalt gerendert und enthält die globale Navigation.
-Die Standard&shy;implementierung wird als Seitenleiste in ausreichend breiten Ansichtsfenstern und innerhalb eines Dropdown-Menüs in kleinen (mobilen) Ansichtsfenstern angezeigt.
+Die Standard&shy;implementierung wird als Seitenleiste in ausreichend breiten Viewports und innerhalb eines Dropdown-Menüs in kleinen (mobilen) Viewports angezeigt.
 Sie rendert auch [`<MobileMenuFooter />`](#mobilemenufooter), um zusätzliche Elemente innerhalb des mobilen Menüs anzuzeigen.
 
 #### `MobileMenuFooter`
@@ -156,7 +156,7 @@ Die Standard&shy;implementierung rendert [`<ThemeSelect />`](#themeselect) und [
 ### Seitenleiste des Inhalts
 
 Die Seitenleiste von Starlight ist für die Anzeige eines Inhalts&shy;verzeichnisses verantwortlich, welches die Untertitel der aktuellen Seite anzeigt.
-Bei schmalen Ansichtsfenstern wird diese Leiste zu einem Dropdown-Menü.
+Bei schmalen Viewports wird diese Leiste zu einem Dropdown-Menü.
 
 #### `PageSidebar`
 
@@ -169,7 +169,7 @@ Die Standard&shy;implementierung rendert [`<TableOfContents />`](#tableofcontent
 
 **Standardkomponente:** [`TableOfContents.astro`](https://github.com/withastro/starlight/blob/main/packages/starlight/src/components/TableOfContents.astro)
 
-Eine Komponente zur Darstellung des Inhalts&shy;verzeichnisses der aktuellen Seite in breiteren Ansichtsfenstern.
+Eine Komponente zur Darstellung des Inhalts&shy;verzeichnisses der aktuellen Seite in breiteren Viewports.
 
 #### `MobileTableOfContents`
 
